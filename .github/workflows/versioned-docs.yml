@@ -23,9 +23,9 @@ on:
         description: Version served at the site root
         type: choice
         options:
-          - ros2
           - ros1
-        default: ros2
+          - ros2
+        default: ros1
 
 permissions:
   contents: write

@@ -115,7 +115,7 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--default-version",
         choices=("ros1", "ros2"),
-        default="ros2",
+        default="ros1",
     )
     args = parser.parse_args(argv)
 
