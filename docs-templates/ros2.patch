@@ -108,7 +108,7 @@ index 014be19..37d12af 100644
 +          GITHUB_DOCS_BRANCH: ${{ vars.GITHUB_DOCS_BRANCH }}
 +        run: bash .forgejo/scripts/publish_github.sh "$DOCS_TMP/html"
 diff --git a/README.md b/README.md
-index 4cc4a87..7e4cd99 100644
+index 4cc4a87..3e15a44 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,93 +1,29 @@
@@ -180,7 +180,7 @@ index 4cc4a87..7e4cd99 100644
 -$ ros2 run cppitasc file_reader pitasc_common examples/beginner/simple_move.xml
 -```
 +Follow the [installation guide](documentation/user_guide/installation.md) to
-+install the package and set up your license. Then follow
++install the package. Then follow
 +[Getting started](documentation/user_guide/getting_started.md) to run your first
 +application in simulation. You do not need a robot.
  
@@ -550,10 +550,10 @@ index cb0bb3e..bad7676 100644
  ROS 1 service calls does not apply here.
  
 diff --git a/documentation/user_guide/installation.md b/documentation/user_guide/installation.md
-index 99485fb..5745eec 100644
+index 99485fb..3e8cfa8 100644
 --- a/documentation/user_guide/installation.md
 +++ b/documentation/user_guide/installation.md
-@@ -1,205 +1,102 @@
+@@ -1,205 +1,84 @@
  # Installation
  
 -This page installs the ROS 2 edition of pitasc on **Ubuntu 24.04** with **ROS 2
@@ -804,8 +804,7 @@ index 99485fb..5745eec 100644
 +     ```
 +
 +     The skipped entries are bundled components, build-only requirements, or
-+     dependencies installed by the `apt` command above. Follow the license
-+     instructions below for license setup.
++     dependencies installed by the `apt` command above.
 +
 +## Post-installation steps
 +
@@ -833,31 +832,14 @@ index 99485fb..5745eec 100644
 +setup line. If there is no ROS 2 setup line, add
 +`source /opt/ros/jazzy/setup.bash` first.
 +
-+### Set up a license
-+
-+Pitasc is proprietary and requires a license. The pitasc team will tell you
-+which option to use. Run the corresponding command in a terminal where pitasc
-+is active.
-+
-+1. **Machine-specific license (preferred).** Use this option if the pitasc team
-+   supplied a package that supports machine-specific licensing. On a graphical
-+   desktop, install the tools with `sudo apt install zenity xdg-utils`, then run
-+   `ros2 run pitasc setup_license_file` and follow the instructions.
-+2. **Floating license (for example, in a container).** Replace
-+   `<LICENSE_SERVER_ADDRESS>` with the hostname or IPv4 address supplied by the
-+   pitasc team and run
-+   `ros2 run pitasc use_license_server <LICENSE_SERVER_ADDRESS>`.
-+
-+Once your license is set up, continue with {doc}`getting_started` to run an
-+example in simulation.
++Continue with {doc}`getting_started` to run an example in simulation.
 +
 +## Uninstall pitasc
 +
 +1. If you enabled automatic activation, remove the line that sources
 +   `pitasc_ros2/current/setup.bash` from `~/.bashrc`.
 +2. Delete `~/pitasc_ros2/` to remove all installed versions, then open a new
-+   terminal. This does not remove ROS 2 or your license settings in
-+   `~/.config/pitasc/`.
++   terminal. This does not remove ROS 2.
 diff --git a/documentation/xml_reference/examples/index.md b/documentation/xml_reference/examples/index.md
 index 88e896e..1510465 100644
 --- a/documentation/xml_reference/examples/index.md
@@ -945,10 +927,10 @@ index d91b446..20d9708 100644
  trajectories, containers, ...).
  
 diff --git a/install.md b/install.md
-index e3f408b..8eb7ab1 100644
+index e3f408b..f6f5099 100644
 --- a/install.md
 +++ b/install.md
-@@ -1,37 +1,24 @@
+@@ -1,37 +1,23 @@
  # Installing pitasc on ROS 2 Jazzy
  
 -The installation and quickstart instructions live in the documentation of this
@@ -980,8 +962,7 @@ index e3f408b..8eb7ab1 100644
 +3. [Install the runtime dependencies](documentation/user_guide/installation.md#using-the-installer),
 +   then run `bash "$HOME/pitasc_ros2/select_version.sh"` and choose `newest`.
 +4. Run `source /opt/ros/jazzy/setup.bash` followed by
-+   `source "$HOME/pitasc_ros2/current/setup.bash"`, then
-+   [set up your license](documentation/user_guide/installation.md#set-up-a-license).
++   `source "$HOME/pitasc_ros2/current/setup.bash"`.
  
 -On Ubuntu 24.04 with ROS 2 Jazzy installed:
 -

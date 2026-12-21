@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Installation &mdash; pitasc on ROS 2 Jazzy (f31ea7a)</title>
+  <title>Installation &mdash; pitasc on ROS 2 Jazzy (554a067)</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=a6dc1739"></script>
+      <script src="../_static/documentation_options.js?v=10f885cd"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -50,7 +50,6 @@
 <li class="toctree-l2"><a class="reference internal" href="#post-installation-steps">Post-installation steps</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#select-the-current-version">Select the current version</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#activate-and-check-pitasc">Activate and check pitasc</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#set-up-a-license">Set up a license</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#uninstall-pitasc">Uninstall pitasc</a></li>
@@ -133,8 +132,7 @@ dependencies from the shipped package manifests:</p>
 </pre></div>
 </div>
 <p>The skipped entries are bundled components, build-only requirements, or
-dependencies installed by the <code class="docutils literal notranslate"><span class="pre">apt</span></code> command above. Follow the license
-instructions below for license setup.</p>
+dependencies installed by the <code class="docutils literal notranslate"><span class="pre">apt</span></code> command above.</p>
 </li>
 </ul>
 </li>
@@ -162,24 +160,7 @@ path inside <code class="docutils literal notranslate"><span class="pre">~/pitas
 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">&quot;$HOME/pitasc_ros2/current/setup.bash&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> after the ROS 2
 setup line. If there is no ROS 2 setup line, add
 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">/opt/ros/jazzy/setup.bash</span></code> first.</p>
-</section>
-<section id="set-up-a-license">
-<h3>Set up a license<a class="headerlink" href="#set-up-a-license" title="Link to this heading"></a></h3>
-<p>Pitasc is proprietary and requires a license. The pitasc team will tell you
-which option to use. Run the corresponding command in a terminal where pitasc
-is active.</p>
-<ol class="arabic simple">
-<li><p><strong>Machine-specific license (preferred).</strong> Use this option if the pitasc team
-supplied a package that supports machine-specific licensing. On a graphical
-desktop, install the tools with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">zenity</span> <span class="pre">xdg-utils</span></code>, then run
-<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">pitasc</span> <span class="pre">setup_license_file</span></code> and follow the instructions.</p></li>
-<li><p><strong>Floating license (for example, in a container).</strong> Replace
-<code class="docutils literal notranslate"><span class="pre">&lt;LICENSE_SERVER_ADDRESS&gt;</span></code> with the hostname or IPv4 address supplied by the
-pitasc team and run
-<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">pitasc</span> <span class="pre">use_license_server</span> <span class="pre">&lt;LICENSE_SERVER_ADDRESS&gt;</span></code>.</p></li>
-</ol>
-<p>Once your license is set up, continue with <a class="reference internal" href="getting_started.html"><span class="doc">Getting started</span></a> to run an
-example in simulation.</p>
+<p>Continue with <a class="reference internal" href="getting_started.html"><span class="doc">Getting started</span></a> to run an example in simulation.</p>
 </section>
 </section>
 <section id="uninstall-pitasc">
@@ -188,8 +169,7 @@ example in simulation.</p>
 <li><p>If you enabled automatic activation, remove the line that sources
 <code class="docutils literal notranslate"><span class="pre">pitasc_ros2/current/setup.bash</span></code> from <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>.</p></li>
 <li><p>Delete <code class="docutils literal notranslate"><span class="pre">~/pitasc_ros2/</span></code> to remove all installed versions, then open a new
-terminal. This does not remove ROS 2 or your license settings in
-<code class="docutils literal notranslate"><span class="pre">~/.config/pitasc/</span></code>.</p></li>
+terminal. This does not remove ROS 2.</p></li>
 </ol>
 </section>
 </section>

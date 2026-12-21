@@ -46,8 +46,7 @@ your computer meets the system requirements.
      ```
 
      The skipped entries are bundled components, build-only requirements, or
-     dependencies installed by the `apt` command above. Follow the license
-     instructions below for license setup.
+     dependencies installed by the `apt` command above.
 
 ## Post-installation steps
 
@@ -75,28 +74,11 @@ To activate pitasc automatically in new Bash terminals, add
 setup line. If there is no ROS 2 setup line, add
 `source /opt/ros/jazzy/setup.bash` first.
 
-### Set up a license
-
-Pitasc is proprietary and requires a license. The pitasc team will tell you
-which option to use. Run the corresponding command in a terminal where pitasc
-is active.
-
-1. **Machine-specific license (preferred).** Use this option if the pitasc team
-   supplied a package that supports machine-specific licensing. On a graphical
-   desktop, install the tools with `sudo apt install zenity xdg-utils`, then run
-   `ros2 run pitasc setup_license_file` and follow the instructions.
-2. **Floating license (for example, in a container).** Replace
-   `<LICENSE_SERVER_ADDRESS>` with the hostname or IPv4 address supplied by the
-   pitasc team and run
-   `ros2 run pitasc use_license_server <LICENSE_SERVER_ADDRESS>`.
-
-Once your license is set up, continue with {doc}`getting_started` to run an
-example in simulation.
+Continue with {doc}`getting_started` to run an example in simulation.
 
 ## Uninstall pitasc
 
 1. If you enabled automatic activation, remove the line that sources
    `pitasc_ros2/current/setup.bash` from `~/.bashrc`.
 2. Delete `~/pitasc_ros2/` to remove all installed versions, then open a new
-   terminal. This does not remove ROS 2 or your license settings in
-   `~/.config/pitasc/`.
+   terminal. This does not remove ROS 2.
