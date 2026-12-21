@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Getting started &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+  <title>Getting started &mdash; pitasc on ROS 2 Jazzy (f31ea7a)</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../_static/documentation_options.js?v=a6dc1739"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -97,14 +97,12 @@
 loads such a file from a package and immediately executes one application of it.
 The examples of the <code class="docutils literal notranslate"><span class="pre">pitasc_common</span></code> package run against a lightweight joint
 simulator (<code class="docutils literal notranslate"><span class="pre">microsim</span></code>), so you can try the framework without a robot.</p>
-<p>Source the environment in every terminal you open. Use the workspace you built
-on the <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> page, or the binary archive you extracted:</p>
+<p>Source ROS 2 and the installed pitasc version in every terminal you open (see
+the <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> page):</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
-<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-ws/install/setup.bash"</span>
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc_ros2/current/setup.bash"</span>
 </pre></div>
 </div>
-<p>For the binary archive, the second line is
-<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">&quot;$HOME/pitasc-jazzy-binary/pitasc_ros2/newest/setup.bash&quot;</span></code>.</p>
 <p>Below, both terminals use the same domain id and restrict ROS 2 discovery to the
 local machine. This keeps the example isolated from other ROS 2 systems in the
 same network, which is what you want for a first test:</p>

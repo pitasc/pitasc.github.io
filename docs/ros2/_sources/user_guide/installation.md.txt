@@ -1,204 +1,102 @@
 # Installation
 
-This page installs the ROS 2 edition of pitasc on **Ubuntu 24.04** with **ROS 2
-Jazzy** and takes you to a built workspace. The following pages show how to run
-the examples: {doc}`getting_started`.
+Install pitasc from the prebuilt binary package. Before you begin, make sure
+your computer meets the system requirements.
 
-The repository is not a colcon workspace by itself: its packages are spread over
-several top-level directories, and the helper scripts link them into a separate
-workspace. All builds go through those helpers, so the only commands you need
-are the ones below.
+## System requirements
 
-## Prerequisites
+- Ubuntu 24.04 (Noble) on a 64-bit x86 computer (`amd64`).
+- [ROS 2 Jazzy installed from the Ubuntu packages](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html).
+  We recommend `ros-jazzy-desktop` if you plan to use RViz.
+- Administrator access to install dependencies.
 
-- Ubuntu 24.04 (Noble).
-- ROS 2 Jazzy, installed from the official Debian packages:
-  <https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html>.
-  Installing `ros-jazzy-desktop` is enough; the build helper installs the
-  remaining ROS packages it needs.
-- Bash, `git` and working `apt` access (the helper runs `apt-get`).
-- About 2 GB of free disk space for the workspace and the build.
+## Using the installer
 
-The build helper installs the C++ and Python dependencies of the project, so
-there is no separate list of packages to install by hand.
+1. Download `pitasc_ros2-jazzy_<VERSION>_<DATE>_<ARCH>.tar.xz` from the
+   repository's **Packages** page or request it from the
+   [pitasc team](mailto:pitasc@ipa.fraunhofer.de). For an x86-64 computer,
+   choose the archive ending in `_amd64.tar.xz`.
 
-## Get the source
+2. In a Bash terminal, extract the archive into your home directory. Replace
+   `ARCHIVE.tar.xz` with the exact filename you downloaded:
 
-```console
-$ git clone --branch develop --recurse-submodules <repository-url>
-$ cd pitasc_ros2
-```
+   ```console
+   $ tar -xJf "$HOME/Downloads/ARCHIVE.tar.xz" -C "$HOME"
+   ```
 
-`--recurse-submodules` initializes `cppitasc/dependencies/yasmine`, the skill
-framework that `cppitasc` builds with `add_subdirectory`. Without it the C++
-build fails.
+   This creates `~/pitasc_ros2/`. The `newest` link points to the version you
+   just extracted.
 
-## Build from source
+3. Install the runtime dependencies:
 
-The build helper lays out a colcon workspace, provides the `OsqpEigen` checkout
-and builds every package. **It deletes and recreates the workspace directory on
-every run**, so point `WORKSPACE` at a dedicated build directory and never at a
-directory that holds anything you want to keep.
+   - Run `sudo apt update`, then:
 
-Install the build dependencies once. The helper calls `apt-get`, so it runs with
-root privileges:
+     ```console
+     $ sudo apt install python3-rosdep liborocos-kdl1.5 libpython3.12t64 python3-pykdl ros-jazzy-osqp-vendor ros-jazzy-ruckig
+     ```
 
-```console
-$ sudo env ROS_DISTRO=jazzy bash utils/build_binaries/init_ros2.sh
-```
+   - If `rosdep` has not been initialized on this computer, run
+     `sudo rosdep init` once. Then run `rosdep update` as your regular user.
 
-Then build. This command is also what the CI build job runs:
+   - Run `source /opt/ros/jazzy/setup.bash`, then install the remaining
+     dependencies from the shipped package manifests:
 
-```console
-$ WORKSPACE="$HOME/pitasc-jazzy-ws" \
-  OSQP_EIGEN_DIR="$HOME/pitasc-jazzy-osqp-eigen" \
-  PUBLICBUILD=0 ROSLESS=0 \
-  bash utils/ci/build_ros2.sh
-```
+     ```console
+     $ rosdep install --from-paths "$HOME"/pitasc_ros2/newest/*/share --ignore-src --dependency-types exec --skip-keys "OsqpEigen ipa_license_verifier orocos_kdl pybind11 python_orocos_kdl yasmine"
+     ```
 
-- `WORKSPACE` is recreated from scratch; it ends up holding the colcon
-  workspace with the built packages under `install/`.
-- `OSQP_EIGEN_DIR` is the `osqp-eigen` checkout. The helper clones the
-  `package_xml/osqp_vendor` branch into it when the directory is empty or
-  missing, and refuses to reuse a directory that does not contain a
-  `CMakeLists.txt`. Leave it empty for a first build; if you already have a
-  checkout, it must be the `package_xml/osqp_vendor` branch.
-- `PUBLICBUILD=0` matches the internal CI configuration. It does **not** mean
-  the result is a public distribution and it does **not** grant any licence:
-  pitasc is proprietary software. `PUBLICBUILD=1` enables the project's licence
-  check instead.
+     The skipped entries are bundled components, build-only requirements, or
+     dependencies installed by the `apt` command above. Follow the license
+     instructions below for license setup.
 
-The first build takes several minutes because it compiles `cppitasc`, the
-pybind11 bindings, `yasmine` and `OsqpEigen`.
+## Post-installation steps
 
-Source the workspace in every terminal that runs pitasc, after sourcing ROS 2:
+### Select the current version
 
-```console
-$ source /opt/ros/jazzy/setup.bash
-$ source "$HOME/pitasc-jazzy-ws/install/setup.bash"
-```
+Run `bash "$HOME/pitasc_ros2/select_version.sh"` and choose `newest` from the
+list. The script creates a `current` link to the selected version.
 
-Check that the packages resolve:
+To update pitasc, extract the new archive into your home directory, install its
+dependencies, and run the selector again. The version that was active before
+the switch is available as `previous`. Use a fresh terminal after switching
+versions.
 
-```console
-$ ros2 pkg prefix pitasc_common
-```
+### Activate and check pitasc
 
-The executables of `cppitasc` are installed into the package's `lib/cppitasc`
-directory, which is why they are started with `ros2 run cppitasc <executable>`
-rather than called directly.
+In each Bash terminal where you use pitasc, run
+`source /opt/ros/jazzy/setup.bash` followed by
+`source "$HOME/pitasc_ros2/current/setup.bash"`.
 
-## Use a prebuilt binary package
+Run `ros2 pkg prefix pitasc_common` to check the installation. It should print a
+path inside `~/pitasc_ros2/`.
 
-CI builds a relocatable `pitasc_ros2-jazzy_*.tar.xz` archive on every successful
-push to `develop` and attaches it to the run as the artifact
-**`pitasc_ros2-binary`**:
+To activate pitasc automatically in new Bash terminals, add
+`source "$HOME/pitasc_ros2/current/setup.bash"` to `~/.bashrc` after the ROS 2
+setup line. If there is no ROS 2 setup line, add
+`source /opt/ros/jazzy/setup.bash` first.
 
-1. Open the **Actions** page of the repository.
-2. Select a successful run of the `develop` branch. The archive comes from the
-   `Binary package` job of that run.
-3. Download the `pitasc_ros2-binary` artifact from the run page.
+### Set up a license
 
-The same job also publishes the archive to the package registry when the
-repository configures an access token with the `write:package` scope (secret
-`FJ_TOKEN`). In that case the file is listed under **Packages** of the
-repository, at version `rolling` for ordinary runs, at the `package.xml`
-version for a release commit, and at `manual` for a manually started run.
-Open the **Packages** page of the repository to download it.
+Pitasc is proprietary and requires a license. The pitasc team will tell you
+which option to use. Run the corresponding command in a terminal where pitasc
+is active.
 
-Without such a token the upload step prints a warning and the run stays green,
-so the artifact remains the always-available route.
+1. **Machine-specific license (preferred).** Use this option if the pitasc team
+   supplied a package that supports machine-specific licensing. On a graphical
+   desktop, install the tools with `sudo apt install zenity xdg-utils`, then run
+   `ros2 run pitasc setup_license_file` and follow the instructions.
+2. **Floating license (for example, in a container).** Replace
+   `<LICENSE_SERVER_ADDRESS>` with the hostname or IPv4 address supplied by the
+   pitasc team and run
+   `ros2 run pitasc use_license_server <LICENSE_SERVER_ADDRESS>`.
 
-To install it, use a fresh extraction directory on Ubuntu 24.04 with the same
-architecture as the archive:
+Once your license is set up, continue with {doc}`getting_started` to run an
+example in simulation.
 
-```console
-$ mkdir "$HOME/pitasc-jazzy-binary"
-$ cd "$HOME/pitasc-jazzy-binary"
-$ tar xJf /path/to/pitasc_ros2-jazzy_*.tar.xz
-$ source /opt/ros/jazzy/setup.bash
-$ source pitasc_ros2/newest/setup.bash
-$ ros2 pkg prefix pitasc_common
-```
+## Uninstall pitasc
 
-The archive carries the colcon install space of the packages plus a relocatable
-`setup.bash`, so the extracted directory can live anywhere and can be moved
-afterwards. The last command must print a path inside the extraction directory;
-that is the post-install check.
-
-The binary archive ships the pitasc packages only. The rest of the runtime
-dependencies (the ROS 2 packages, Eigen, orocos-kdl and the system libraries) are
-not part of it. The conservative way to get a matching set is the same helper the
-source build uses, run from a checkout of the same commit:
-
-```console
-$ sudo env ROS_DISTRO=jazzy bash utils/build_binaries/init_ros2.sh
-```
-
-That helper installs the build and runtime dependencies the project is tested
-with. It is the verified route; a smaller runtime-only package list is not
-documented here because it is not tested against a released archive.
-
-## Build a local binary package
-
-To produce the same archive yourself:
-
-```console
-$ WORKSPACE="$HOME/pitasc-jazzy-package-ws" \
-  OSQP_EIGEN_DIR="$HOME/pitasc-jazzy-osqp-eigen" \
-  PUBLICBUILD=0 \
-  bash utils/build_binaries/build_package_ros2.sh
-```
-
-The archive is written to the current directory (override with
-`OUTPUT_DIR=...`). Like the build helper, this command **deletes and recreates**
-`WORKSPACE`, so use a dedicated directory. The workspace holds
-`pitasc_ros2/newest/setup.bash` and a `select_version.sh` that switches between
-versions extracted into the same directory.
-
-(offline)=
-## Run without ROS (offline / reinforcement learning)
-
-The offline mode uses no ROS graph at all: no nodes, no topics, no simulator. It
-is still built with the Jazzy toolchain and the same helper, in its own
-workspace:
-
-```console
-$ WORKSPACE="$HOME/pitasc-rosless-ws" \
-  OSQP_EIGEN_DIR="$HOME/pitasc-jazzy-osqp-eigen" \
-  PUBLICBUILD=0 ROSLESS=1 \
-  bash utils/ci/build_ros2.sh
-```
-
-`ROSLESS=1` builds only the packages that work without a ROS runtime, and the
-helper verifies that the ROS-only executables are absent from the result.
-
-Source the underlay and the offline workspace in a fresh shell:
-
-```console
-$ source /opt/ros/jazzy/setup.bash
-$ source "$HOME/pitasc-rosless-ws/install/setup.bash"
-$ python3 -c 'from pitasc import check_rl_setup as check; check.run_checks(check.setup_checks())'
-```
-
-`check_rl_setup` is a module, not a command-line tool, which is why it is called
-through `python3 -c`. It imports the bundled example, runs a few control cycles
-and ends with `All checks finished successfully`. The Python reference page
-{doc}`../api_reference/python/index` describes the Python entry points this
-exercise uses.
-
-## Runtime container image (manual)
-
-`utils/docker_images/Dockerfile.binary` builds a `ros:jazzy-ros-base` image that
-contains an unpacked binary archive under `/opt/pitasc` and an entrypoint that
-sources ROS 2 and the pitasc setup script. The CI of this repository does not
-build or publish that image; build it manually from an archive if you need one.
-
-## Not part of the ROS 2 port
-
-Several ROS 1 tools of the repository are not ported and are excluded from the
-Jazzy build: `utils/frame_monitor`, `utils/rqt_component_installer`,
-`utils/interactive_transform_publisher`, `utils/pitasc_install_utils`,
-`utils/profile_plotter`, `interfaces/pitasc_doc` and `interfaces/pitasc_http`.
-Their usage is documented in the ROS 1 edition only. The build helper marks them
-with `COLCON_IGNORE` so colcon skips them.
+1. If you enabled automatic activation, remove the line that sources
+   `pitasc_ros2/current/setup.bash` from `~/.bashrc`.
+2. Delete `~/pitasc_ros2/` to remove all installed versions, then open a new
+   terminal. This does not remove ROS 2 or your license settings in
+   `~/.config/pitasc/`.

@@ -5,16 +5,13 @@ loads such a file from a package and immediately executes one application of it.
 The examples of the `pitasc_common` package run against a lightweight joint
 simulator (`microsim`), so you can try the framework without a robot.
 
-Source the environment in every terminal you open. Use the workspace you built
-on the {doc}`installation` page, or the binary archive you extracted:
+Source ROS 2 and the installed pitasc version in every terminal you open (see
+the {doc}`installation` page):
 
 ```console
 $ source /opt/ros/jazzy/setup.bash
-$ source "$HOME/pitasc-jazzy-ws/install/setup.bash"
+$ source "$HOME/pitasc_ros2/current/setup.bash"
 ```
-
-For the binary archive, the second line is
-`source "$HOME/pitasc-jazzy-binary/pitasc_ros2/newest/setup.bash"`.
 
 Below, both terminals use the same domain id and restrict ROS 2 discovery to the
 local machine. This keeps the example isolated from other ROS 2 systems in the

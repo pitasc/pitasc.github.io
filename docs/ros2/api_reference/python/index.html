@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Python API reference &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+  <title>Python API reference &mdash; pitasc on ROS 2 Jazzy (f31ea7a)</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../../_static/documentation_options.js?v=a6dc1739"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -207,9 +207,8 @@ is still alive can hang at exit. That is why the offline checks are driven by
 </section>
 <section id="offline-use">
 <h2>Offline use<a class="headerlink" href="#offline-use" title="Link to this heading"></a></h2>
-<p>The offline edition exposes the same modules without a ROS graph:
-<a class="reference internal" href="../../user_guide/installation.html#offline"><span class="std std-ref">the installation guide</span></a> explains how to build it and how to run
-the bundled self-check,
+<p>The offline edition exposes the same modules without a ROS graph. Run the
+bundled self-check with
 <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-c</span> <span class="pre">'from</span> <span class="pre">pitasc</span> <span class="pre">import</span> <span class="pre">check_rl_setup</span> <span class="pre">as</span> <span class="pre">check;</span> <span class="pre">check.run_checks(check.setup_checks())'</span></code>.
 That module exercises exactly the entry points listed above: <code class="docutils literal notranslate"><span class="pre">SimpleInterface</span></code>
 for the model, <code class="docutils literal notranslate"><span class="pre">Executor</span></code> and <code class="docutils literal notranslate"><span class="pre">RuntimeAccess</span></code> for the runtime, and

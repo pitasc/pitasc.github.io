@@ -334,9 +334,9 @@ pitasc opens the library by bare name, so it has to be installed into a director
 that the loader searches — the `lib` directory of an install space that is
 sourced, or a directory on `LD_LIBRARY_PATH`.
 
-An external package built outside this repository is not covered by the CI of
-this edition, so it is not documented here as a recipe; the packaged examples
-above are the tested ones.
+An external package built outside this repository is not covered by the test
+suite of this edition, so it is not documented here as a recipe; the packaged
+examples above are the tested ones.
 
 ## Use the script
 

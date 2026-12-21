@@ -91,9 +91,8 @@ is still alive can hang at exit. That is why the offline checks are driven by
 
 ## Offline use
 
-The offline edition exposes the same modules without a ROS graph:
-{ref}`the installation guide <offline>` explains how to build it and how to run
-the bundled self-check,
+The offline edition exposes the same modules without a ROS graph. Run the
+bundled self-check with
 `python3 -c 'from pitasc import check_rl_setup as check; check.run_checks(check.setup_checks())'`.
 That module exercises exactly the entry points listed above: `SimpleInterface`
 for the model, `Executor` and `RuntimeAccess` for the runtime, and
