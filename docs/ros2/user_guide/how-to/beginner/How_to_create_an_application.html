@@ -1,0 +1,193 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to create an application &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="How to add a robot to an application" href="How_to_add_a_robot_to_an_application.html" />
+    <link rel="prev" title="How to start an application" href="How_to_start_an_application.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            pitasc on ROS 2 Jazzy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fundamentals/index.html">Fundamentals</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">How-To</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Beginner</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="How_to_start_an_application.html">How to start an application</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">How to create an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_add_a_robot_to_an_application.html">How to add a robot to an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_add_a_skill_to_an_application.html">How to add a skill to an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_set_the_value_of_a_parameter.html">How to set the value of a parameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_attach_a_monitor_to_a_skill.html">How to attach a monitor to a Skill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_attach_a_script_to_a_skill.html">How to attach a script to a skill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_log_data.html">How to log data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced/index.html">Advanced</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../xml_reference/index.html">XML reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_reference/python/index.html">Python API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">pitasc on ROS 2 Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">How-To</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Beginner</a></li>
+      <li class="breadcrumb-item active">How to create an application</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/user_guide/how-to/beginner/How_to_create_an_application.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="how-to-create-an-application">
+<h1>How to create an application<a class="headerlink" href="#how-to-create-an-application" title="Link to this heading"></a></h1>
+<p>The following code is the basis of every pitasc application file.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="nt">&lt;pitasc&gt;</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="nt">&lt;models&gt;</span>
+<span class="linenos"> 3</span><span class="w">        </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">package=</span><span class="s">"pitasc_library"</span><span class="w"> </span><span class="na">file=</span><span class="s">"models/pitasc.xml"</span><span class="nt">/&gt;</span>
+<span class="linenos"> 4</span><span class="w">        </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">package=</span><span class="s">"pitasc_library"</span><span class="w"> </span><span class="na">file=</span><span class="s">"models/skills.xml"</span><span class="nt">/&gt;</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="nt">&lt;/models&gt;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"project"</span><span class="nt">&gt;</span>
+<span class="linenos"> 8</span><span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"configuration"</span><span class="nt">&gt;</span>
+<span class="linenos"> 9</span><span class="w">            </span><span class="cm">&lt;!-- Use the default configuration with recommended settings --&gt;</span>
+<span class="linenos">10</span><span class="w">            </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">id=</span><span class="s">"configuration"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"default_configuration"</span><span class="nt">/&gt;</span>
+<span class="linenos">11</span><span class="w">        </span><span class="nt">&lt;/member&gt;</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"environment"</span><span class="nt">&gt;</span>
+<span class="linenos">14</span><span class="w">            </span><span class="cm">&lt;!-- robot and its components --&gt;</span>
+<span class="linenos">15</span><span class="w">        </span><span class="nt">&lt;/member&gt;</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span><span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"applications"</span><span class="nt">&gt;</span>
+<span class="linenos">18</span><span class="w">            </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_sequence"</span><span class="nt">&gt;</span><span class="w">  </span><span class="cm">&lt;!-- composition skill --&gt;</span>
+<span class="linenos">19</span><span class="w">                </span><span class="cm">&lt;!-- Your application --&gt;</span>
+<span class="linenos">20</span><span class="w">            </span><span class="nt">&lt;/clone&gt;</span>
+<span class="linenos">21</span><span class="w">        </span><span class="nt">&lt;/member&gt;</span>
+<span class="linenos">22</span><span class="w">    </span><span class="nt">&lt;/clone&gt;</span>
+<span class="linenos">23</span><span class="nt">&lt;/pitasc&gt;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;pitasc&gt;</span></code> tag sets up the root node of the pitasc application file.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;models&gt;</span></code> tag provides a place to include files containing skills, monitors, etc., The two
+include files present in the code on top are the default include files and include everything that is part of
+pitasc by default. They should be included in almost any application.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;member</span> <span class="pre">id=&quot;configuration&quot;&gt;</span></code> tag includes every component needed to execute the application. This includes
+the kinematic tree, the solver and the scene. The default configuration as seen in the code on top should be
+sufficient and can be used in most cases.</p>
+<p>Inside the <code class="docutils literal notranslate"><span class="pre">&lt;member</span> <span class="pre">id=&quot;environment&quot;&gt;</span></code> tag, the robot cell is modeled. This includes the robot and its
+components like sensors and grippers.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;member</span> <span class="pre">id=&quot;applications&quot;&gt;</span></code> tag is a list, in which the actual applications are placed. In addition
+to the primary application, supporting applications like moving to the starting position are listed here. An
+application is a skill or a composition skill e.g. <strong>skill_sequence</strong>, as shown in the code block above, that acts
+as a container to hold multiple skills.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Later how to… tutorials will address these tags in more detail.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Check the example application files in <code class="docutils literal notranslate"><span class="pre">pitasc_common/examples</span></code>.</p>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="How_to_start_an_application.html" class="btn btn-neutral float-left" title="How to start an application" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="How_to_add_a_robot_to_an_application.html" class="btn btn-neutral float-right" title="How to add a robot to an application" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Version:</span>
+    ROS 2
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>ROS Versions</dt>
+      <dd><a href="/ros1/">ROS 1</a></dd>
+      <dd><a href="/ros2/">ROS 2</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

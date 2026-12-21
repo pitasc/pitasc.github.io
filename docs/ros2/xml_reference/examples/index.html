@@ -1,0 +1,319 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examples &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Python API reference" href="../../api_reference/python/index.html" />
+    <link rel="prev" title="Scripts" href="../scripts/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            pitasc on ROS 2 Jazzy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/fundamentals/index.html">Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../user_guide/how-to/index.html">How-To</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">XML reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../skills/index.html">Skills</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../monitors/index.html">Monitors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scripts/index.html">Scripts</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#a-minimal-application">A minimal application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reference-examples">Reference examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-rospkg-substitution">The <code class="docutils literal notranslate"><span class="pre">{rospkg</span> <span class="pre">...}</span></code> substitution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#where-the-models-are-maintained">Where the models are maintained</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index.html#how-an-application-uses-a-model">How an application uses a model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_reference/python/index.html">Python API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">pitasc on ROS 2 Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">XML reference</a></li>
+      <li class="breadcrumb-item active">Examples</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/xml_reference/examples/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="examples">
+<h1>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h1>
+<p>An application file combines model includes, a project with its configuration
+and environment, and one or more applications. This page shows a complete,
+tracked example and links the others that the documentation refers to.</p>
+<div class="toctree-wrapper compound">
+</div>
+<section id="a-minimal-application">
+<h2>A minimal application<a class="headerlink" href="#a-minimal-application" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pitasc_common/examples/beginner/simple_move.xml</span></code> is the example the
+<a class="reference internal" href="../../user_guide/getting_started.html"><span class="doc">getting started guide</span></a> runs. A UR5 moves
+to <code class="docutils literal notranslate"><span class="pre">target1</span></code> three times, each with a different offset.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">pitasc_common/examples/beginner/simple_move.xml</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+
+<span class="cm">&lt;!-- This example application shows a minimal project.</span>
+
+<span class="cm">A UR5 moves to a target (LIN). Then the application terminates.</span>
+<span class="cm">--&gt;</span>
+
+<span class="nt">&lt;pitasc&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;models&gt;</span>
+<span class="w">        </span><span class="cm">&lt;!-- Include pitasc --&gt;</span>
+<span class="w">        </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">package=</span><span class="s">"pitasc_library"</span><span class="w"> </span><span class="na">file=</span><span class="s">"models/pitasc.xml"</span><span class="nt">/&gt;</span>
+
+<span class="w">        </span><span class="cm">&lt;!-- Include the UR5 --&gt;</span>
+<span class="w">        </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">package=</span><span class="s">"pitasc_library"</span><span class="w"> </span><span class="na">file=</span><span class="s">"universal_robots/ur.xml"</span><span class="nt">/&gt;</span>
+
+<span class="w">        </span><span class="cm">&lt;!-- Include the skills --&gt;</span>
+<span class="w">        </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">package=</span><span class="s">"pitasc_library"</span><span class="w"> </span><span class="na">file=</span><span class="s">"models/skills.xml"</span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;/models&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Create a project --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"project"</span><span class="nt">&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"configuration"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="cm">&lt;!-- Use the default configuration with recommended settings --&gt;</span>
+<span class="w">            </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">id=</span><span class="s">"configuration"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"default_configuration"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/member&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"environment"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="cm">&lt;!-- Add a UR5 --&gt;</span>
+<span class="w">            </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"robot_ur5"</span><span class="nt">&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"robot_driver.max_velocity"</span><span class="nt">&gt;</span>2.0<span class="nt">&lt;/member&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"robot_driver.max_acceleration"</span><span class="nt">&gt;</span>3.0<span class="nt">&lt;/member&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/clone&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/member&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"applications"</span><span class="nt">&gt;</span>
+
+<span class="w">            </span><span class="cm">&lt;!-- Use a skill sequence as a container --&gt;</span>
+<span class="w">            </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_sequence"</span><span class="nt">&gt;</span>
+
+<span class="w">                </span><span class="cm">&lt;!-- Use the UR5 for this skill (and for its subskill) --&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"robot"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"environment.robot_ur5"</span><span class="nt">/&gt;</span>
+
+<span class="w">                </span><span class="cm">&lt;!-- Add subskill(s) --&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"skills"</span><span class="nt">&gt;</span>
+
+<span class="w">                    </span><span class="cm">&lt;!-- Move to target1 (lin) --&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_lin"</span><span class="nt">&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"tool_frame"</span><span class="nt">&gt;</span>tool<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_frame"</span><span class="nt">&gt;</span>target1<span class="nt">&lt;/member&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/clone&gt;</span>
+
+<span class="w">                    </span><span class="cm">&lt;!-- Move to target1 (lin) but offset x --&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_lin"</span><span class="nt">&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"tool_frame"</span><span class="nt">&gt;</span>tool<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_frame"</span><span class="nt">&gt;</span>target1<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_offsets"</span><span class="nt">&gt;</span>0.05,<span class="w"> </span>0.0,<span class="w"> </span>0.0,<span class="w"> </span>0,<span class="w"> </span>0,<span class="w"> </span>0<span class="nt">&lt;/member&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/clone&gt;</span>
+
+<span class="w">                    </span><span class="cm">&lt;!-- Move to target1 (lin) but offset y --&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_lin"</span><span class="nt">&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"tool_frame"</span><span class="nt">&gt;</span>tool<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_frame"</span><span class="nt">&gt;</span>target1<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_offsets"</span><span class="nt">&gt;</span>0,<span class="w"> </span>0.05,<span class="w"> </span>0,<span class="w"> </span>0,<span class="w"> </span>0,<span class="w"> </span>0<span class="nt">&lt;/member&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/clone&gt;</span>
+
+<span class="w">                    </span><span class="cm">&lt;!-- Move to target1 (lin) but offset z --&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_lin"</span><span class="nt">&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"tool_frame"</span><span class="nt">&gt;</span>tool<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_frame"</span><span class="nt">&gt;</span>target1<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_offsets"</span><span class="nt">&gt;</span>0,<span class="w"> </span>0,<span class="w"> </span>0.05,<span class="w"> </span>0,<span class="w"> </span>0,<span class="w"> </span>0<span class="nt">&lt;/member&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/clone&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/member&gt;</span>
+
+<span class="w">            </span><span class="nt">&lt;/clone&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;/member&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;/clone&gt;</span>
+
+<span class="nt">&lt;/pitasc&gt;</span>
+</pre></div>
+</div>
+</div>
+<p>The file has three levels:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;models&gt;</span></code> includes the model files. <code class="docutils literal notranslate"><span class="pre">models/pitasc.xml</span></code> brings in the base
+types (parameters, drivers, kinematics, coordination, project structure),
+<code class="docutils literal notranslate"><span class="pre">models/skills.xml</span></code> the skills, and <code class="docutils literal notranslate"><span class="pre">universal_robots/ur.xml</span></code> the robot
+description.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;clone</span> <span class="pre">prototype=&quot;project&quot;&gt;</span></code> creates the project. Its <code class="docutils literal notranslate"><span class="pre">configuration</span></code> member
+selects a configuration (here <code class="docutils literal notranslate"><span class="pre">default_configuration</span></code>), its <code class="docutils literal notranslate"><span class="pre">environment</span></code>
+member declares the hardware — the UR5 with its velocity and acceleration
+limits — and its <code class="docutils literal notranslate"><span class="pre">applications</span></code> member holds the applications.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;clone</span> <span class="pre">prototype=&quot;skill_sequence&quot;&gt;</span></code> is the application. <code class="docutils literal notranslate"><span class="pre">robot</span></code> references the
+robot of the environment, and <code class="docutils literal notranslate"><span class="pre">skills</span></code> contains the skills in the order they
+run. Each <code class="docutils literal notranslate"><span class="pre">skill_lin</span></code> names the <code class="docutils literal notranslate"><span class="pre">tool_frame</span></code> and the <code class="docutils literal notranslate"><span class="pre">target_frame</span></code>, and
+optionally an offset.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">reference_id</span></code> attribute creates a reference instead of a copy: the
+<code class="docutils literal notranslate"><span class="pre">robot</span></code> member of the application points at <code class="docutils literal notranslate"><span class="pre">environment.robot_ur5</span></code>, so both use
+the same object.</p>
+</section>
+<section id="reference-examples">
+<h2>Reference examples<a class="headerlink" href="#reference-examples" title="Link to this heading"></a></h2>
+<p>These examples are tracked in the repository and are the ones this documentation
+refers to:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/beginner/forces.xml"><code class="docutils literal notranslate"><span class="pre">examples/beginner/forces.xml</span></code></a></p></td>
+<td><p>The force-controlled sequence of the getting started guide: guarded approach, push, push-and-settle, guarded slide, and the figures shown there.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/beginner/multiple_apps.xml"><code class="docutils literal notranslate"><span class="pre">examples/beginner/multiple_apps.xml</span></code></a></p></td>
+<td><p>A project with two applications, which is why <code class="docutils literal notranslate"><span class="pre">file_reader</span></code> needs the application name for it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/scripts/io.xml"><code class="docutils literal notranslate"><span class="pre">examples/scripts/io.xml</span></code></a></p></td>
+<td><p>Scripts that call ROS services from inside a skill.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/scripts/logging.xml"><code class="docutils literal notranslate"><span class="pre">examples/scripts/logging.xml</span></code></a></p></td>
+<td><p>The logging scripts and skills, including the <code class="docutils literal notranslate"><span class="pre">{rospkg</span> <span class="pre">...}</span></code> file name substitution.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/monitors/io.xml"><code class="docutils literal notranslate"><span class="pre">examples/monitors/io.xml</span></code></a></p></td>
+<td><p>Monitors that react to ROS topics and services.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The complete set is the <code class="docutils literal notranslate"><span class="pre">examples/</span></code> directory of <code class="docutils literal notranslate"><span class="pre">pitasc_common</span></code>; see
+<a class="reference internal" href="../../user_guide/getting_started.html"><span class="doc">Getting started</span></a> for how to run an example and
+<code class="docutils literal notranslate"><span class="pre">pitasc_common/examples/README.md</span></code> for the folder overview.</p>
+</section>
+<section id="the-rospkg-substitution">
+<h2>The <code class="docutils literal notranslate"><span class="pre">{rospkg</span> <span class="pre">...}</span></code> substitution<a class="headerlink" href="#the-rospkg-substitution" title="Link to this heading"></a></h2>
+<p>A string parameter may contain <code class="docutils literal notranslate"><span class="pre">{rospkg</span> <span class="pre">&lt;package&gt;}</span></code>, which pitasc replaces with
+the share directory of that package at run time. <code class="docutils literal notranslate"><span class="pre">logging.xml</span></code> uses it to write
+log files next to the example:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"file_name"</span><span class="nt">&gt;</span>{rospkg<span class="w"> </span>pitasc_common}/examples/scripts/logs/{time<span class="w"> </span>%F}_error_lin.csv<span class="nt">&lt;/member&gt;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">{time</span> <span class="pre">&lt;format&gt;}</span></code> is the second substitution: it inserts the current time,
+formatted with <code class="docutils literal notranslate"><span class="pre">std::strftime</span></code>. This is a pitasc XML feature, not a ROS 1
+import — see
+<a class="reference internal" href="../../user_guide/how-to/beginner/How_to_log_data.html"><span class="doc">How to log data</span></a> for the logging scripts
+themselves.</p>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../user_guide/fundamentals/index.html"><span class="doc">Fundamentals</span></a> for the concepts (parameters, skills,
+scripts, monitors, transitions, applications).</p></li>
+<li><p><a class="reference internal" href="../../user_guide/how-to/beginner/How_to_create_an_application.html"><span class="doc">How to create an application</span></a> for a
+step-by-step guide to writing such a file.</p></li>
+<li><p><a class="reference internal" href="../skills/index.html"><span class="doc">Skills</span></a>, <a class="reference internal" href="../monitors/index.html"><span class="doc">Monitors</span></a> and <a class="reference internal" href="../scripts/index.html"><span class="doc">Scripts</span></a> for the
+models an application can use.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../scripts/index.html" class="btn btn-neutral float-left" title="Scripts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../api_reference/python/index.html" class="btn btn-neutral float-right" title="Python API reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Version:</span>
+    ROS 2
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>ROS Versions</dt>
+      <dd><a href="/ros1/">ROS 1</a></dd>
+      <dd><a href="/ros2/">ROS 2</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

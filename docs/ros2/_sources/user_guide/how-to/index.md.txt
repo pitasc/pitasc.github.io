@@ -1,0 +1,14 @@
+# How-To
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+beginner/index
+advanced/index
+```
+
+| Section | Content |
+| --- | --- |
+| {doc}`beginner/index` | How-To guides aimed at beginner users |
+| {doc}`advanced/index` | How-To guides aimed at more experienced developers |

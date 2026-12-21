@@ -1,0 +1,320 @@
+# How to create a custom monitor
+
+This guide explains how to add a monitor. A monitor has two parts: the structure,
+declared in an XML model file, and the implementation, in a C++ source file. The
+XML names the shared library and the factory function that the runtime loads when
+an application uses the monitor.
+
+Everything below applies to the ROS 2 Jazzy edition. It needs no ROS-specific
+code: monitors are runtime components of `cppitasc`, so the same model files and
+sources work in the offline mode as well.
+
+## File layout
+
+Create the XML, the `.cpp` file and, if you need one, the `.hpp` file in a
+package that is part of the workspace. Place the model file in a `models/`
+directory, the implementation in `src/monitors/` and the header in
+`include/<package_name>/monitors/`:
+
+```text
+package_name
+├── models
+│   └── monitor_[monitor_name].xml          <-- model definition
+├── include
+│   └── package_name
+│       └── monitors
+│           └── monitor_[monitor_name].hpp  <-- optional header
+├── src
+│   └── monitors
+│       └── monitor_[monitor_name].cpp      <-- implementation
+├── package.xml
+└── CMakeLists.txt
+```
+
+## The model
+
+### Include the base monitor
+
+Add the monitor model file to the `<models>` section of the application, next to
+the pitasc library:
+
+```xml
+<pitasc>
+    <models>
+        <include package="pitasc_library" file="models/pitasc.xml"/>
+        <include package="package_name" file="models/monitor_[monitor_name].xml"/>
+        ...
+```
+
+The model file itself declares the new type right after its includes:
+
+```xml
+<type id="monitor_[monitor_name]" prototype="monitor">
+    <!-- monitor body -->
+</type>
+```
+
+`id` is the name the application uses. `prototype` is the monitor this one is
+derived from; use `monitor` for a new monitor, or the id of an existing monitor
+to extend it.
+
+### Metadata
+
+```xml
+<meta>
+    <member id="description">Description</member>
+    <member id="categories">category_1, category_2</member>
+    <member id="visibility">basic</member>
+    <member id="implementation">
+        <!-- implementation details -->
+    </member>
+</meta>
+```
+
+- `description` describes the monitor; it is shown in generated documentation.
+- `categories` sorts the monitor, e.g. in a GUI. See the
+  {doc}`monitor reference <../../../xml_reference/monitors/index>` for the
+  categories used by the library monitors.
+- `visibility` is one of `required`, `basic`, `expert` or `hidden`. Use `basic`
+  unless the monitor is meant for a narrower audience.
+
+### How the XML names the shared library and the factory
+
+The `implementation` member tells the runtime which code to create. The
+`orocos` clone is the classic form (the name is historical; it is the runtime
+component interface, not an Orocos dependency):
+
+```xml
+<member id="implementation">
+    <clone prototype="orocos">
+        <member id="package">package_name_monitors</member>
+        <member id="component">CppMonitorClassName</member>
+    </clone>
+</member>
+```
+
+- `package` is the **name of the shared library**, without the `lib` prefix and
+  without `.so`. At runtime pitasc opens `lib<package>.so` from the library path
+  of the sourced workspace and looks up two functions: `create<component>` and
+  `destroy<component>`. So the pair above requires a
+  `libpackage_name_monitors.so` that exports `createCppMonitorClassName` and
+  `destroyCppMonitorClassName`. The `RUNTIME_COMPONENT(...)` macro at the end of
+  the implementation generates exactly these two symbols (see below).
+- `component` is the C++ class name.
+
+The built-in monitors follow the same scheme. `monitor_duration` for example
+names `cppitasc_monitors` and `DurationMonitor`, which is the
+`cppitasc_monitors` target of `cppitasc`:
+
+```xml
+<clone prototype="orocos">
+    <member id="package">cppitasc_monitors</member>
+    <member id="component">DurationMonitor</member>
+</clone>
+```
+
+There is a second form for plain C++ objects that do not use the runtime
+component interface: `implementation.cpp` with `lib` (shared library) and
+`class` members. Monitors and scripts use the `orocos` form.
+
+If the library cannot be found, starting the application fails with
+`Shared library 'lib...so' NOT FOUND!`; if the symbol is missing, with
+`... DOES NOT CONTAIN factory function for class ...`. Both messages name the
+`package` and `component` values of your model, so they point directly at a wrong
+entry in the XML.
+
+### Parameters
+
+The parameters of the monitor go into the `<data>` tag:
+
+```xml
+</meta>
+<data>
+    <type id="duration" prototype="float_parameter">
+        <meta>
+            <member id="description">The amount of time to wait until triggering</member>
+            <member id="visibility">required</member>
+        </meta>
+    </type>
+</data>
+```
+
+Adding parameters is described in
+{doc}`How_to_add_a_parameter_to_a_skill_monitor_etc`.
+
+### Complete example
+
+The definition of `monitor_duration` from the pitasc library:
+
+```xml
+<type id="monitor_duration" prototype="monitor">
+    <meta>
+        <member id="description">Triggers after a certain time.</member>
+        <member id="categories">logic</member>
+        <member id="implementation">
+            <clone prototype="orocos">
+                <member id="package">cppitasc_monitors</member>
+                <member id="component">DurationMonitor</member>
+            </clone>
+        </member>
+    </meta>
+    <data>
+        <type id="duration" prototype="float_parameter">
+            <meta>
+                <member id="description">The amount of time to wait until triggering</member>
+                <member id="visibility">required</member>
+            </meta>
+        </type>
+    </data>
+</type>
+```
+
+## The implementation
+
+Derive from `Monitor`, which lives in the `cppitasc` package:
+
+```cpp
+#include "cppitasc/coordination/monitor.hpp"
+
+class MonitorName : public Monitor {
+    // add your members here
+};
+```
+
+The base class calls the following functions during the life cycle of the
+surrounding skill. The ones you normally override are highlighted by their use
+in the example below:
+
+```text
+init()        Called by the factory after object creation. Read the XML parameters here.
+onConfigure() Called when an application is started, to configure the component.
+onStart()     Called when the component is started (when its skill is entered).
+onUpdate()    Called on every update of the skill.
+onPause()     Called when the component is paused.
+onResume()    Called when the component is resumed.
+onStop()      Called when the component is stopped (when its skill is exited).
+onCleanup()   Called when an application is stopped, to clean up the component.
+```
+
+Override the functions you need and return the result of the base implementation
+at the end (unless the function returns `void`):
+
+```cpp
+bool MonitorName::onStart()
+{
+    // your logic
+    return Monitor::onStart();
+}
+```
+
+To end the skill, call `fire()`, which is inherited from `Monitor`:
+
+```cpp
+void MonitorName::onUpdate(const Tick& t)
+{
+    if (condition) {
+        fire();
+    }
+
+    return Monitor::onUpdate(t);
+}
+```
+
+The `Operator` class makes such a condition configurable from the XML; see
+{doc}`How_to_use_the_operator_class`.
+
+Reading the parameters declared in the `<data>` section is described in
+{doc}`How_to_access_parameter_inside_cpp_files`.
+
+Finally, export the factory functions with the macro, at the end of the `.cpp`
+file:
+
+```cpp
+RUNTIME_COMPONENT(MonitorName)
+```
+
+### Example
+
+`DurationMonitor` from `cppitasc`, which is the implementation behind
+`monitor_duration`. It has no header file: the declaration and the definition
+are both in the `.cpp` file. The source is at
+[`cppitasc/src/monitors/monitor_duration.cpp`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/monitors/monitor_duration.cpp).
+
+```cpp
+#include <chrono>
+
+#include <boost/algorithm/string/predicate.hpp>
+
+#include "cppitasc/coordination/monitor.hpp"
+#include "cppitasc/coordination/skills.hpp"
+
+class DurationMonitor : public Monitor {
+public:
+    explicit DurationMonitor(const string& name)
+        : Monitor(name)
+    {
+    }
+
+    bool init(Dict& params) override
+    {
+        pi_debug("Init component '{}'", getName());
+
+        extract(params["duration"], duration_);
+
+        setDependencies({});
+
+        return Monitor::init(params);
+    }
+
+protected:
+    bool onStart() final { return Monitor::onStart(); }
+
+    void onUpdate(const Tick& t) final
+    {
+        if (just_started_) {
+            time_ = t;
+        }
+        auto elapsed_seconds = std::chrono::duration_cast<std::chrono::duration<double>>(t - time_).count();
+        if (elapsed_seconds >= duration_) {
+            fire();
+        }
+    }
+
+protected:
+    Clock::time_point time_;
+    double duration_{0.0};
+};
+
+RUNTIME_COMPONENT(DurationMonitor)
+```
+
+## Build and install the library
+
+The monitoring library has to be a shared library in the install space of the
+workspace, because pitasc loads it at run time by name. The installed ament
+example in this repository is
+[`pitasc_ros/CMakeLists.txt`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_ros/CMakeLists.txt):
+it declares `add_library(pitasc_ros_scripts SHARED ...)`, links the `cppitasc`
+targets and installs the result with `LIBRARY DESTINATION lib`. Its
+`LINK_FLAGS` keep the factory symbols (`-Wl,--export-dynamic -Wl,-u,create...`)
+so that they survive optimization and linking.
+
+Use that file as the pattern for a monitor library of your own:
+
+- `add_library(<package_name>_monitors SHARED src/monitors/monitor_[monitor_name].cpp)`
+- `target_link_libraries(...)` with the `cppitasc::cppitasc_*` targets and the
+  ROS interfaces you use,
+- `install(TARGETS <package_name>_monitors LIBRARY DESTINATION lib)`.
+
+pitasc opens the library by bare name, so it has to be installed into a directory
+that the loader searches — the `lib` directory of an install space that is
+sourced, or a directory on `LD_LIBRARY_PATH`.
+
+An external package built outside this repository is not covered by the CI of
+this edition, so it is not documented here as a recipe; the packaged example
+above is the tested one.
+
+## Use the monitor
+
+After rebuilding and sourcing the workspace, the monitor can be attached to a
+skill as described in {doc}`../beginner/How_to_attach_a_monitor_to_a_skill`.

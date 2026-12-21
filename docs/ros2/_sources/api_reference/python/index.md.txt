@@ -1,0 +1,108 @@
+# Python API reference
+
+The Python API is the same in the ROS 2 and the offline edition: it is the
+`pitasc` package for the model and the `cppitasc` bindings for the runtime.
+Neither needs a ROS graph for the model part, and the runtime of the offline
+edition deliberately runs without one.
+
+This page is a map, not a generated API listing: the modules are documented by
+their source, which is always current for the branch you are reading.
+
+## Model access
+
+The model is the in-memory representation of an application file: parameters,
+skills, monitors, scripts and the project structure.
+
+| Module | Source | Purpose |
+| --- | --- | --- |
+| `pitasc.model.Model` | [`pitasc/src/pitasc/model.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/model.py) | Loads, creates and modifies models, and imports existing XML files. |
+| `pitasc.model_interface.SimpleInterface` | [`pitasc/src/pitasc/model_interface.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/model_interface.py) | Convenience access to a model: attribute-style navigation of the parameters. |
+| `pitasc.model_element.PitascModelElement` | [`pitasc/src/pitasc/model_element.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/model_element.py) | Base class of the model elements; convenience tools on top of the parameter model. |
+| `pitasc.parameter_model.ParameterModel` | [`pitasc/src/pitasc/parameter_model.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/parameter_model.py) | The parameter tree itself: creating and modifying elements. |
+
+`Model` is the general interface, `SimpleInterface` the shorthand for reading and
+writing parameter values. `ParameterModel` is the layer both build on.
+
+### Loading an application file
+
+`Model.import_ros_file(package, file_name)` returns a `(success, message)` tuple
+and never raises for a missing package or file:
+
+```python
+from pitasc.model import Model
+
+model = Model()
+success, message = model.import_ros_file("pitasc_common", "examples/beginner/simple_move.xml")
+if not success:
+    raise RuntimeError("loading failed: " + message)
+
+print(message)                 # "Successfully loaded '.../simple_move.xml' in 0.0xx sec"
+print(model.get_app_names())   # e.g. ['skill_sequence']
+```
+
+`get_app_names()` lists the applications of the loaded project. For a file with
+several applications, this is the list that `file_reader` and the `run` service
+expect a name from.
+
+This example only needs the model. It needs the `pitasc_common` package to be
+found, so the workspace has to be sourced; it does not need a running node, a
+simulator or a ROS graph.
+
+## Runtime access
+
+| Module | Source | Purpose |
+| --- | --- | --- |
+| `cppitasc.runtime` | [`cppitasc/src/python/runtime.cpp`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/python/runtime.cpp) | The executor: starting applications, stepping the control loop, reading commands, querying the outcome. |
+| `cppitasc.logging` | [`cppitasc/src/python/logging.cpp`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/python/logging.cpp) | The log level and the logging sinks of the runtime. |
+
+The runtime classes are compiled bindings, so they only exist in a built
+workspace.
+
+### Running an application from Python
+
+Executing an application from Python is not a one-liner: the executor has to be
+configured, the interpreter has to stay alive until the outcome has been read,
+and the runtime objects have to be released in the right order. This is the path
+that `test_python_executor_runs_example` in
+[`pitasc_common/test/ros2/test_executor_ros2.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/test/ros2/test_executor_ros2.py)
+takes, and that test is the working reference:
+
+```python
+from cppitasc.runtime import Executor, roscpp_init
+from pitasc.model import Model
+
+roscpp_init("my_python_executor", [])
+
+model = Model()
+loaded, message = model.import_ros_file("pitasc_common", "examples/beginner/simple_move.xml")
+if not loaded:
+    raise RuntimeError("load failed: " + message)
+
+executor = Executor(model)
+outcome = executor.run("", {})   # blocks, performs the cleanup
+print(outcome)                   # "succeeded"
+```
+
+`Executor.run` performs the cleanup itself; calling `cleanup()` afterwards raises.
+Check the outcome inside the interpreter and let the process exit only after the
+runtime has been torn down — an interpreter that is torn down while the executor
+is still alive can hang at exit. That is why the offline checks are driven by
+`python -c` calls of a module (see below) and by the test, not by a shell recipe.
+
+## Offline use
+
+The offline edition exposes the same modules without a ROS graph:
+{ref}`the installation guide <offline>` explains how to build it and how to run
+the bundled self-check,
+`python3 -c 'from pitasc import check_rl_setup as check; check.run_checks(check.setup_checks())'`.
+That module exercises exactly the entry points listed above: `SimpleInterface`
+for the model, `Executor` and `RuntimeAccess` for the runtime, and
+`cppitasc.logging` for the log level.
+
+## Where to look next
+
+- {doc}`../../user_guide/fundamentals/index` describes the concepts the model
+  represents.
+- {doc}`../../user_guide/how-to/advanced/How_to_access_parameter_inside_cpp_files`
+  describes the C++ side of the same parameter model.
+- {doc}`../../xml_reference/index` lists the models an application can contain.

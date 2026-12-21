@@ -1,0 +1,82 @@
+# Examples
+
+An application file combines model includes, a project with its configuration
+and environment, and one or more applications. This page shows a complete,
+tracked example and links the others that the documentation refers to.
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+```
+
+## A minimal application
+
+`pitasc_common/examples/beginner/simple_move.xml` is the example the
+{doc}`getting started guide <../../user_guide/getting_started>` runs. A UR5 moves
+to `target1` three times, each with a different offset.
+
+```{literalinclude} ../../../pitasc_common/examples/beginner/simple_move.xml
+:language: xml
+:caption: pitasc_common/examples/beginner/simple_move.xml
+```
+
+The file has three levels:
+
+- `<models>` includes the model files. `models/pitasc.xml` brings in the base
+  types (parameters, drivers, kinematics, coordination, project structure),
+  `models/skills.xml` the skills, and `universal_robots/ur.xml` the robot
+  description.
+- `<clone prototype="project">` creates the project. Its `configuration` member
+  selects a configuration (here `default_configuration`), its `environment`
+  member declares the hardware — the UR5 with its velocity and acceleration
+  limits — and its `applications` member holds the applications.
+- `<clone prototype="skill_sequence">` is the application. `robot` references the
+  robot of the environment, and `skills` contains the skills in the order they
+  run. Each `skill_lin` names the `tool_frame` and the `target_frame`, and
+  optionally an offset.
+
+The `reference_id` attribute creates a reference instead of a copy: the
+`robot` member of the application points at `environment.robot_ur5`, so both use
+the same object.
+
+## Reference examples
+
+These examples are tracked in the repository and are the ones this documentation
+refers to:
+
+| Example | Content |
+| --- | --- |
+| [`examples/beginner/forces.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/beginner/forces.xml) | The force-controlled sequence of the getting started guide: guarded approach, push, push-and-settle, guarded slide, and the figures shown there. |
+| [`examples/beginner/multiple_apps.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/beginner/multiple_apps.xml) | A project with two applications, which is why `file_reader` needs the application name for it. |
+| [`examples/scripts/io.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/scripts/io.xml) | Scripts that call ROS services from inside a skill. |
+| [`examples/scripts/logging.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/scripts/logging.xml) | The logging scripts and skills, including the `{rospkg ...}` file name substitution. |
+| [`examples/monitors/io.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/monitors/io.xml) | Monitors that react to ROS topics and services. |
+
+The complete set is the `examples/` directory of `pitasc_common`; see
+{doc}`../../user_guide/getting_started` for how to run an example and
+`pitasc_common/examples/README.md` for the folder overview.
+
+## The `{rospkg ...}` substitution
+
+A string parameter may contain `{rospkg <package>}`, which pitasc replaces with
+the share directory of that package at run time. `logging.xml` uses it to write
+log files next to the example:
+
+```xml
+<member id="file_name">{rospkg pitasc_common}/examples/scripts/logs/{time %F}_error_lin.csv</member>
+```
+
+`{time <format>}` is the second substitution: it inserts the current time,
+formatted with `std::strftime`. This is a pitasc XML feature, not a ROS 1
+import — see
+{doc}`../../user_guide/how-to/beginner/How_to_log_data` for the logging scripts
+themselves.
+
+## Where to go next
+
+- {doc}`../../user_guide/fundamentals/index` for the concepts (parameters, skills,
+  scripts, monitors, transitions, applications).
+- {doc}`../../user_guide/how-to/beginner/How_to_create_an_application` for a
+  step-by-step guide to writing such a file.
+- {doc}`../skills/index`, {doc}`../monitors/index` and {doc}`../scripts/index` for the
+  models an application can use.

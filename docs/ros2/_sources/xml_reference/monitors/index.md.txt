@@ -1,0 +1,105 @@
+# Monitors
+
+A monitor model defines monitor behaviour: the C++ implementation behind it and the
+parameters an application can set. Applications create a monitor with
+`<clone prototype="monitor_...">`.
+
+The entries below are the monitor models of the `pitasc_library` package, grouped
+by their `categories` metadata. They are read directly from the repository, which
+is why this page does not repeat every parameter: open the model file for the
+full `<data>` section of an entry.
+
+- [`pitasc_library/models/monitors.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/monitors.xml): the include file
+  that pulls in all monitor models.
+- [`pitasc_library/monitors/`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/monitors): the model files themselves.
+
+40 models are currently defined.
+
+## Geometry
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `monitor_wait_for_transform` | geometry | Triggers when a frame becomes available. |
+| `monitor_distance` | geometry | Triggers when each frame's coordinate relative to a reference frame exceeds a certain threshold. Every coordinate is handled individually. Triggers when true for every coordinate. |
+| `monitor_relative_distance` | geometry | Triggers when a frame moved a certain relative distance. |
+| `monitor_ptp_distance` | geometry | Compares distances of the current joint states and the target joints states to the given distances values. |
+| `monitor_frame_in_box` | geometry | Check whether a frame lies inside a bounding box. |
+
+## Internal
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `monitor_ros_service` | internal | Prototype for ROS service monitors |
+| `monitor_action_caller` | internal | A prototype for ROS action caller monitors |
+| `monitor_ros_topic` | internal | Prototype for ROS topic monitors |
+| `monitor_ros_topic_with_operator` | internal | Prototype for ROS topic monitors with operator |
+
+## I/O
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `monitor_ros_empty_service` | io | Triggers when a ROS Empty service is called |
+| `monitor_ros_trigger_service` | io | Triggers when a ROS Trigger service is called |
+| `monitor_ros_setbool_service` | io | Triggers when a ROS SetBool service is called |
+| `monitor_ros_fireevent_service` | io | Fires an event with eventname given by service call |
+| `monitor_ros_fireevent_rostopic` | io | Monitor which fires events according to the values on rostopic input. |
+| `monitor_ros_bool_topic` | io | Triggers when a ROS bool topic has a desired value |
+| `monitor_ros_int8_topic` | io | Triggers when a ROS int8 topic has a desired value. |
+| `monitor_user_confirm` | io | Opens a dialog window to receive confirmation from the user. |
+
+## Logic
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `monitor_nop` | logic | Monitor that never fires |
+| `monitor_sync` | logic | Contains other monitors and triggers when all sub-events match. |
+| `monitor_cycle_counter` | logic | Triggers after a certain number of cycles. |
+| `monitor_execution_counter` | logic | Triggers after a certain number of executions of the parent skill. Can trigger a **reject_event** if the number of exections is not reached yet. |
+| `monitor_duration` | logic | Triggers after a certain time. |
+| `monitor_script_result` | logic | Triggers when a script returns a certain result. |
+| `monitor_trigger_script_result` | logic | Triggers when a script calling a trigger-like service finishes. |
+
+## Measurements
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `monitor_control_error` | measurements | Checks control_errors (desired vs. measured values) |
+| `monitor_threshold` | measurements | Triggers when a measurement exceeds a certain threshold. |
+| `monitor_wrench` | measurements | Triggers when a wrench component exceeds a certain threshold. |
+| `monitor_topic_threshold` | measurements | Triggers when a value in a topic exceeds a certain threshold. |
+
+## Other
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `value_event_pair` |  | Value-Event pair for usage within monitor_ros_fireevent_rostopic |
+| `monitor_ros_int16_topic` |  | Triggers when a ROS int16 topic has a desired value. |
+| `monitor_ros_int32_topic` |  | Triggers when a ROS int32 topic has a desired value. |
+| `monitor_ros_int64_topic` |  | Triggers when a ROS int64 topic has a desired value. |
+| `monitor_ros_uint8_topic` |  | Triggers when a ROS uint8 topic has a desired value. |
+| `monitor_ros_uint16_topic` |  | Triggers when a ROS uint16 topic has a desired value. |
+| `monitor_ros_uint32_topic` |  | Triggers when a ROS uint32 topic has a desired value. |
+| `monitor_ros_uint64_topic` |  | Triggers when a ROS uint64 topic has a desired value. |
+| `monitor_ros_float32_topic` |  | Triggers when a ROS float32 topic exceeds a desired value (depending on operator). |
+| `monitor_ros_float64_topic` |  | Triggers when a ROS float64 topic has a desired value. |
+| `monitor_ros_string_topic` |  | Triggers when a ROS string topic has a desired value (depending on operator) |
+| `monitor_rosparam` |  | Reads a rosparam and fires if the rosparam exists and matches given value |
+
+## Attaching a monitor
+
+A monitor is attached to the skill it observes; see
+{doc}`../../user_guide/how-to/beginner/How_to_attach_a_monitor_to_a_skill`.
+
+## Parameters and visibility
+
+The entries of a model's `<data>` section are its parameters. Their `visibility`
+is `required`, `basic`, `expert` or `hidden`. Models with the category `internal`
+are prototypes for other models and are not meant to be used directly in an
+application.
+
+## Writing your own model
+
+{doc}`../../user_guide/how-to/advanced/How_to_create_a_custom_monitor`
+describes the XML and the C++ part of a custom monitor, and
+{doc}`../../user_guide/how-to/advanced/How_to_add_a_parameter_to_a_skill_monitor_etc`
+how to add parameters to it.

@@ -1,0 +1,173 @@
+# Getting started
+
+pitasc applications are defined in an XML file. The `file_reader` executable
+loads such a file from a package and immediately executes one application of it.
+The examples of the `pitasc_common` package run against a lightweight joint
+simulator (`microsim`), so you can try the framework without a robot.
+
+Source the environment in every terminal you open. Use the workspace you built
+on the {doc}`installation` page, or the binary archive you extracted:
+
+```console
+$ source /opt/ros/jazzy/setup.bash
+$ source "$HOME/pitasc-jazzy-ws/install/setup.bash"
+```
+
+For the binary archive, the second line is
+`source "$HOME/pitasc-jazzy-binary/pitasc_ros2/newest/setup.bash"`.
+
+Below, both terminals use the same domain id and restrict ROS 2 discovery to the
+local machine. This keeps the example isolated from other ROS 2 systems in the
+same network, which is what you want for a first test:
+
+```console
+$ export ROS_DOMAIN_ID=77
+$ export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+```
+
+## Run a first example
+
+### Terminal 1: start the simulation
+
+```console
+$ ros2 launch pitasc_common bringup_examples.launch.py gui:=False position_noise_std:=0.0 wrench_noise_std:=0.0
+```
+
+The launch file starts the robot state publisher with the UR5 description, the
+static transforms the examples use (`world`, `target1`, `start_position`, ...),
+the `microsim` joint simulator and a joint velocity republisher. The two noise
+parameters are set to zero so the simulated motion is repeatable, and
+`gui:=False` starts without RViz.
+
+Leave the launch running. To check that the simulator is up, open a third
+terminal, source the environment and the two exports as above, and wait for one
+joint state message:
+
+```console
+$ ros2 topic echo --once /joint_states
+```
+
+If it answers `WARNING: topic [/joint_states] does not appear to be published yet`
+and stops immediately, discovery has not finished in that shell. `--once` does
+not wait for the topic to appear, so repeat the command after a few seconds, or
+check with `ros2 node list` that `/micro_simulator` is there.
+
+### Terminal 2: run an application
+
+```console
+$ ros2 run cppitasc file_reader pitasc_common examples/beginner/simple_move.xml
+```
+
+`file_reader` takes the package name and the path of the XML file relative to
+that package's share directory. It runs the only application of
+`simple_move.xml` and exits when the application has finished.
+
+You have a working setup when the simulated joint states move, `/joint_vel`
+carries nonzero velocities while the application runs, and the process exits
+normally. To watch the velocities, use a third terminal:
+
+```console
+$ ros2 topic echo /joint_vel
+```
+
+### Optional: watch the motion in RViz
+
+RViz needs a display, so this only works on a desktop machine or through X11
+forwarding:
+
+```console
+$ sudo apt install ros-jazzy-rviz2
+$ ros2 launch pitasc_common bringup_examples.launch.py gui:=True position_noise_std:=0.0 wrench_noise_std:=0.0
+```
+
+The launch file loads the `pitasc_3d.rviz` configuration from the
+`pitasc_common` share directory.
+
+## A force-controlled example
+
+`forces.xml` uses many of the skills that real applications are built from. Run
+it the same way, with the simulation from terminal 1 still running:
+
+```console
+$ ros2 run cppitasc file_reader pitasc_common examples/beginner/forces.xml
+```
+
+The application first moves the robot towards the surface (position control),
+then establishes contact, holds a contact force, slides along the surface while
+pushing, and returns to the start position. The `microsim` simulator takes
+maximum accelerations and velocities into account and computes contact forces
+from spring equations, so the force skills have something to control against.
+
+The four figures below are illustrations of that skill sequence, taken from the
+existing pitasc documentation. They show the simulated robot of the example, not
+a recording of your own machine.
+
+```{figure} ../_images/example_lin2.gif
+:align: center
+:width: 90%
+
+*skill_lin*: LIN movement towards the pre-position. Force skills are usually
+activated on the last millimetres or centimetres, because they involve slower
+movements and therefore take more time.
+```
+
+```{figure} ../_images/example_guarded_approach2.gif
+:align: center
+:width: 90%
+
+*skill_guarded_approach*: movement with constant velocity towards the surface
+until a contact force is measured. The exact surface position is never known, so
+the contact force carries the information that the target has been reached.
+```
+
+```{figure} ../_images/example_push2.gif
+:align: center
+:width: 90%
+
+*skill_push* / *skill_push_settle*: the force controller keeps the contact force
+within the requested range, which most subsequent process steps rely on.
+```
+
+```{figure} ../_images/example_slide.gif
+:align: center
+:width: 90%
+
+*skill_slide*: movement along the surface with constant velocity, while a force
+controller in the perpendicular direction keeps the contact neither lost nor too
+firm.
+```
+
+## Applications with a name
+
+A project can contain more than one application. `file_reader` then needs the
+name of the application to run as a third argument; without it, pitasc lists the
+available applications and aborts:
+
+```console
+$ ros2 run cppitasc file_reader pitasc_common examples/beginner/multiple_apps.xml another_application
+```
+
+## More examples
+
+All example files are in the `pitasc_common` package under `examples/`. The
+beginner folder contains the small, self-contained applications:
+`simple_move.xml`, `forces.xml`, `skill_sequence.xml`, `skill_parallel.xml`,
+`free_drive.xml`, `track_frame.xml`, `transitions.xml` and others. The
+{doc}`../xml_reference/examples/index` page shows the structure of an example
+file and links the tracked sources.
+
+Further reading:
+
+- {doc}`fundamentals/index` explains parameters, skills, scripts, monitors,
+  transitions and applications.
+- {doc}`how-to/beginner/How_to_start_an_application` shows the service and
+  action interfaces of the executor and the `pi_teacher` GUI.
+- {doc}`how-to/index` collects the remaining how-to guides.
+
+## What this quickstart does not cover
+
+The examples run on the bundled simulator. Real robot setups (KUKA and UR
+drivers, fieldbus configuration, calibration), the ROS 1 launch files of the
+package and the dual-arm test launch are not validated as a ROS 2 Jazzy
+deployment and are documented in the ROS 1 edition only. `bringup_examples.launch.py`
+is the supported user launch file of this edition.

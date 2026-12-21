@@ -1,0 +1,337 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pitasc on ROS 2 Jazzy &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="user_guide/installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            pitasc on ROS 2 Jazzy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/fundamentals/index.html">Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/how-to/index.html">How-To</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="xml_reference/index.html">XML reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_reference/python/index.html">Python API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">pitasc on ROS 2 Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">pitasc on ROS 2 Jazzy</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pitasc-on-ros-2-jazzy">
+<h1>pitasc on ROS 2 Jazzy<a class="headerlink" href="#pitasc-on-ros-2-jazzy" title="Link to this heading"></a></h1>
+<p><em>pitasc</em> is a robot control framework for sensor-based, force-controlled robot
+applications. Robot programs are not written in a robot vendor language.
+Instead, the developer arranges and parameterizes <em>skills</em>: simple commands like
+LIN and PTP movements, but also complex behaviour such as concurrent position
+and force control in different task-space dimensions. Skills are combined in an
+XML application file together with the robots they run on, the scripts that log
+or publish data, and the monitors that decide when a skill has finished. This
+documentation describes that skill-based programming workflow for the ROS 2
+port of pitasc, which targets ROS 2 Jazzy on Ubuntu 24.04.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This site documents the <strong>ROS 2 Jazzy</strong> edition only. The ROS 1 (Noetic)
+edition of pitasc keeps its own documentation; see
+<a href="/ros1/">the live ROS 1 site</a>
+for the Catkin-based setup and the ROS 1-specific instructions, which are not
+part of this edition.</p>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/installation.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/installation.html#get-the-source">Get the source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/installation.html#build-from-source">Build from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/installation.html#use-a-prebuilt-binary-package">Use a prebuilt binary package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/installation.html#build-a-local-binary-package">Build a local binary package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/installation.html#run-without-ros-offline-reinforcement-learning">Run without ROS (offline / reinforcement learning)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/installation.html#runtime-container-image-manual">Runtime container image (manual)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/installation.html#not-part-of-the-ros-2-port">Not part of the ROS 2 port</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/getting_started.html">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/getting_started.html#run-a-first-example">Run a first example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/getting_started.html#a-force-controlled-example">A force-controlled example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/getting_started.html#applications-with-a-name">Applications with a name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/getting_started.html#more-examples">More examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/getting_started.html#what-this-quickstart-does-not-cover">What this quickstart does not cover</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/fundamentals/index.html">Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/how-to/index.html">How-To</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="xml_reference/index.html">XML reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="xml_reference/index.html#where-the-models-are-maintained">Where the models are maintained</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xml_reference/index.html#how-an-application-uses-a-model">How an application uses a model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_reference/python/index.html">Python API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_reference/python/index.html#model-access">Model access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference/python/index.html#runtime-access">Runtime access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference/python/index.html#offline-use">Offline use</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference/python/index.html#where-to-look-next">Where to look next</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<section id="continuous-integration">
+<h2>Continuous integration<a class="headerlink" href="#continuous-integration" title="Link to this heading"></a></h2>
+<p>The workflows live in <code class="docutils literal notranslate"><span class="pre">.forgejo/workflows/</span></code>: <code class="docutils literal notranslate"><span class="pre">ci.yml</span></code> (style, build, offline
+build, clang-tidy lint, Allure report, binary package), <code class="docutils literal notranslate"><span class="pre">docs.yml</span></code> (this site)
+and <code class="docutils literal notranslate"><span class="pre">build-ci-images.yml</span></code> (the pre-baked image). Every job runs in a prepared
+container image, so a run does not start with an apt and rosdep install.</p>
+<section id="the-jobs-in-ci-yml">
+<h3>The jobs in <code class="docutils literal notranslate"><span class="pre">ci.yml</span></code><a class="headerlink" href="#the-jobs-in-ci-yml" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Job</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">style</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">black</span></code> and <code class="docutils literal notranslate"><span class="pre">clang-format</span></code> over the files changed by the branch (see <code class="docutils literal notranslate"><span class="pre">.pre-commit-config.yaml</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">build</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">utils/ci/build_ros2.sh</span></code> and <code class="docutils literal notranslate"><span class="pre">utils/ci/test_ros2.sh</span></code> in ROS 2 mode: 9 packages, the executor tests and the recorded-trajectory comparisons</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rosless</span></code></p></td>
+<td><p>The same two scripts with <code class="docutils literal notranslate"><span class="pre">ROSLESS=1</span></code>: only the packages without a ROS runtime, plus the offline self-check</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">utils/ci/lint_ros2.sh</span></code> builds with clang and <code class="docutils literal notranslate"><span class="pre">-DCMAKE_CXX_CLANG_TIDY</span></code>, so <code class="docutils literal notranslate"><span class="pre">.clang-tidy</span></code> is applied to every translation unit. The diagnostics are attached as an artifact; the job fails when clang cannot compile the code</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">allure</span></code></p></td>
+<td><p>Turns the JUnit XMLs and trajectory plots of both test jobs into one Allure report, publishes it and updates a single pull-request comment. It publishes only for a trusted push to <code class="docutils literal notranslate"><span class="pre">develop</span></code> or <code class="docutils literal notranslate"><span class="pre">docs/ros2-jazzy</span></code>, or for a manual run of the workflow; pull-request runs keep the report as the <code class="docutils literal notranslate"><span class="pre">allure-report</span></code> artifact. It fails when the artifacts contain no results or when <code class="docutils literal notranslate"><span class="pre">PAGES_URL</span></code>/<code class="docutils literal notranslate"><span class="pre">PAGES_UPLOAD_TOKEN</span></code> are missing: a job whose only purpose is publishing must not look green when it published nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">binaries</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">utils/build_binaries/build_package_ros2.sh</span></code>: a relocatable <code class="docutils literal notranslate"><span class="pre">tar.xz</span></code>, uploaded as an artifact</p></td>
+</tr>
+</tbody>
+</table>
+<p>A green <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">test</span></code> that collected nothing does not pass: <code class="docutils literal notranslate"><span class="pre">test_ros2.sh</span></code>
+checks that every result file the mode must produce exists.</p>
+</section>
+<section id="the-pre-baked-image">
+<h3>The pre-baked image<a class="headerlink" href="#the-pre-baked-image" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">.forgejo/docker/Dockerfile.ci</span></code> builds <code class="docutils literal notranslate"><span class="pre">pitasc-ci-jazzy</span></code> from
+<code class="docutils literal notranslate"><span class="pre">ros:jazzy-ros-base</span></code>. It installs the toolchain by running the repository’s own
+<code class="docutils literal notranslate"><span class="pre">utils/build_binaries/init_ros2.sh</span></code>, then adds node 20, <code class="docutils literal notranslate"><span class="pre">black</span></code>,
+<code class="docutils literal notranslate"><span class="pre">clang-format</span></code>, <code class="docutils literal notranslate"><span class="pre">clang</span></code>, <code class="docutils literal notranslate"><span class="pre">clang-tidy</span></code>, <code class="docutils literal notranslate"><span class="pre">xz-utils</span></code>, <code class="docutils literal notranslate"><span class="pre">jq</span></code> and the Sphinx
+requirements, verifies every tool, and drops the marker <code class="docutils literal notranslate"><span class="pre">/etc/pitasc-ci-image</span></code>. The image contains no source
+of the repository, so it stays valid across branches.</p>
+<p>The jobs check <code class="docutils literal notranslate"><span class="pre">.forgejo/scripts/resolve_image.sh</span></code>: when the package exists in
+the Forgejo container registry the jobs run in it, otherwise in the stock
+<code class="docutils literal notranslate"><span class="pre">ros:jazzy-ros-base</span></code> and install the dependencies themselves. A missing image
+therefore slows a run down, it does not break it.</p>
+<p>Build and push it from a workstation, with a token that has the
+<code class="docutils literal notranslate"><span class="pre">write:package</span></code> scope:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">FJ_TOKEN</span><span class="o">=</span>&lt;personal<span class="w"> </span>access<span class="w"> </span>token&gt;<span class="w"> </span><span class="nv">FORGEJO_OWNER</span><span class="o">=</span>&lt;owner&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>utils/docker_images/build_ci_image.sh<span class="w"> </span>--push
+</pre></div>
+</div>
+<p>Or start the <code class="docutils literal notranslate"><span class="pre">Build</span> <span class="pre">CI</span> <span class="pre">image</span> <span class="pre">(Jazzy)</span></code> workflow, which does the same in CI — but
+only on a runner that can reach a Docker daemon, which the current runner
+cannot. <code class="docutils literal notranslate"><span class="pre">.forgejo/docker/Dockerfile.ci</span></code> is rebuilt whenever it, <code class="docutils literal notranslate"><span class="pre">init_ros2.sh</span></code>,
+<code class="docutils literal notranslate"><span class="pre">documentation/requirements.txt</span></code> or a <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> changes.</p>
+</section>
+<section id="settings-this-repository-needs">
+<h3>Settings this repository needs<a class="headerlink" href="#settings-this-repository-needs" title="Link to this heading"></a></h3>
+<p>Secrets, at <em>Settings → Actions → Secrets</em>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Secret</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FJ_TOKEN</span></code></p></td>
+<td><p>Personal access token. <code class="docutils literal notranslate"><span class="pre">write:package</span></code> (which implies read) covers finding, pushing and linking the CI image package and publishing the binary package; <code class="docutils literal notranslate"><span class="pre">write:issue</span></code> is needed by the pull-request summary comment. Without it the registry API answers 403 and every job silently falls back to the stock image, and the binary archive is only uploaded as an artifact.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PAGES_UPLOAD_TOKEN</span></code></p></td>
+<td><p>Bearer token of the Pages upload service. Read by the publish step of <code class="docutils literal notranslate"><span class="pre">docs.yml</span></code> and by the <code class="docutils literal notranslate"><span class="pre">allure</span></code> job.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Variables, at <em>Settings → Actions → Variables</em>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PAGES_URL</span></code></p></td>
+<td><p>Base URL of the Pages service, <code class="docutils literal notranslate"><span class="pre">http://172.21.12.116:38420</span></code>. Without it the publish step skips and only the artifact is kept.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CI_JAZZY_IMAGE</span></code></p></td>
+<td><p>Optional. Forces a specific image reference, e.g. a digest-pinned tag.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CI_DISABLE_PREBAKED</span></code></p></td>
+<td><p>Optional. <code class="docutils literal notranslate"><span class="pre">true</span></code> forces the stock image, to tell an image problem from a code problem.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The package <code class="docutils literal notranslate"><span class="pre">pitasc-ci-jazzy</span></code> has to be pullable by the runner: either make it
+public in <em>Settings → Packages</em>, or run the runner with registry credentials.
+The jobs do not send credentials of their own.</p>
+</section>
+</section>
+<section id="published-builds">
+<h2>Published builds<a class="headerlink" href="#published-builds" title="Link to this heading"></a></h2>
+<p>Continuous integration publishes this documentation with the self-hosted Pages
+service. Open <a class="reference external" href="http://172.21.12.116:38420/">http://172.21.12.116:38420/</a>, select the project <code class="docutils literal notranslate"><span class="pre">pitasc_ros2</span></code>
+and then the branch <code class="docutils literal notranslate"><span class="pre">develop</span></code> (stable, after the change is merged) or
+<code class="docutils literal notranslate"><span class="pre">docs/ros2-jazzy</span></code> (preview). A published page states the short commit SHA it was
+built from in its title.</p>
+<p>The same service hosts the test reports:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Path</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pitasc_ros2/allure/latest/</span></code></p></td>
+<td><p>newest Allure report, both test jobs, with trajectory plots and a trend line</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pitasc_ros2/allure/run-&lt;n&gt;/</span></code></p></td>
+<td><p>the report of one run, kept under its own path</p></td>
+</tr>
+</tbody>
+</table>
+<p>Publishing is restricted to <code class="docutils literal notranslate"><span class="pre">develop</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/ros2-jazzy</span></code> of this repository,
+and to the destinations named in <code class="docutils literal notranslate"><span class="pre">.forgejo/scripts/publish_pages.sh</span></code>: any other
+target is refused before a byte is uploaded.</p>
+</section>
+<section id="building-this-documentation-locally">
+<h2>Building this documentation locally<a class="headerlink" href="#building-this-documentation-locally" title="Link to this heading"></a></h2>
+<p>The documentation build needs only Python 3.11 or newer and PyPI access. Do not
+source a ROS or colcon workspace first: the build must not pick up ROS Python
+packages. From the repository root:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">D</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+<span class="gp">$ </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span><span class="s2">"</span><span class="nv">$D</span><span class="s2">/venv"</span>
+<span class="gp">$ </span><span class="s2">"</span><span class="nv">$D</span><span class="s2">/venv/bin/python"</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>documentation/requirements.txt
+<span class="gp">$ </span><span class="nv">PITASC_DOCS_REVISION</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>--short<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="s2">"</span><span class="nv">$D</span><span class="s2">/venv/bin/python"</span><span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> </span>-W<span class="w"> </span>-n<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$D</span><span class="s2">/doctrees"</span><span class="w"> </span>documentation<span class="w"> </span><span class="s2">"</span><span class="nv">$D</span><span class="s2">/html"</span>
+<span class="gp">$ </span><span class="s2">"</span><span class="nv">$D</span><span class="s2">/venv/bin/python"</span><span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span>--bind<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--directory<span class="w"> </span><span class="s2">"</span><span class="nv">$D</span><span class="s2">/html"</span><span class="w"> </span><span class="m">38421</span>
+</pre></div>
+</div>
+<p>The last command serves the result on <a class="reference external" href="http://127.0.0.1:38421/">http://127.0.0.1:38421/</a>. <code class="docutils literal notranslate"><span class="pre">-W</span></code> turns
+Sphinx warnings into errors and <code class="docutils literal notranslate"><span class="pre">-n</span></code> enables nitpicky cross-reference checking,
+so missing pages, malformed markup and unresolved internal references fail the
+build instead of being hidden. The virtual environment and the doctree cache are
+build artifacts and are never published.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="user_guide/installation.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Version:</span>
+    ROS 2
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>ROS Versions</dt>
+      <dd><a href="/ros1/">ROS 1</a></dd>
+      <dd><a href="/ros2/">ROS 2</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

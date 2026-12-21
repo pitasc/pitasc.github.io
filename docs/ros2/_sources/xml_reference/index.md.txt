@@ -1,0 +1,62 @@
+# XML reference
+
+A pitasc application file is an XML document that includes model definitions and
+creates a project from them. The models define the vocabulary of an application:
+skills, monitors, scripts, parameters and robot descriptions. This reference lists
+where those models live and what an application file looks like.
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+skills/index
+monitors/index
+scripts/index
+examples/index
+```
+
+| Section | Content |
+| --- | --- |
+| {doc}`skills/index` | The available skills |
+| {doc}`monitors/index` | The available monitors |
+| {doc}`scripts/index` | The available scripts |
+| {doc}`examples/index` | Structure of an example application file |
+
+## Where the models are maintained
+
+The catalogue is the set of XML model files of the `pitasc_library` package. The
+three `models/*.xml` files of that package are the entry points; they include the
+individual model files of the `skills/`, `monitors/`, `scripts/` and `ros/`
+directories:
+
+- [`pitasc_library/models/skills.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/skills.xml)
+- [`pitasc_library/models/monitors.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/monitors.xml)
+- [`pitasc_library/models/scripts.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/scripts.xml)
+
+These files are maintained in the repository, so they are always current for the
+branch you are reading. Every model carries its own `<meta>` block with a
+`description` and a `categories` entry, which is what the pages of this section
+summarize. Robot descriptions live next to them (`universal_robots/`, `kuka/`,
+`franka_emika/`, ...).
+
+## How an application uses a model
+
+An application file includes the models it needs and then creates objects from
+them with `<clone>`:
+
+```xml
+<pitasc>
+    <models>
+        <include package="pitasc_library" file="models/pitasc.xml"/>
+        <include package="pitasc_library" file="models/skills.xml"/>
+        <include package="pitasc_library" file="universal_robots/ur.xml"/>
+    </models>
+    ...
+</pitasc>
+```
+
+`<include>` loads a model file, `<clone prototype="...">` creates an object from a
+model, and `<member id="...">` sets a parameter of that object. The
+{doc}`examples reference <examples/index>` shows a complete file, and
+{doc}`../user_guide/fundamentals/index` explains the concepts behind the
+elements.

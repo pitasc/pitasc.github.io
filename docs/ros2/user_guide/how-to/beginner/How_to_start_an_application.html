@@ -1,0 +1,344 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to start an application &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="How to create an application" href="How_to_create_an_application.html" />
+    <link rel="prev" title="Beginner" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            pitasc on ROS 2 Jazzy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fundamentals/index.html">Fundamentals</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">How-To</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Beginner</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">How to start an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_create_an_application.html">How to create an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_add_a_robot_to_an_application.html">How to add a robot to an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_add_a_skill_to_an_application.html">How to add a skill to an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_set_the_value_of_a_parameter.html">How to set the value of a parameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_attach_a_monitor_to_a_skill.html">How to attach a monitor to a Skill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_attach_a_script_to_a_skill.html">How to attach a script to a skill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_log_data.html">How to log data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced/index.html">Advanced</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../xml_reference/index.html">XML reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_reference/python/index.html">Python API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">pitasc on ROS 2 Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">How-To</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Beginner</a></li>
+      <li class="breadcrumb-item active">How to start an application</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/user_guide/how-to/beginner/How_to_start_an_application.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="how-to-start-an-application">
+<h1>How to start an application<a class="headerlink" href="#how-to-start-an-application" title="Link to this heading"></a></h1>
+<p>A pitasc application is started in one of three ways: with <code class="docutils literal notranslate"><span class="pre">file_reader</span></code>, which
+loads a file and runs it to completion, through the service executor, or through
+the action executor. All three need a running environment: either the simulator
+from the <a class="reference internal" href="../../getting_started.html"><span class="doc">getting started guide</span></a> or a real robot
+setup.</p>
+<section id="before-you-start">
+<h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h2>
+<p>Source ROS 2 Jazzy and your pitasc workspace in every terminal, as described in
+the <a class="reference internal" href="../../installation.html"><span class="doc">installation guide</span></a>, and keep the same domain id in
+all of them:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-ws/install/setup.bash"</span>
+<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">77</span>
+<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">ROS_AUTOMATIC_DISCOVERY_RANGE</span><span class="o">=</span>LOCALHOST
+</pre></div>
+</div>
+</section>
+<section id="with-file-reader">
+<h2>With file_reader<a class="headerlink" href="#with-file-reader" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">file_reader</span></code> is the simplest option. It reads the XML file, runs one application
+of it and exits:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>cppitasc<span class="w"> </span>file_reader<span class="w"> </span>pitasc_common<span class="w"> </span>examples/beginner/simple_move.xml
+</pre></div>
+</div>
+<p>The first argument is the package that contains the file, the second the path
+relative to that package’s share directory. If the file contains more than one
+application, pass the name of the application as a third argument; without it,
+pitasc prints the available applications and aborts:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>cppitasc<span class="w"> </span>file_reader<span class="w"> </span>pitasc_common<span class="w"> </span>examples/beginner/multiple_apps.xml<span class="w"> </span>another_application
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="../../getting_started.html"><span class="doc">getting started guide</span></a> shows the complete
+example, including the simulator.</p>
+</section>
+<section id="through-the-service-executor">
+<h2>Through the service executor<a class="headerlink" href="#through-the-service-executor" title="Link to this heading"></a></h2>
+<p>The service executor stays alive and accepts requests. Start it in its own
+terminal, and leave the simulator (<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">pitasc_common</span> <span class="pre">bringup_examples.launch.py</span> <span class="pre">...</span></code>) running in another one:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>cppitasc<span class="w"> </span>executor_node
+</pre></div>
+</div>
+<p>Start <strong>either</strong> the service executor <strong>or</strong> the action executor on a graph, never
+both: they offer the same <code class="docutils literal notranslate"><span class="pre">/pitasc/*</span></code> services.</p>
+<section id="load-a-file">
+<h3>Load a file<a class="headerlink" href="#load-a-file" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/pitasc/load<span class="w"> </span>pitasc/srv/Load<span class="w"> </span><span class="s1">'{package: pitasc_common, file_name: examples/beginner/simple_move.xml, parameters: []}'</span>
+</pre></div>
+</div>
+<p>The response must report <code class="docutils literal notranslate"><span class="pre">success=True</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="l l-Scalar l-Scalar-Plain">pitasc.srv.Load_Response(success=True, message='...')</span>
+</pre></div>
+</div>
+<p>If it reports <code class="docutils literal notranslate"><span class="pre">success=False</span></code>, the <code class="docutils literal notranslate"><span class="pre">message</span></code> field states why. The messages to
+expect are the ones that name the problem directly:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>File 'examples/beginner/does_not_exist.xml' not found in ROS package 'pitasc_common', file path '...'
+ROS package 'no_such_package' not found.
+Already running
+</pre></div>
+</div>
+<p>The last one means an application of this executor is still executing; stop it
+before loading another file.</p>
+</section>
+<section id="list-the-loaded-application-s">
+<h3>List the loaded application(s)<a class="headerlink" href="#list-the-loaded-application-s" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/pitasc/list<span class="w"> </span>std_srvs/srv/Trigger<span class="w"> </span><span class="s1">'{}'</span>
+</pre></div>
+</div>
+<p>The response lists every application of the loaded file. Use it before calling
+<code class="docutils literal notranslate"><span class="pre">run</span></code> whenever the file contains more than one.</p>
+</section>
+<section id="run-an-application">
+<h3>Run an application<a class="headerlink" href="#run-an-application" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/pitasc/run<span class="w"> </span>pitasc/srv/Run<span class="w"> </span><span class="s1">'{app: "", parameters: []}'</span>
+</pre></div>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">app:</span> <span class="pre">&quot;&quot;</span></code> means “the only application of the loaded file”. If the file contains
+several applications, pass the name instead, e.g. <code class="docutils literal notranslate"><span class="pre">app:</span> <span class="pre">another_application</span></code>,
+using the name that <code class="docutils literal notranslate"><span class="pre">/pitasc/list</span></code> reports.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parameters</span></code> is a list of <code class="docutils literal notranslate"><span class="pre">pitasc/msg/Parameter</span></code> entries. Each entry has a
+string <code class="docutils literal notranslate"><span class="pre">name</span></code> and a string <code class="docutils literal notranslate"><span class="pre">value</span></code>. These are <strong>not</strong> ROS 2 node parameters:
+they are pitasc parameters, addressed by their full path in the model. For
+<code class="docutils literal notranslate"><span class="pre">simple_move.xml</span></code> the path of the maximum velocity of the first movement is
+<code class="docutils literal notranslate"><span class="pre">skills.skill_sequence.skills.skill_lin.max_linear_velocity</span></code>, so a request that
+lowers it looks like this:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/pitasc/run<span class="w"> </span>pitasc/srv/Run<span class="w"> </span><span class="s1">'{app: "", parameters: [{name: skills.skill_sequence.skills.skill_lin.max_linear_velocity, value: "1.0"}]}'</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">value</span></code> is always a string, and pitasc converts it to the type of that
+parameter. A value can also be a reference to another parameter, written
+<code class="docutils literal notranslate"><span class="pre">-&gt;&lt;path&gt;</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">-&gt;environment.ur5.robot_driver.max_velocity</span></code>. A value that
+does not convert, or a path that does not exist, makes the request fail and the
+<code class="docutils literal notranslate"><span class="pre">message</span></code> field states which parameter and why.</p>
+</li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">run</span></code> request blocks until the application has finished, and then returns
+<code class="docutils literal notranslate"><span class="pre">success=True</span></code> together with <code class="docutils literal notranslate"><span class="pre">outcome=succeeded</span></code> for a successful run. If the run
+is interrupted, the same request returns with <code class="docutils literal notranslate"><span class="pre">outcome='exception'</span></code>.</p>
+<p>A worked request with parameters, including the nested path syntax, is the test
+<code class="docutils literal notranslate"><span class="pre">test_run_service_parameters</span></code> in
+<a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/test/ros2/test_executor_ros2.py"><code class="docutils literal notranslate"><span class="pre">pitasc_common/test/ros2/test_executor_ros2.py</span></code></a>.
+That test is the reference for the parameter format; the positional YAML of the
+ROS 1 service calls does not apply here.</p>
+</section>
+<section id="interrupt-a-run">
+<h3>Interrupt a run<a class="headerlink" href="#interrupt-a-run" title="Link to this heading"></a></h3>
+<p>While a <code class="docutils literal notranslate"><span class="pre">run</span></code> request is pending, a second terminal can control it. Only these
+three services are documented for that; each takes an empty request:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/pitasc/pause<span class="w"> </span>std_srvs/srv/Empty<span class="w"> </span><span class="s1">'{}'</span>
+<span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/pitasc/resume<span class="w"> </span>std_srvs/srv/Empty<span class="w"> </span><span class="s1">'{}'</span>
+<span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/pitasc/stop<span class="w"> </span>std_srvs/srv/Empty<span class="w"> </span><span class="s1">'{}'</span>
+</pre></div>
+</div>
+<p>They answer with an empty response, so there is no status field to check: the
+call itself succeeding is the confirmation. While the application is paused or
+resumed the <code class="docutils literal notranslate"><span class="pre">run</span></code> request stays pending; <code class="docutils literal notranslate"><span class="pre">stop</span></code> ends it, and that request then
+returns <code class="docutils literal notranslate"><span class="pre">outcome='exception'</span></code>.</p>
+</section>
+</section>
+<section id="through-the-action-executor">
+<h2>Through the action executor<a class="headerlink" href="#through-the-action-executor" title="Link to this heading"></a></h2>
+<p>The action executor offers the same <code class="docutils literal notranslate"><span class="pre">load</span></code>, <code class="docutils literal notranslate"><span class="pre">list</span></code>, <code class="docutils literal notranslate"><span class="pre">stop</span></code>, <code class="docutils literal notranslate"><span class="pre">pause</span></code> and <code class="docutils literal notranslate"><span class="pre">resume</span></code>
+services, but runs applications through the <code class="docutils literal notranslate"><span class="pre">/pitasc/execute</span></code> action, so a client
+gets feedback and can cancel. Stop the service executor first, then start:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>cppitasc<span class="w"> </span>executor_action_node
+</pre></div>
+</div>
+<p>Load the file exactly as above:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/pitasc/load<span class="w"> </span>pitasc/srv/Load<span class="w"> </span><span class="s1">'{package: pitasc_common, file_name: examples/beginner/simple_move.xml, parameters: []}'</span>
+</pre></div>
+</div>
+<p>Then send the goal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>action<span class="w"> </span>send_goal<span class="w"> </span>/pitasc/execute<span class="w"> </span>pitasc/action/Execute<span class="w"> </span><span class="s1">'{app: "", parameters: []}'</span><span class="w"> </span>--feedback
+</pre></div>
+</div>
+<p>The goal must be accepted, the feedback shows whether the application is running
+or paused, and the result has to report <code class="docutils literal notranslate"><span class="pre">success:</span> <span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">outcome:</span> <span class="pre">succeeded</span></code>.
+<code class="docutils literal notranslate"><span class="pre">app</span></code> and <code class="docutils literal notranslate"><span class="pre">parameters</span></code> mean the same as in the <code class="docutils literal notranslate"><span class="pre">run</span></code> service.</p>
+<p>The three services of the previous section work here as well and answer with the
+same empty responses. What a running goal does in each case:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Action</p></th>
+<th class="head"><p>Feedback</p></th>
+<th class="head"><p>How the goal ends</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>run to the end</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">is_running:</span> <span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">is_paused:</span> <span class="pre">false</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">success:</span> <span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">outcome='succeeded'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/pitasc/pause</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">is_paused:</span> <span class="pre">true</span></code></p></td>
+<td><p>still running</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/pitasc/resume</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">is_paused:</span> <span class="pre">false</span></code></p></td>
+<td><p>still running</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/pitasc/stop</span></code></p></td>
+<td><p>stops updating</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">success:</span> <span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">outcome='exception'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>cancel the goal</p></td>
+<td><p>stops updating</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">success:</span> <span class="pre">false</span></code>, <code class="docutils literal notranslate"><span class="pre">message='Canceled'</span></code>, <code class="docutils literal notranslate"><span class="pre">outcome='None'</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>So stopping through the service and cancelling the goal differ: both end the
+application, but only the cancel also marks the goal as canceled. <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">action</span> <span class="pre">send_goal</span></code> has no cancel key; cancelling needs a client that keeps the goal
+handle, for example <code class="docutils literal notranslate"><span class="pre">rclpy</span></code> with <code class="docutils literal notranslate"><span class="pre">cancel_goal_async()</span></code>.</p>
+</section>
+<section id="with-the-pi-teacher-gui">
+<h2>With the pi Teacher GUI<a class="headerlink" href="#with-the-pi-teacher-gui" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pi_teacher</span></code> is an rqt frontend for the service interface. It needs a display and
+the <strong>service</strong> executor:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>cppitasc<span class="w"> </span>executor_node<span class="w">      </span><span class="c1"># terminal 1</span>
+<span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>rqt_pi_teacher<span class="w"> </span>pi_teacher<span class="w">   </span><span class="c1"># terminal 2</span>
+</pre></div>
+</div>
+<p>If the GUI does not start, install its run dependencies:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-rqt-gui<span class="w"> </span>ros-jazzy-rqt-gui-py<span class="w"> </span>python-is-python3
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">python-is-python3</span></code> is needed because the launcher script of the plugin uses
+<code class="docutils literal notranslate"><span class="pre">#!/usr/bin/env</span> <span class="pre">python</span></code>, and Ubuntu 24.04 does not ship a <code class="docutils literal notranslate"><span class="pre">python</span></code> executable by
+default.</p>
+</section>
+<section id="from-python">
+<h2>From Python<a class="headerlink" href="#from-python" title="Link to this heading"></a></h2>
+<p>pitasc can also be driven from Python, without the service interface. The
+<a class="reference internal" href="../../../api_reference/python/index.html"><span class="doc">Python reference</span></a> describes the entry
+points. Note that the executor of the Python API is a native object, not a ROS 2
+node: it needs no executor process, but it also does not provide the services
+above.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Beginner" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="How_to_create_an_application.html" class="btn btn-neutral float-right" title="How to create an application" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Version:</span>
+    ROS 2
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>ROS Versions</dt>
+      <dd><a href="/ros1/">ROS 1</a></dd>
+      <dd><a href="/ros2/">ROS 2</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

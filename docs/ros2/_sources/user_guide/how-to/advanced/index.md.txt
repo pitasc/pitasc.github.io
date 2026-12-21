@@ -1,0 +1,22 @@
+# Advanced
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+How_to_create_a_custom_skill
+How_to_add_a_parameter_to_a_skill_monitor_etc
+How_to_create_a_custom_script
+How_to_create_a_custom_monitor
+How_to_access_parameter_inside_cpp_files
+How_to_use_the_operator_class
+```
+
+| Page | Content |
+| --- | --- |
+| {doc}`How_to_create_a_custom_skill` | How to create a custom skill |
+| {doc}`How_to_add_a_parameter_to_a_skill_monitor_etc` | How to add parameters to skills, monitors, ... |
+| {doc}`How_to_create_a_custom_script` | How to create a custom script |
+| {doc}`How_to_create_a_custom_monitor` | How to create a custom monitor |
+| {doc}`How_to_access_parameter_inside_cpp_files` | How to access parameters inside C++ files |
+| {doc}`How_to_use_the_operator_class` | How to use the operator class |

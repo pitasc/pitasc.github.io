@@ -1,0 +1,329 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Scripts" href="script.html" />
+    <link rel="prev" title="Parameters" href="parameter.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            pitasc on ROS 2 Jazzy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Fundamentals</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="parameter.html">Parameters</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Skills</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#general-structure"><strong>General structure</strong></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="script.html">Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="monitor.html">Monitors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transition.html">Transitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application.html">Applications</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/index.html">How-To</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../xml_reference/index.html">XML reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_reference/python/index.html">Python API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">pitasc on ROS 2 Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Fundamentals</a></li>
+      <li class="breadcrumb-item active">Skills</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/user_guide/fundamentals/skill.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="skills">
+<h1>Skills<a class="headerlink" href="#skills" title="Link to this heading"></a></h1>
+<p>A skill is a subtask of a robot program application. In its simplest version a skill consists only of one of pitasc’s basic skill types, e.g. a <strong>skill_lin</strong>: move linearly from point A to point B. But a skill can also be composed out of multiple skills to create a more complex compound skill. Skills are also able to inherit from other skills.</p>
+<p>Defined at file <code class="docutils literal notranslate"><span class="pre">models/coordination.xml</span></code> in package <strong>pitasc_library</strong>.</p>
+<section id="general-structure">
+<h2><strong>General structure</strong><a class="headerlink" href="#general-structure" title="Link to this heading"></a></h2>
+<p>Chain of prototype based inheritance</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>any_skills --&gt; (skill_single_robot) --&gt; skill --&gt; object --&gt; dictionary --&gt; base --&gt; descriptive
+</pre></div>
+</div>
+<p>All skills are inheriting from ‘skill’, but most skills are inheriting from ‘skill_single_robot’.</p>
+<p>Skills contain the following attributes inside the <code class="docutils literal notranslate"><span class="pre">&lt;type&gt;</span></code> tag.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Attributes inside <code class="docutils literal notranslate"><span class="pre">&lt;type&gt;</span></code> tag</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>id</p></td>
+<td><p>Needs to be locally unique to allow identification. If not unique, a incrementing element e.g., “_no0”, “_no1”, “_no2”, … will be added</p></td>
+</tr>
+<tr class="row-odd"><td><p>data_type</p></td>
+<td><p>Already set by inheritance (dict)</p></td>
+</tr>
+<tr class="row-even"><td><p>prototype</p></td>
+<td><p>The base type the skill “inherits” from, e.g. “skill_cartesian”.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Skills contain the following parameters inside the <code class="docutils literal notranslate"><span class="pre">&lt;meta&gt;</span></code> tag.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Members inside <code class="docutils literal notranslate"><span class="pre">&lt;meta&gt;</span></code> tag</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>description</p></td>
+<td><p>Describes the function of the skill.</p></td>
+</tr>
+<tr class="row-odd"><td><p>implementation</p></td>
+<td><p>Implementation details already set by inheritance.</p></td>
+</tr>
+<tr class="row-even"><td><p>categories</p></td>
+<td><p>Categories the skill is part of (e.g. single_robot, dual_robot, position_controlled, force_controlled, velocity_controlled).</p></td>
+</tr>
+<tr class="row-odd"><td><p>visibility</p></td>
+<td><p>Visibility of the skill (enum: required, basic, expert, hidden).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Skills contain the following parameters inside the <code class="docutils literal notranslate"><span class="pre">&lt;data&gt;</span></code> tag.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Members inside <code class="docutils literal notranslate"><span class="pre">&lt;data&gt;</span></code> tag</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>skill_name</p></td>
+<td><p>Name of this skill. It must be locally unique.</p></td>
+</tr>
+<tr class="row-odd"><td><p>monitors</p></td>
+<td><p>Contains the monitors of the skill that determine when the skill should terminate.</p></td>
+</tr>
+<tr class="row-even"><td><p>transitions</p></td>
+<td><p>Contains additional transitions to other states (skills), given an event name.</p></td>
+</tr>
+<tr class="row-odd"><td><p>scripts</p></td>
+<td><p>Contains scripts that should be executed while the skill is active.</p></td>
+</tr>
+<tr class="row-even"><td><p>collections</p></td>
+<td><p>Contains the kinematic chains of the skill (feature, robot, object chains).</p></td>
+</tr>
+<tr class="row-odd"><td><p>loops</p></td>
+<td><p>Contains the kinematic loop(s) that define the task to be solved.</p></td>
+</tr>
+<tr class="row-even"><td><p>tasks</p></td>
+<td><p>Contains the task description(s).</p></td>
+</tr>
+<tr class="row-odd"><td><p>bounds</p></td>
+<td><p>Contains the bounds description(s).</p></td>
+</tr>
+</tbody>
+</table>
+<p>For more information on the expert parameters, see <a class="reference external" href="https://doi.org/10.1109/ICRA.2018.8462885">A Prototype-Based Skill Model for Specifying Robotic Assembly Tasks</a>.</p>
+<p>The xml definition of a skill basically looks like the following:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="w"> </span><span class="s">'{Choose unique id}'</span><span class="w"> </span><span class="na">prototype=</span><span class="w"> </span><span class="s">'{Add parent skill id}'</span><span class="nt">&gt;</span><span class="w"> </span><span class="cm">&lt;!-- reference here --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span><span class="w"> </span>{Choose<span class="w"> </span>meaningful<span class="w"> </span>description}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"categories"</span><span class="nt">&gt;</span><span class="w"> </span>{Add<span class="w"> </span>category(s)<span class="w"> </span>separated<span class="w"> </span>by<span class="w"> </span>comma}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span><span class="w"> </span>{Choose<span class="w"> </span>enum}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">    </span><span class="nt">&lt;data&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"skill_name"</span><span class="nt">&gt;</span><span class="w"> </span>{Choose<span class="w"> </span>name}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"collections"</span><span class="nt">&gt;</span><span class="w"> </span>{Add<span class="w"> </span>collection<span class="w"> </span>element(s)}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"loops"</span><span class="nt">&gt;</span><span class="w"> </span>{Add<span class="w"> </span>loop<span class="w"> </span>element(s)}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"tasks"</span><span class="nt">&gt;</span><span class="w"> </span>{Add<span class="w"> </span>task<span class="w"> </span>element(s)}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"bounds"</span><span class="nt">&gt;</span><span class="w"> </span>{Add<span class="w"> </span>bound<span class="w"> </span>element(s)}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"monitors"</span><span class="nt">&gt;</span><span class="w"> </span>{Add<span class="w"> </span>monitor<span class="w"> </span>element(s)}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"transitions"</span><span class="nt">&gt;</span><span class="w"> </span>{Add<span class="w"> </span>transition<span class="w"> </span>element(s)}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"scripts"</span><span class="nt">&gt;</span><span class="w"> </span>{Add<span class="w"> </span>script<span class="w"> </span>element(s)}<span class="w"> </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/data&gt;</span>
+<span class="nt">&lt;/type&gt;</span>
+</pre></div>
+</div>
+<p>For example, a skill which moves the tool frame along three waypoints to form a triangle could look like this:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;pitasc&gt;</span>
+<span class="w">    </span><span class="nt">&lt;models&gt;</span>
+<span class="w">        </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">package=</span><span class="s">"pitasc_library"</span><span class="w"> </span><span class="na">file=</span><span class="s">"models/pitasc.xml"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">package=</span><span class="s">"pitasc_library"</span><span class="w"> </span><span class="na">file=</span><span class="s">"skills/skill_lin.xml"</span><span class="nt">/&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"skill_move_triangle"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_sequence"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Moves<span class="w"> </span>along<span class="w"> </span>the<span class="w"> </span>given<span class="w"> </span>three<span class="w"> </span>frames<span class="w"> </span>to<span class="w"> </span>form<span class="w"> </span>a<span class="w"> </span>triangle<span class="nt">&lt;/member&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"categories"</span><span class="nt">&gt;</span>single_robot,<span class="w"> </span>position_controlled<span class="nt">&lt;/member&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>basic<span class="nt">&lt;/member&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/meta&gt;</span>
+
+<span class="w">            </span><span class="nt">&lt;data&gt;</span>
+
+<span class="w">                </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"tool_frame"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"frame"</span><span class="nt">&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>tool<span class="w"> </span>frame<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>required<span class="nt">&lt;/member&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/type&gt;</span>
+
+<span class="w">                </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"frame_1"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"frame"</span><span class="nt">&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>first<span class="w"> </span>frame<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>required<span class="nt">&lt;/member&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/type&gt;</span>
+
+<span class="w">                </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"frame_2"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"frame"</span><span class="nt">&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>second<span class="w"> </span>frame<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>required<span class="nt">&lt;/member&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/type&gt;</span>
+
+<span class="w">                </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"frame_1"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"frame"</span><span class="nt">&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>third<span class="w"> </span>frame<span class="nt">&lt;/member&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>required<span class="nt">&lt;/member&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/type&gt;</span>
+
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"skills"</span><span class="nt">&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_lin"</span><span class="nt">&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"tool_frame"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"tool_frame"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_frame"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"frame_1"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/clone&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_lin"</span><span class="nt">&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"tool_frame"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"tool_frame"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_frame"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"frame_2"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/clone&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_lin"</span><span class="nt">&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"tool_frame"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"tool_frame"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_frame"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"frame_3"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/clone&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_lin"</span><span class="nt">&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"tool_frame"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"tool_frame"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"target_frame"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"frame_1"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/clone&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/member&gt;</span>
+
+<span class="w">            </span><span class="nt">&lt;/data&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/type&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/models&gt;</span>
+<span class="nt">&lt;/pitasc&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See also <a class="reference internal" href="../how-to/advanced/How_to_create_a_custom_skill.html"><span class="doc">How to create a custom skill</span></a></p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="parameter.html" class="btn btn-neutral float-left" title="Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="script.html" class="btn btn-neutral float-right" title="Scripts" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Version:</span>
+    ROS 2
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>ROS Versions</dt>
+      <dd><a href="/ros1/">ROS 1</a></dd>
+      <dd><a href="/ros2/">ROS 2</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

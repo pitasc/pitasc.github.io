@@ -1,0 +1,261 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to log data &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Advanced" href="../advanced/index.html" />
+    <link rel="prev" title="How to attach a script to a skill" href="How_to_attach_a_script_to_a_skill.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            pitasc on ROS 2 Jazzy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fundamentals/index.html">Fundamentals</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">How-To</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Beginner</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="How_to_start_an_application.html">How to start an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_create_an_application.html">How to create an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_add_a_robot_to_an_application.html">How to add a robot to an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_add_a_skill_to_an_application.html">How to add a skill to an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_set_the_value_of_a_parameter.html">How to set the value of a parameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_attach_a_monitor_to_a_skill.html">How to attach a monitor to a Skill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_attach_a_script_to_a_skill.html">How to attach a script to a skill</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">How to log data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../advanced/index.html">Advanced</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../xml_reference/index.html">XML reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_reference/python/index.html">Python API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">pitasc on ROS 2 Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">How-To</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Beginner</a></li>
+      <li class="breadcrumb-item active">How to log data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/user_guide/how-to/beginner/How_to_log_data.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="how-to-log-data">
+<h1>How to log data<a class="headerlink" href="#how-to-log-data" title="Link to this heading"></a></h1>
+<p>Sometimes, information about the execution of an application like position or force values is required, e.g., for documentation or debugging. Therefore, to provide a way to log data, pitasc has already implemented multiple scripts and skills. This How-To gives you an introduction to those logging skills and scripts. Note that the skills are designed to give a simpler interface to the logging scripts for common use-cases, i.e., if you want to log positions or forces, using the skills could be simpler compared to the scripts.</p>
+<p>The <a class="reference internal" href="../../../xml_reference/examples/index.html"><span class="doc">XML examples reference</span></a> lists the checked-in <code class="docutils literal notranslate"><span class="pre">logging.xml</span></code>
+example application, which contains multiple examples of all logging scripts and skills.</p>
+<section id="scripts">
+<h2>Scripts<a class="headerlink" href="#scripts" title="Link to this heading"></a></h2>
+<p>Scripts are attached to skills and run in parallel with them. See <a class="reference internal" href="How_to_attach_a_script_to_a_skill.html"><span class="doc">How to attach a script to a skill</span></a>.</p>
+<section id="script-measurement-logger">
+<h3>script_measurement_logger<a class="headerlink" href="#script-measurement-logger" title="Link to this heading"></a></h3>
+<p>The script <code class="docutils literal notranslate"><span class="pre">script_measurement_logger</span></code> is one way to log data. It also functions as a basis for the other logging
+scripts and skills.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;scripts&gt;</span>
+<span class="w">    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"script_measurement_logger"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"provider"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"move_skill.collections.target_to_tool.chains"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"file_name"</span><span class="nt">&gt;</span>{rospkg<span class="w"> </span>package_name}/path/{time<span class="w"> </span>%F_%H_%M_%S}_file_name.csv<span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"use_simple_filter_keys"</span><span class="nt">&gt;</span>True<span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"filter"</span><span class="nt">&gt;</span>z<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/clone&gt;</span>
+<span class="nt">&lt;/scripts&gt;</span>
+</pre></div>
+</div>
+<p>The member parameter <code class="docutils literal notranslate"><span class="pre">provider</span></code> contains a list of the data sources that provide the measurement. Either
+reference a list or add each data source separately, see
+<a class="reference internal" href="How_to_set_the_value_of_a_parameter.html"><span class="doc">How to set the value of a parameter</span></a>. Viable data sources are:</p>
+<blockquote>
+<div><div class="line-block">
+<div class="line">- controllers</div>
+<div class="line">- kinematic_chains</div>
+<div class="line">- setpoint_generators</div>
+<div class="line">- drivers: (robot_drivers, wrench_drivers, wrench_transformer, driver_tf, cylindrical_driver,
+spherical_driver)</div>
+</div>
+</div></blockquote>
+<p>Some data sources like chains can not be referenced directly and need to be navigated to by using the <code class="docutils literal notranslate"><span class="pre">.</span></code>
+e.g. <code class="docutils literal notranslate"><span class="pre">move_skill.collections.target_to_tool.chains</span></code></p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">file_name</span></code> contains the full path and name of the log-file. Non-existing
+directories are created. Use {} to dynamically change the path. The following artifacts are resolved</p>
+<blockquote>
+<div><div class="line-block">
+<div class="line">- {rospkg package_name}: Full path to package.</div>
+<div class="line">- {time %F_%H_%M_%S}: Current time formatted by using “std::strftime”.</div>
+</div>
+</div></blockquote>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">use_simple_filter_keys</span></code> is a bool value if true, keys in the parameter filter can be shorted by omitting the chain (e.g. ‘x’ instead of ‘target_to_tool/x’).</p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">filter</span></code> contains the names of the measurements to be logged. If left empty, every measurement is logged.</p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">buffer_length</span></code> determines the initial length of the preallocated buffer during logging. Its default value is 256. (buffer_length = #samples * (#logged_coordinates + 1))</p>
+</section>
+<section id="script-error-logger">
+<h3>script_error_logger<a class="headerlink" href="#script-error-logger" title="Link to this heading"></a></h3>
+<p>The script <code class="docutils literal notranslate"><span class="pre">script_error_logger</span></code> inherits from <code class="docutils literal notranslate"><span class="pre">script_measurement_logger</span></code> and is used to log the error inside
+a controller, meaning the measured value minus the desired value.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"script_error_logger"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"controllers"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"tasks.tracking.controllers"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"file_name"</span><span class="nt">&gt;</span>{rospkg<span class="w"> </span>package_name}/path/{time<span class="w"> </span>%F}_file_name.csv<span class="nt">&lt;/member&gt;</span>
+<span class="nt">&lt;/clone&gt;</span>
+</pre></div>
+</div>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">controllers</span></code> functions as provider. Only controllers are accepted.</p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">provider</span></code> is ignored.</p>
+</section>
+<section id="script-measurement-publisher">
+<h3>script_measurement_publisher<a class="headerlink" href="#script-measurement-publisher" title="Link to this heading"></a></h3>
+<p>The Script <code class="docutils literal notranslate"><span class="pre">script_measurement_publisher</span></code> does not log data inside a file but publishes it.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"script_measurement_publisher"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"provider"</span><span class="w"> </span><span class="na">reference_id=</span><span class="s">"collections.target_to_tool.chains[0]"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"topic"</span><span class="nt">&gt;</span>tool_position<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"coordinates"</span><span class="nt">&gt;</span>x,y,z<span class="nt">&lt;/member&gt;</span>
+<span class="nt">&lt;/clone&gt;</span>
+</pre></div>
+</div>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">provider</span></code> references in contrast to the same parameter in <code class="docutils literal notranslate"><span class="pre">script_measurement_logger</span></code> only
+one data source that provides the measurement.</p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">topic</span></code> holds the topic name on which to publish. The default value is ‘<strong>measurements</strong>’.</p>
+</section>
+</section>
+<section id="skills">
+<h2>Skills<a class="headerlink" href="#skills" title="Link to this heading"></a></h2>
+<p>Logging skills use <code class="docutils literal notranslate"><span class="pre">script_measurement_logger</span></code> and have access to its parameters. Use them by running them in
+parallel with other skills by adding the skills to the composition skill <code class="docutils literal notranslate"><span class="pre">skill_concurrency</span></code>.</p>
+<section id="skill-log-cartesian">
+<h3>skill_log_cartesian<a class="headerlink" href="#skill-log-cartesian" title="Link to this heading"></a></h3>
+<p>The skill <code class="docutils literal notranslate"><span class="pre">skill_log_cartesian</span></code> logs the position and orientation of a frame in relationship to a reference
+frame.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_log_cartesian"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"measured_frame"</span><span class="nt">&gt;</span>tool<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"reference_frame"</span><span class="nt">&gt;</span>base_link<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"file_name"</span><span class="nt">&gt;</span>{rospkg<span class="w"> </span>package_name}/path/{time<span class="w"> </span>%F}_file_name.csv<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"filter"</span><span class="nt">&gt;</span>a,b,c<span class="nt">&lt;/member&gt;</span>
+<span class="nt">&lt;/clone&gt;</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>The parameter <code class="docutils literal notranslate"><span class="pre">measured_frame</span></code> holds the id of the frame which data is logged.</p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">reference_frame</span></code> holds the id of the reference frame for the logged cartesian data.</p>
+<p>The parameters <code class="docutils literal notranslate"><span class="pre">provider</span></code> and <code class="docutils literal notranslate"><span class="pre">use_simple_filter_keys</span></code> of <code class="docutils literal notranslate"><span class="pre">script_measurement_logger</span></code> are already set and
+can not be accessed.</p>
+</div></blockquote>
+</section>
+<section id="skill-log-force">
+<h3>skill_log_force<a class="headerlink" href="#skill-log-force" title="Link to this heading"></a></h3>
+<p>The skill <code class="docutils literal notranslate"><span class="pre">skill_log_force</span></code> logs the force and torque in a desired frame.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"skill_log_force"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"force_frame"</span><span class="nt">&gt;</span>tool<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"file_name"</span><span class="nt">&gt;</span>{rospkg<span class="w"> </span>package_name}/path/{time<span class="w"> </span>%F}_file_name.csv<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"filter"</span><span class="nt">&gt;</span>x,y,z<span class="nt">&lt;/member&gt;</span>
+<span class="nt">&lt;/clone&gt;</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>The parameter <code class="docutils literal notranslate"><span class="pre">force_frame</span></code> holds the id of the frame defining the desired position and axes for measuring
+force and torque.</p>
+<p>The parameters <code class="docutils literal notranslate"><span class="pre">provider</span></code> and <code class="docutils literal notranslate"><span class="pre">use_simple_filter_keys</span></code> of <code class="docutils literal notranslate"><span class="pre">script_measurement_logger</span></code> are already set and
+can not be accessed.</p>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="How_to_attach_a_script_to_a_skill.html" class="btn btn-neutral float-left" title="How to attach a script to a skill" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../advanced/index.html" class="btn btn-neutral float-right" title="Advanced" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Version:</span>
+    ROS 2
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>ROS Versions</dt>
+      <dd><a href="/ros1/">ROS 1</a></dd>
+      <dd><a href="/ros2/">ROS 2</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

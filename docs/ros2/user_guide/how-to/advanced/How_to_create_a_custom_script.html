@@ -1,0 +1,465 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to create a custom script &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="How to create a custom monitor" href="How_to_create_a_custom_monitor.html" />
+    <link rel="prev" title="How to add a parameter to a skill, monitor, …" href="How_to_add_a_parameter_to_a_skill_monitor_etc.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            pitasc on ROS 2 Jazzy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../fundamentals/index.html">Fundamentals</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">How-To</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../beginner/index.html">Beginner</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Advanced</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="How_to_create_a_custom_skill.html">How to create a custom skill</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_add_a_parameter_to_a_skill_monitor_etc.html">How to add a parameter to a skill, monitor, …</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">How to create a custom script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_create_a_custom_monitor.html">How to create a custom monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_access_parameter_inside_cpp_files.html">How to access parameters inside cpp files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="How_to_use_the_operator_class.html">How to use the operator class</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../xml_reference/index.html">XML reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_reference/python/index.html">Python API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">pitasc on ROS 2 Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">How-To</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Advanced</a></li>
+      <li class="breadcrumb-item active">How to create a custom script</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/user_guide/how-to/advanced/How_to_create_a_custom_script.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="how-to-create-a-custom-script">
+<h1>How to create a custom script<a class="headerlink" href="#how-to-create-a-custom-script" title="Link to this heading"></a></h1>
+<p>A script has two parts: the structure, declared in an XML model file, and the
+implementation, in a C++ source file. Scripts run in parallel to the skill they
+are attached to; they are used for logging, publishing measurements, creating
+temporary frames and other side effects. The XML names the shared library and the
+factory function that the runtime loads when the script is used.</p>
+<p>Everything below applies to the ROS 2 Jazzy edition. It needs no ROS-specific
+code in the script itself: scripts are runtime components of <code class="docutils literal notranslate"><span class="pre">cppitasc</span></code> and run
+in the offline mode as well. Only a script that talks to ROS (for example the
+measurement publisher) links a ROS interface library.</p>
+<section id="file-layout">
+<h2>File layout<a class="headerlink" href="#file-layout" title="Link to this heading"></a></h2>
+<p>Create the XML, the <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> file and, if you need one, the <code class="docutils literal notranslate"><span class="pre">.hpp</span></code> file in a
+package that is part of the workspace. Place the model file in <code class="docutils literal notranslate"><span class="pre">models/</span></code>, the
+implementation in <code class="docutils literal notranslate"><span class="pre">src/scripts/</span></code> and the header in
+<code class="docutils literal notranslate"><span class="pre">include/&lt;package_name&gt;/scripts/</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>package_name
+├── models
+│   └── script_[script_name].xml            &lt;-- model definition
+├── include
+│   └── package_name
+│       └── scripts
+│           └── script_[script_name].hpp    &lt;-- optional header
+├── src
+│   └── scripts
+│       └── script_[script_name].cpp        &lt;-- implementation
+├── package.xml
+└── CMakeLists.txt
+</pre></div>
+</div>
+</section>
+<section id="the-model">
+<h2>The model<a class="headerlink" href="#the-model" title="Link to this heading"></a></h2>
+<section id="include-the-base-script">
+<h3>Include the base script<a class="headerlink" href="#include-the-base-script" title="Link to this heading"></a></h3>
+<p>Add the script model file to the <code class="docutils literal notranslate"><span class="pre">&lt;models&gt;</span></code> section of the application, next to
+the pitasc library:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;pitasc&gt;</span>
+<span class="w">    </span><span class="nt">&lt;models&gt;</span>
+<span class="w">        </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">package=</span><span class="s">"pitasc_library"</span><span class="w"> </span><span class="na">file=</span><span class="s">"models/pitasc.xml"</span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;include</span><span class="w"> </span><span class="na">package=</span><span class="s">"package_name"</span><span class="w"> </span><span class="na">file=</span><span class="s">"models/script_[script_name].xml"</span><span class="nt">/&gt;</span>
+<span class="w">        </span>...
+</pre></div>
+</div>
+<p>The model file declares the new type right after its includes:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"script_[script_name]"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"script"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- script body --&gt;</span>
+<span class="nt">&lt;/type&gt;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">id</span></code> is the name the application uses. <code class="docutils literal notranslate"><span class="pre">prototype</span></code> is the script this one is
+derived from. Use <code class="docutils literal notranslate"><span class="pre">script</span></code> for a new script, <code class="docutils literal notranslate"><span class="pre">script_kinematic_graph</span></code> if the
+script needs a kinematic graph (as the frame-creating scripts do), or the id of
+an existing script to extend it.</p>
+</section>
+<section id="metadata">
+<h3>Metadata<a class="headerlink" href="#metadata" title="Link to this heading"></a></h3>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;meta&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Description<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"categories"</span><span class="nt">&gt;</span>category_1,<span class="w"> </span>category_2<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>basic<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"implementation"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="cm">&lt;!-- implementation details --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/member&gt;</span>
+<span class="nt">&lt;/meta&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code> describes the script; it is shown in generated documentation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">categories</span></code> sorts the script, e.g. in a GUI. See the
+<a class="reference internal" href="../../../xml_reference/scripts/index.html"><span class="doc">script reference</span></a> for the
+categories used by the library scripts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">visibility</span></code> is one of <code class="docutils literal notranslate"><span class="pre">required</span></code>, <code class="docutils literal notranslate"><span class="pre">basic</span></code>, <code class="docutils literal notranslate"><span class="pre">expert</span></code> or <code class="docutils literal notranslate"><span class="pre">hidden</span></code>. Use <code class="docutils literal notranslate"><span class="pre">basic</span></code>
+unless the script is meant for a narrower audience.</p></li>
+</ul>
+</section>
+<section id="how-the-xml-names-the-shared-library-and-the-factory">
+<h3>How the XML names the shared library and the factory<a class="headerlink" href="#how-the-xml-names-the-shared-library-and-the-factory" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">implementation</span></code> member tells the runtime which code to create. The
+<code class="docutils literal notranslate"><span class="pre">orocos</span></code> clone is the classic form (the name is historical; it is the runtime
+component interface, not an Orocos dependency):</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"implementation"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"orocos"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"package"</span><span class="nt">&gt;</span>package_name_scripts<span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"component"</span><span class="nt">&gt;</span>CppScriptClassName<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/clone&gt;</span>
+<span class="nt">&lt;/member&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">package</span></code> is the <strong>name of the shared library</strong>, without the <code class="docutils literal notranslate"><span class="pre">lib</span></code> prefix and
+without <code class="docutils literal notranslate"><span class="pre">.so</span></code>. At runtime pitasc opens <code class="docutils literal notranslate"><span class="pre">lib&lt;package&gt;.so</span></code> from the library path
+of the sourced workspace and looks up two functions: <code class="docutils literal notranslate"><span class="pre">create&lt;component&gt;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">destroy&lt;component&gt;</span></code>. So the pair above requires a
+<code class="docutils literal notranslate"><span class="pre">libpackage_name_scripts.so</span></code> that exports <code class="docutils literal notranslate"><span class="pre">createCppScriptClassName</span></code> and
+<code class="docutils literal notranslate"><span class="pre">destroyCppScriptClassName</span></code>. The <code class="docutils literal notranslate"><span class="pre">RUNTIME_COMPONENT(...)</span></code> macro at the end of
+the implementation generates exactly these two symbols (see below).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">component</span></code> is the C++ class name.</p></li>
+</ul>
+<p>The built-in scripts follow the same scheme. <code class="docutils literal notranslate"><span class="pre">script_temp_frame</span></code> for example
+names <code class="docutils literal notranslate"><span class="pre">cppitasc_kinematics</span></code> and <code class="docutils literal notranslate"><span class="pre">ScriptTempFrame</span></code>:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"orocos"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"package"</span><span class="nt">&gt;</span>cppitasc_kinematics<span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"component"</span><span class="nt">&gt;</span>ScriptTempFrame<span class="nt">&lt;/member&gt;</span>
+<span class="nt">&lt;/clone&gt;</span>
+</pre></div>
+</div>
+<p>There is a second form for plain C++ objects that do not use the runtime
+component interface: <code class="docutils literal notranslate"><span class="pre">implementation.cpp</span></code> with <code class="docutils literal notranslate"><span class="pre">lib</span></code> (shared library) and
+<code class="docutils literal notranslate"><span class="pre">class</span></code> members. Scripts use the <code class="docutils literal notranslate"><span class="pre">orocos</span></code> form.</p>
+<p>If the library cannot be found, starting the application fails with
+<code class="docutils literal notranslate"><span class="pre">Shared</span> <span class="pre">library</span> <span class="pre">'lib...so'</span> <span class="pre">NOT</span> <span class="pre">FOUND!</span></code>; if the symbol is missing, with
+<code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">DOES</span> <span class="pre">NOT</span> <span class="pre">CONTAIN</span> <span class="pre">factory</span> <span class="pre">function</span> <span class="pre">for</span> <span class="pre">class</span> <span class="pre">...</span></code>. Both messages name the
+<code class="docutils literal notranslate"><span class="pre">package</span></code> and <code class="docutils literal notranslate"><span class="pre">component</span></code> values of your model, so they point directly at a wrong
+entry in the XML.</p>
+</section>
+<section id="parameters">
+<h3>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
+<p>The parameters of the script go into the <code class="docutils literal notranslate"><span class="pre">&lt;data&gt;</span></code> tag:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;/meta&gt;</span>
+<span class="nt">&lt;data&gt;</span>
+<span class="w">    </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"frame"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"string_parameter"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">            </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>frame<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>created<span class="nt">&lt;/member&gt;</span>
+<span class="w">            </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>required<span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/type&gt;</span>
+<span class="nt">&lt;/data&gt;</span>
+</pre></div>
+</div>
+<p>Adding parameters is described in
+<a class="reference internal" href="How_to_add_a_parameter_to_a_skill_monitor_etc.html"><span class="doc">How to add a parameter to a skill, monitor, …</span></a>.</p>
+</section>
+<section id="complete-example">
+<h3>Complete example<a class="headerlink" href="#complete-example" title="Link to this heading"></a></h3>
+<p>The definition of <code class="docutils literal notranslate"><span class="pre">script_temp_frame</span></code> from the pitasc library:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"script_temp_frame"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"script_kinematic_graph"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Creates<span class="w"> </span>a<span class="w"> </span>temporary<span class="w"> </span>frame<span class="w"> </span>that<span class="w"> </span>lives<span class="w"> </span>as<span class="w"> </span>long<span class="w"> </span>as<span class="w"> </span>the<span class="w"> </span>parent
+<span class="w">            </span>skill<span class="w"> </span>is<span class="w"> </span>active.<span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"categories"</span><span class="nt">&gt;</span>frames<span class="nt">&lt;/member&gt;</span>
+<span class="w">        </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"implementation"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;clone</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"orocos"</span><span class="nt">&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"package"</span><span class="nt">&gt;</span>cppitasc_kinematics<span class="nt">&lt;/member&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"component"</span><span class="nt">&gt;</span>ScriptTempFrame<span class="nt">&lt;/member&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/clone&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/member&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">    </span><span class="nt">&lt;data&gt;</span>
+<span class="w">        </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"frame"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"string_parameter"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>frame<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>created<span class="nt">&lt;/member&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>required<span class="nt">&lt;/member&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/type&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"source"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"string_parameter"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>frame<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>copied<span class="nt">&lt;/member&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>required<span class="nt">&lt;/member&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/type&gt;</span>
+
+<span class="w">        </span><span class="nt">&lt;type</span><span class="w"> </span><span class="na">id=</span><span class="s">"parent"</span><span class="w"> </span><span class="na">prototype=</span><span class="s">"string_parameter"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;meta&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"description"</span><span class="nt">&gt;</span>Name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>parent<span class="w"> </span>frame<span class="w"> </span>of<span class="w"> </span>'frame'<span class="nt">&lt;/member&gt;</span>
+<span class="w">                </span><span class="nt">&lt;member</span><span class="w"> </span><span class="na">id=</span><span class="s">"visibility"</span><span class="nt">&gt;</span>required<span class="nt">&lt;/member&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/meta&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/type&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/data&gt;</span>
+<span class="nt">&lt;/type&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="the-implementation">
+<h2>The implementation<a class="headerlink" href="#the-implementation" title="Link to this heading"></a></h2>
+<p>Derive from <code class="docutils literal notranslate"><span class="pre">Script</span></code>, which lives in the <code class="docutils literal notranslate"><span class="pre">cppitasc</span></code> package:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"cppitasc/coordination/script.hpp"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ScriptName</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Script</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// add your members here</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>The base class calls the following functions during the life cycle of the
+surrounding skill:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>init()        Called by the factory after object creation. Read the XML parameters here.
+onConfigure() Called when an application is started, to configure the component.
+onStart()     Called when the component is started (when its skill is entered).
+onUpdate()    Called on every update of the skill.
+onPause()     Called when the component is paused.
+onResume()    Called when the component is resumed.
+onStop()      Called when the component is stopped (when its skill is exited).
+onCleanup()   Called when an application is stopped, to clean up the component.
+</pre></div>
+</div>
+<p>Override the functions you need and return the result of the base implementation
+at the end (unless the function returns <code class="docutils literal notranslate"><span class="pre">void</span></code>):</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">bool</span><span class="w"> </span><span class="nf">ScriptName::onStart</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// your logic</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Script</span><span class="o">::</span><span class="n">onStart</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Reading the parameters declared in the <code class="docutils literal notranslate"><span class="pre">&lt;data&gt;</span></code> section is described in
+<a class="reference internal" href="How_to_access_parameter_inside_cpp_files.html"><span class="doc">How to access parameters inside cpp files</span></a>.</p>
+<p>Finally, export the factory functions with the macro, at the end of the <code class="docutils literal notranslate"><span class="pre">.cpp</span></code>
+file:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">RUNTIME_COMPONENT</span><span class="p">(</span><span class="n">ScriptName</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="example">
+<h3>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ScriptTempFrame</span></code> from <code class="docutils literal notranslate"><span class="pre">cppitasc</span></code>, the implementation behind
+<code class="docutils literal notranslate"><span class="pre">script_temp_frame</span></code>. It has no header file: the declaration and the definition
+are both in the <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> file. The source is at
+<a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/scripts/scripts_geometry.cpp"><code class="docutils literal notranslate"><span class="pre">cppitasc/src/scripts/scripts_geometry.cpp</span></code></a>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;kdl/frames.hpp&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"cppitasc/coordination/script.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"cppitasc/kinematic_tree.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"cppitasc/utils/tf_publisher.hpp"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ScriptTempFrame</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Script</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">ScriptTempFrame</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">Script</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">init</span><span class="p">(</span><span class="n">Dict</span><span class="o">&amp;</span><span class="w"> </span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">peer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">extract_type</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s">"kinematic_graph"</span><span class="p">],</span><span class="w"> </span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">RuntimeObject</span><span class="o">&gt;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">tree_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">dynamic_cast</span><span class="o">&lt;</span><span class="n">KinematicTree</span><span class="o">*&gt;</span><span class="p">(</span><span class="n">peer</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">frame_id_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">extract_type</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s">"frame"</span><span class="p">],</span><span class="w"> </span><span class="n">string</span><span class="p">);</span>
+<span class="w">        </span><span class="n">extract</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s">"source"</span><span class="p">],</span><span class="w"> </span><span class="n">source_</span><span class="p">);</span>
+<span class="w">        </span><span class="n">extract</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s">"parent"</span><span class="p">],</span><span class="w"> </span><span class="n">parent_</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">tf_broadcast</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">extract_type</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s">"tf_broadcast"</span><span class="p">],</span><span class="w"> </span><span class="kt">bool</span><span class="p">);</span>
+<span class="w">        </span><span class="n">tf_publisher_</span><span class="p">.</span><span class="n">setBroadcast</span><span class="p">(</span><span class="n">tf_broadcast</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tree_</span><span class="o">-&gt;</span><span class="n">addElement</span><span class="p">(</span><span class="n">frame_id_</span><span class="p">,</span><span class="w"> </span><span class="n">parent_</span><span class="p">,</span><span class="w"> </span><span class="n">frame_id_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"-"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">parent_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"-temp"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">joint_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">value</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="s">"ScriptTempFrame: Frame '"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">frame_id_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"' already exists!"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">setDependencies</span><span class="p">({});</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Script</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">params</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">onStart</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">tree_</span><span class="o">-&gt;</span><span class="n">lookup</span><span class="p">(</span><span class="n">parent_</span><span class="p">,</span><span class="w"> </span><span class="n">source_</span><span class="p">,</span><span class="w"> </span><span class="n">frame_</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="s">"ScriptTempFrame: Lookup from '"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">parent_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"' to '"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">source_</span>
+<span class="w">                                     </span><span class="o">+</span><span class="w"> </span><span class="s">"' not possible"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">tree_</span><span class="o">-&gt;</span><span class="n">setTransform</span><span class="p">(</span><span class="n">joint_</span><span class="p">,</span><span class="w"> </span><span class="n">frame_</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Script</span><span class="o">::</span><span class="n">onStart</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">onUpdate</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Tick</span><span class="o">&amp;</span><span class="w"> </span><span class="n">tick</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">tf_publisher_</span><span class="p">.</span><span class="n">publishFrame</span><span class="p">(</span><span class="n">frame_</span><span class="p">,</span><span class="w"> </span><span class="n">parent_</span><span class="p">,</span><span class="w"> </span><span class="n">frame_id_</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Script</span><span class="o">::</span><span class="n">onUpdate</span><span class="p">(</span><span class="n">tick</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="k">protected</span><span class="o">:</span>
+<span class="w">    </span><span class="n">KinematicTree</span><span class="o">*</span><span class="w"> </span><span class="n">tree_</span><span class="p">{</span><span class="nb">nullptr</span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">joint_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">source_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">parent_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">frame_id_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">KDL</span><span class="o">::</span><span class="n">Frame</span><span class="w"> </span><span class="n">frame_</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">RUNTIME_COMPONENT</span><span class="p">(</span><span class="n">ScriptTempFrame</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="build-and-install-the-library">
+<h2>Build and install the library<a class="headerlink" href="#build-and-install-the-library" title="Link to this heading"></a></h2>
+<p>The script library has to be a shared library in the install space of the
+workspace, because pitasc loads it at run time by name. There are two tested
+examples in this repository:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_ros/CMakeLists.txt"><code class="docutils literal notranslate"><span class="pre">pitasc_ros/CMakeLists.txt</span></code></a>
+builds <code class="docutils literal notranslate"><span class="pre">libpitasc_ros_scripts.so</span></code> from
+<code class="docutils literal notranslate"><span class="pre">src/scripts/scripts_measurements.cpp</span></code> (the script behind
+<code class="docutils literal notranslate"><span class="pre">script_measurement_publisher</span></code>), links the <code class="docutils literal notranslate"><span class="pre">cppitasc::cppitasc_*</span></code> targets and
+installs the library into <code class="docutils literal notranslate"><span class="pre">lib</span></code>. Its <code class="docutils literal notranslate"><span class="pre">LINK_FLAGS</span></code> keep the factory symbols
+(<code class="docutils literal notranslate"><span class="pre">-Wl,--export-dynamic</span> <span class="pre">-Wl,-u,create...</span></code>) so that they survive optimization and
+linking.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cppitasc</span></code> itself builds <code class="docutils literal notranslate"><span class="pre">libcppitasc_kinematics.so</span></code> from
+<code class="docutils literal notranslate"><span class="pre">src/scripts/scripts_geometry.cpp</span></code> in the same way.</p></li>
+</ul>
+<p>Use those files as the pattern for a script library of your own:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">add_library(&lt;package_name&gt;_scripts</span> <span class="pre">SHARED</span> <span class="pre">src/scripts/script_[script_name].cpp)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_link_libraries(...)</span></code> with the <code class="docutils literal notranslate"><span class="pre">cppitasc::cppitasc_*</span></code> targets and the
+ROS interfaces you use,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">install(TARGETS</span> <span class="pre">&lt;package_name&gt;_scripts</span> <span class="pre">LIBRARY</span> <span class="pre">DESTINATION</span> <span class="pre">lib)</span></code>.</p></li>
+</ul>
+<p>pitasc opens the library by bare name, so it has to be installed into a directory
+that the loader searches — the <code class="docutils literal notranslate"><span class="pre">lib</span></code> directory of an install space that is
+sourced, or a directory on <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code>.</p>
+<p>An external package built outside this repository is not covered by the CI of
+this edition, so it is not documented here as a recipe; the packaged examples
+above are the tested ones.</p>
+</section>
+<section id="use-the-script">
+<h2>Use the script<a class="headerlink" href="#use-the-script" title="Link to this heading"></a></h2>
+<p>After rebuilding and sourcing the workspace, the script can be attached to a
+skill as described in <a class="reference internal" href="../beginner/How_to_attach_a_script_to_a_skill.html"><span class="doc">How to attach a script to a skill</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="How_to_add_a_parameter_to_a_skill_monitor_etc.html" class="btn btn-neutral float-left" title="How to add a parameter to a skill, monitor, …" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="How_to_create_a_custom_monitor.html" class="btn btn-neutral float-right" title="How to create a custom monitor" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Version:</span>
+    ROS 2
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>ROS Versions</dt>
+      <dd><a href="/ros1/">ROS 1</a></dd>
+      <dd><a href="/ros2/">ROS 2</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

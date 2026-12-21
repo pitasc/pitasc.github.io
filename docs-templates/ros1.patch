@@ -1,0 +1,60 @@
+diff --git a/interfaces/pitasc_doc/docs/_templates/layout.html b/interfaces/pitasc_doc/docs/_templates/layout.html
+new file mode 100644
+index 0000000..e9c686a
+--- /dev/null
++++ b/interfaces/pitasc_doc/docs/_templates/layout.html
+@@ -0,0 +1,13 @@
++{% extends "!layout.html" %}
++
++{% block document %}
++  <div class="admonition warning">
++    <p class="admonition-title">ROS 1 Documentation</p>
++    <p>
++      You are viewing the <strong>ROS 1</strong> documentation for pitasc.
++      A newer <strong>ROS 2</strong> version is available at
++      <a href="/ros2/">pitasc.github.io/ros2/</a>.
++    </p>
++  </div>
++  {{ super() }}
++{% endblock %}
+diff --git a/interfaces/pitasc_doc/docs/_templates/versions.html b/interfaces/pitasc_doc/docs/_templates/versions.html
+index a952f8b..df352ea 100644
+--- a/interfaces/pitasc_doc/docs/_templates/versions.html
++++ b/interfaces/pitasc_doc/docs/_templates/versions.html
+@@ -1,30 +1,14 @@
+-{%- if current_version %}
+ <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+   <span class="rst-current-version" data-toggle="rst-current-version">
+-    <span class="fa fa-book"> Other Versions</span>
+-    v: {{ current_version.name }}
++    <span class="fa fa-book"> Version:</span>
++    ROS 1
+     <span class="fa fa-caret-down"></span>
+   </span>
+   <div class="rst-other-versions">
+     <dl>
+-      <dt>Versions</dt>
+-      {%- if versions.branches %}
+-      {%- for item in versions.branches %}
+-      <dd><a href="{{ item.url }}">{{ item.name }}</a></dd>
+-      {%- endfor %}
+-      {%- endif %}
+-      {%- if versions.tags %}
+-      {%- for item in versions.tags %}
+-      <dd><a href="{{ item.url }}">{{ item.name }}</a></dd>
+-      {%- endfor %}
+-      {%- endif %}
+-    </dl>
+-    <dl>
+-      <dt>Additional links</dt>
+-      <dd><a href="https://www.pitasc.fraunhofer.de/en.html">Project home</a></dd>
+-      <dd><a href="https://gitlab.cc-asp.fraunhofer.de/ipa325_public/packages">Packages</a></dd>
+-      <dd><a href="https://gitlab.cc-asp.fraunhofer.de/pitasc/pitasc">On Gitlab</a></dd>
++      <dt>ROS Versions</dt>
++      <dd><a href="/ros1/">ROS 1</a></dd>
++      <dd><a href="/ros2/">ROS 2</a></dd>
+     </dl>
+   </div>
+ </div>
+-{%- endif %}
+\ No newline at end of file

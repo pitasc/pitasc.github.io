@@ -1,0 +1,296 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting started &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Fundamentals" href="fundamentals/index.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            pitasc on ROS 2 Jazzy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#run-a-first-example">Run a first example</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#terminal-1-start-the-simulation">Terminal 1: start the simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#terminal-2-run-an-application">Terminal 2: run an application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#optional-watch-the-motion-in-rviz">Optional: watch the motion in RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#a-force-controlled-example">A force-controlled example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#applications-with-a-name">Applications with a name</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#more-examples">More examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-quickstart-does-not-cover">What this quickstart does not cover</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="fundamentals/index.html">Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/index.html">How-To</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../xml_reference/index.html">XML reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_reference/python/index.html">Python API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">pitasc on ROS 2 Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Getting started</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/user_guide/getting_started.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="getting-started">
+<h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h1>
+<p>pitasc applications are defined in an XML file. The <code class="docutils literal notranslate"><span class="pre">file_reader</span></code> executable
+loads such a file from a package and immediately executes one application of it.
+The examples of the <code class="docutils literal notranslate"><span class="pre">pitasc_common</span></code> package run against a lightweight joint
+simulator (<code class="docutils literal notranslate"><span class="pre">microsim</span></code>), so you can try the framework without a robot.</p>
+<p>Source the environment in every terminal you open. Use the workspace you built
+on the <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> page, or the binary archive you extracted:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-ws/install/setup.bash"</span>
+</pre></div>
+</div>
+<p>For the binary archive, the second line is
+<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">&quot;$HOME/pitasc-jazzy-binary/pitasc_ros2/newest/setup.bash&quot;</span></code>.</p>
+<p>Below, both terminals use the same domain id and restrict ROS 2 discovery to the
+local machine. This keeps the example isolated from other ROS 2 systems in the
+same network, which is what you want for a first test:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">ROS_DOMAIN_ID</span><span class="o">=</span><span class="m">77</span>
+<span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">ROS_AUTOMATIC_DISCOVERY_RANGE</span><span class="o">=</span>LOCALHOST
+</pre></div>
+</div>
+<section id="run-a-first-example">
+<h2>Run a first example<a class="headerlink" href="#run-a-first-example" title="Link to this heading"></a></h2>
+<section id="terminal-1-start-the-simulation">
+<h3>Terminal 1: start the simulation<a class="headerlink" href="#terminal-1-start-the-simulation" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>pitasc_common<span class="w"> </span>bringup_examples.launch.py<span class="w"> </span>gui:<span class="o">=</span>False<span class="w"> </span>position_noise_std:<span class="o">=</span><span class="m">0</span>.0<span class="w"> </span>wrench_noise_std:<span class="o">=</span><span class="m">0</span>.0
+</pre></div>
+</div>
+<p>The launch file starts the robot state publisher with the UR5 description, the
+static transforms the examples use (<code class="docutils literal notranslate"><span class="pre">world</span></code>, <code class="docutils literal notranslate"><span class="pre">target1</span></code>, <code class="docutils literal notranslate"><span class="pre">start_position</span></code>, …),
+the <code class="docutils literal notranslate"><span class="pre">microsim</span></code> joint simulator and a joint velocity republisher. The two noise
+parameters are set to zero so the simulated motion is repeatable, and
+<code class="docutils literal notranslate"><span class="pre">gui:=False</span></code> starts without RViz.</p>
+<p>Leave the launch running. To check that the simulator is up, open a third
+terminal, source the environment and the two exports as above, and wait for one
+joint state message:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--once<span class="w"> </span>/joint_states
+</pre></div>
+</div>
+<p>If it answers <code class="docutils literal notranslate"><span class="pre">WARNING:</span> <span class="pre">topic</span> <span class="pre">[/joint_states]</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">appear</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">published</span> <span class="pre">yet</span></code>
+and stops immediately, discovery has not finished in that shell. <code class="docutils literal notranslate"><span class="pre">--once</span></code> does
+not wait for the topic to appear, so repeat the command after a few seconds, or
+check with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code> that <code class="docutils literal notranslate"><span class="pre">/micro_simulator</span></code> is there.</p>
+</section>
+<section id="terminal-2-run-an-application">
+<h3>Terminal 2: run an application<a class="headerlink" href="#terminal-2-run-an-application" title="Link to this heading"></a></h3>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>cppitasc<span class="w"> </span>file_reader<span class="w"> </span>pitasc_common<span class="w"> </span>examples/beginner/simple_move.xml
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">file_reader</span></code> takes the package name and the path of the XML file relative to
+that package’s share directory. It runs the only application of
+<code class="docutils literal notranslate"><span class="pre">simple_move.xml</span></code> and exits when the application has finished.</p>
+<p>You have a working setup when the simulated joint states move, <code class="docutils literal notranslate"><span class="pre">/joint_vel</span></code>
+carries nonzero velocities while the application runs, and the process exits
+normally. To watch the velocities, use a third terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_vel
+</pre></div>
+</div>
+</section>
+<section id="optional-watch-the-motion-in-rviz">
+<h3>Optional: watch the motion in RViz<a class="headerlink" href="#optional-watch-the-motion-in-rviz" title="Link to this heading"></a></h3>
+<p>RViz needs a display, so this only works on a desktop machine or through X11
+forwarding:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-jazzy-rviz2
+<span class="gp">$ </span>ros2<span class="w"> </span>launch<span class="w"> </span>pitasc_common<span class="w"> </span>bringup_examples.launch.py<span class="w"> </span>gui:<span class="o">=</span>True<span class="w"> </span>position_noise_std:<span class="o">=</span><span class="m">0</span>.0<span class="w"> </span>wrench_noise_std:<span class="o">=</span><span class="m">0</span>.0
+</pre></div>
+</div>
+<p>The launch file loads the <code class="docutils literal notranslate"><span class="pre">pitasc_3d.rviz</span></code> configuration from the
+<code class="docutils literal notranslate"><span class="pre">pitasc_common</span></code> share directory.</p>
+</section>
+</section>
+<section id="a-force-controlled-example">
+<h2>A force-controlled example<a class="headerlink" href="#a-force-controlled-example" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">forces.xml</span></code> uses many of the skills that real applications are built from. Run
+it the same way, with the simulation from terminal 1 still running:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>cppitasc<span class="w"> </span>file_reader<span class="w"> </span>pitasc_common<span class="w"> </span>examples/beginner/forces.xml
+</pre></div>
+</div>
+<p>The application first moves the robot towards the surface (position control),
+then establishes contact, holds a contact force, slides along the surface while
+pushing, and returns to the start position. The <code class="docutils literal notranslate"><span class="pre">microsim</span></code> simulator takes
+maximum accelerations and velocities into account and computes contact forces
+from spring equations, so the force skills have something to control against.</p>
+<p>The four figures below are illustrations of that skill sequence, taken from the
+existing pitasc documentation. They show the simulated robot of the example, not
+a recording of your own machine.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/example_lin2.gif"><img alt="../_images/example_lin2.gif" src="../_images/example_lin2.gif" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>skill_lin</em>: LIN movement towards the pre-position. Force skills are usually
+activated on the last millimetres or centimetres, because they involve slower
+movements and therefore take more time.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/example_guarded_approach2.gif"><img alt="../_images/example_guarded_approach2.gif" src="../_images/example_guarded_approach2.gif" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>skill_guarded_approach</em>: movement with constant velocity towards the surface
+until a contact force is measured. The exact surface position is never known, so
+the contact force carries the information that the target has been reached.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/example_push2.gif"><img alt="../_images/example_push2.gif" src="../_images/example_push2.gif" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>skill_push</em> / <em>skill_push_settle</em>: the force controller keeps the contact force
+within the requested range, which most subsequent process steps rely on.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/example_slide.gif"><img alt="../_images/example_slide.gif" src="../_images/example_slide.gif" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>skill_slide</em>: movement along the surface with constant velocity, while a force
+controller in the perpendicular direction keeps the contact neither lost nor too
+firm.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="applications-with-a-name">
+<h2>Applications with a name<a class="headerlink" href="#applications-with-a-name" title="Link to this heading"></a></h2>
+<p>A project can contain more than one application. <code class="docutils literal notranslate"><span class="pre">file_reader</span></code> then needs the
+name of the application to run as a third argument; without it, pitasc lists the
+available applications and aborts:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>run<span class="w"> </span>cppitasc<span class="w"> </span>file_reader<span class="w"> </span>pitasc_common<span class="w"> </span>examples/beginner/multiple_apps.xml<span class="w"> </span>another_application
+</pre></div>
+</div>
+</section>
+<section id="more-examples">
+<h2>More examples<a class="headerlink" href="#more-examples" title="Link to this heading"></a></h2>
+<p>All example files are in the <code class="docutils literal notranslate"><span class="pre">pitasc_common</span></code> package under <code class="docutils literal notranslate"><span class="pre">examples/</span></code>. The
+beginner folder contains the small, self-contained applications:
+<code class="docutils literal notranslate"><span class="pre">simple_move.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">forces.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">skill_sequence.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">skill_parallel.xml</span></code>,
+<code class="docutils literal notranslate"><span class="pre">free_drive.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">track_frame.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">transitions.xml</span></code> and others. The
+<a class="reference internal" href="../xml_reference/examples/index.html"><span class="doc">Examples</span></a> page shows the structure of an example
+file and links the tracked sources.</p>
+<p>Further reading:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="fundamentals/index.html"><span class="doc">Fundamentals</span></a> explains parameters, skills, scripts, monitors,
+transitions and applications.</p></li>
+<li><p><a class="reference internal" href="how-to/beginner/How_to_start_an_application.html"><span class="doc">How to start an application</span></a> shows the service and
+action interfaces of the executor and the <code class="docutils literal notranslate"><span class="pre">pi_teacher</span></code> GUI.</p></li>
+<li><p><a class="reference internal" href="how-to/index.html"><span class="doc">How-To</span></a> collects the remaining how-to guides.</p></li>
+</ul>
+</section>
+<section id="what-this-quickstart-does-not-cover">
+<h2>What this quickstart does not cover<a class="headerlink" href="#what-this-quickstart-does-not-cover" title="Link to this heading"></a></h2>
+<p>The examples run on the bundled simulator. Real robot setups (KUKA and UR
+drivers, fieldbus configuration, calibration), the ROS 1 launch files of the
+package and the dual-arm test launch are not validated as a ROS 2 Jazzy
+deployment and are documented in the ROS 1 edition only. <code class="docutils literal notranslate"><span class="pre">bringup_examples.launch.py</span></code>
+is the supported user launch file of this edition.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fundamentals/index.html" class="btn btn-neutral float-right" title="Fundamentals" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Version:</span>
+    ROS 2
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>ROS Versions</dt>
+      <dd><a href="/ros1/">ROS 1</a></dd>
+      <dd><a href="/ros2/">ROS 2</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

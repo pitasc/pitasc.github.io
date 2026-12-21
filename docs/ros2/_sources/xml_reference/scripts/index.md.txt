@@ -1,0 +1,96 @@
+# Scripts
+
+A script model defines script behaviour: the C++ implementation behind it and the
+parameters an application can set. Applications create a script with
+`<clone prototype="script_...">`.
+
+The entries below are the script models of the `pitasc_library` package, grouped
+by their `categories` metadata. They are read directly from the repository, which
+is why this page does not repeat every parameter: open the model file for the
+full `<data>` section of an entry.
+
+- [`pitasc_library/models/scripts.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/scripts.xml): the include file
+  that pulls in all script models.
+- [`pitasc_library/scripts/`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/scripts): the model files themselves.
+
+26 models are currently defined.
+
+## Frames
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `script_copy_frame` | frames | Copies a frame. |
+| `script_temp_frame` | frames | Creates a temporary frame that lives as long as the parent skill is active. |
+| `script_remove_frame` | frames | Removes a frame. |
+| `script_set_frame` | frames | Sets a new frame. |
+| `script_set_frames_from_yaml` | frames | Sets a new frame. |
+| `script_temp_frame_from_force` | frames | Creates a temporary frame from the current force measurements. The z axis points in the opposite direction of the measured force vector (the usual definition for force control with pitasc). The frame's position and direction will be updated as long as the script is active. Includes possibility to filter the input with a first order low pass. |
+| `script_sinus_frame` | frames | Creates a temporary frame that lives as long as the parent skill is active. The frame moves in the given coordinate with a sinus |
+
+## Internal
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `script_kinematic_graph` | internal | Prototype for kinematic graph scripts |
+| `script_action_caller` | internal | A prototype for action caller scripts |
+| `script_service_caller` | internal | Prototype for service caller scripts |
+
+## I/O
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `script_call_empty_srvs` | io | Calls a srvs with type 'std_msgs/Empty'. |
+| `script_call_trigger_srvs` | io | Calls a srvs with type 'std_msgs/Trigger'. |
+| `script_call_setbool_srvs` | io | Calls a srvs with type 'std_msgs/SetBool'. |
+
+## Logging
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `script_measurement_logger` | logging | Logs internal measurements to a file. |
+| `script_error_logger` | logging | Logs control_errors (desired vs. measured values) |
+
+## Modifier
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `modifier` | modifier |  |
+| `modifier_relative` | modifier | Calculates the target pose for relative target values. |
+| `script_desired_value_random_modifier` | modifier | Modifies desired values using a AWN random value curve. |
+| `script_desired_value_random_time_modifier` | modifier | Modifies desired values using a AWN random value curve. Fires event after a random time |
+
+## Publisher
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `script_residual_publisher` | publisher | Publishes residual values (control error). |
+| `script_measurement_publisher` | publisher | Publishes measurement values. |
+| `script_status_publisher` | publisher | Publishes the maximum residual scaled between 0 and 1. |
+
+## Other
+
+| Model | Category | Description |
+| --- | --- | --- |
+| `script_desired_value_sine_modifier` |  | Modifies desired values using a temporal sine curve. |
+| `script_desired_value_step_modifier` |  | Increases or decreases desired values in steps. |
+| `modifier_task_desired_value_step` |  | Increases or decreases desired values in steps. |
+| `script_set_frame_rotvec` |  | Sets a new frame (pose with rotation vector). |
+
+## Attaching a script
+
+A script is attached to a skill; see
+{doc}`../../user_guide/how-to/beginner/How_to_attach_a_script_to_a_skill`.
+
+## Parameters and visibility
+
+The entries of a model's `<data>` section are its parameters. Their `visibility`
+is `required`, `basic`, `expert` or `hidden`. Models with the category `internal`
+are prototypes for other models and are not meant to be used directly in an
+application.
+
+## Writing your own model
+
+{doc}`../../user_guide/how-to/advanced/How_to_create_a_custom_script`
+describes the XML and the C++ part of a custom script, and
+{doc}`../../user_guide/how-to/advanced/How_to_add_a_parameter_to_a_skill_monitor_etc`
+how to add parameters to it.

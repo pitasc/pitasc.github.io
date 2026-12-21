@@ -1,0 +1,99 @@
+# Push the versioned-docs source changes (Sphinx templates, conf wiring and the
+# token-gated GitHub publish step) to the Forgejo source repositories.
+#
+# This is opt-in: the job skips with a warning unless FORGEJO_TOKEN is set, and
+# workflow_dispatch defaults to dry_run=true. The GitHub-hosted runner must be
+# able to reach FORGEJO_URL (use a public URL/tunnel) or run on a self-hosted
+# runner for the private LAN instance.
+
+name: Push docs templates to Forgejo
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the diff without committing or pushing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  sync:
+    name: Sync ROS 1/ROS 2 documentation templates
+    runs-on: ubuntu-latest
+    env:
+      FORGEJO_URL: ${{ vars.FORGEJO_URL }}
+      FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
+      FORGEJO_USER: ${{ vars.FORGEJO_USER }}
+      FORGEJO_ROS1_REPO: ${{ vars.FORGEJO_ROS1_REPO }}
+      FORGEJO_ROS1_REF: ${{ vars.FORGEJO_ROS1_REF }}
+      FORGEJO_ROS2_REPO: ${{ vars.FORGEJO_ROS2_REPO }}
+      FORGEJO_ROS2_REF: ${{ vars.FORGEJO_ROS2_REF }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync patches to Forgejo
+        run: |
+          set -euo pipefail
+          if [ -z "${FORGEJO_TOKEN:-}" ]; then
+            echo "::warning::FORGEJO_TOKEN is not set; template sync is skipped."
+            exit 0
+          fi
+          : "${FORGEJO_URL:?Set repository variable FORGEJO_URL}"
+
+          base="${FORGEJO_URL%/}"
+          case "$base" in
+            http://*|https://*) ;;
+            *) base="https://$base" ;;
+          esac
+          host="${base#*://}"
+          user="${FORGEJO_USER:-danb}"
+
+          ros1_repo="${FORGEJO_ROS1_REPO:-pitasc/pitasc}"
+          ros1_ref="${FORGEJO_ROS1_REF:-feat/real_world_tutorial}"
+          ros2_repo="${FORGEJO_ROS2_REPO:-danb/pitasc_ros2}"
+          ros2_ref="${FORGEJO_ROS2_REF:-docs/ros2-jazzy}"
+
+          scratch="$(mktemp -d)"
+          trap 'rm -rf "$scratch"' EXIT
+
+          apply_repo() {
+            local name="$1" repo="$2" ref="$3" patch="$4"
+            local clone_url="https://${user}:${FORGEJO_TOKEN}@${host}/${repo}.git"
+            local dir="$scratch/$name"
+
+            echo "== $repo ($ref)"
+            git clone --quiet --depth 1 --branch "$ref" "$clone_url" "$dir"
+
+            if git -C "$dir" apply --check "$GITHUB_WORKSPACE/$patch"; then
+              git -C "$dir" apply "$GITHUB_WORKSPACE/$patch"
+              git -C "$dir" diff --stat
+              if [ "${DRY_RUN}" = "true" ]; then
+                git -C "$dir" diff
+                echo "dry_run=true: not pushing $repo"
+                return 0
+              fi
+              git -C "$dir" config user.name "Docs Auto-Builder"
+              git -C "$dir" config user.email "pitasc@ipa.fraunhofer.de"
+              git -C "$dir" add -A
+              git -C "$dir" commit --quiet -m "docs: versioned ROS 1/ROS 2 switcher and templates"
+              git -C "$dir" push --quiet origin "HEAD:refs/heads/$ref"
+              echo "pushed to $repo:$ref"
+            elif git -C "$dir" apply --reverse --check "$GITHUB_WORKSPACE/$patch"; then
+              echo "patch already applied to $repo:$ref"
+            else
+              echo "::error::Patch $patch does not apply to $repo:$ref"
+              return 1
+            fi
+          }
+
+          apply_repo ros1 "$ros1_repo" "$ros1_ref" docs-templates/ros1.patch
+          apply_repo ros2 "$ros2_repo" "$ros2_ref" docs-templates/ros2.patch

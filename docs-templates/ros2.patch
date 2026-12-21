@@ -1,0 +1,154 @@
+diff --git a/.forgejo/scripts/publish_github.sh b/.forgejo/scripts/publish_github.sh
+new file mode 100755
+index 0000000..c32b666
+--- /dev/null
++++ b/.forgejo/scripts/publish_github.sh
+@@ -0,0 +1,85 @@
++#!/bin/bash
++#
++# Push a built HTML directory to a branch of the public GitHub documentation
++# repository, where GitHub Pages serves it from the repository root.
++#
++# Usage:
++#   .forgejo/scripts/publish_github.sh <html-directory>
++#
++# Environment:
++#   GITHUB_DOCS_TOKEN    Token with push access to the documentation repository.
++#                        Without it the script prints a skipping message and
++#                        exits successfully.
++#   GITHUB_DOCS_REPO     Repository to update, default pitasc/pitasc.github.io
++#   GITHUB_DOCS_BRANCH   Branch to push, default docs-source/ros2
++#
++# The branch content is replaced by the built site; the branch itself is
++# created orphaned when it does not exist yet. The token is only used in the
++# clone URL and is never printed.
++
++set -euo pipefail
++
++fail() {
++    printf 'Error: %s\n' "$*" >&2
++    exit 1
++}
++
++if [ "$#" -ne 1 ]; then
++    fail "usage: $0 <html-directory>"
++fi
++
++source_dir="$1"
++repo="${GITHUB_DOCS_REPO:-pitasc/pitasc.github.io}"
++branch="${GITHUB_DOCS_BRANCH:-docs-source/ros2}"
++
++# Without a token nothing is published; the run stays green on forks and
++# manual invocations, so the skip wins over the checks below.
++if [ -z "${GITHUB_DOCS_TOKEN:-}" ]; then
++    message="GITHUB_DOCS_TOKEN is not set; the GitHub documentation push is skipped."
++    if [ -n "${GITHUB_ACTIONS:-}" ]; then
++        echo "::warning::$message"
++    else
++        echo "$message"
++    fi
++    exit 0
++fi
++
++[ -d "$source_dir" ] || fail "site directory '$source_dir' does not exist"
++[ -s "$source_dir/index.html" ] || fail "site directory '$source_dir' has no non-empty index.html"
++
++scratch="$(mktemp -d)"
++trap 'rm -rf "$scratch"' EXIT
++
++clone_url="https://x-access-token:${GITHUB_DOCS_TOKEN}@github.com/${repo}.git"
++
++# The token is only ever part of the clone URL, which git never echoes; keep
++# the output free of it by not printing the URL or any git error text.
++if git ls-remote --exit-code --heads "$clone_url" "$branch" >/dev/null 2>&1; then
++    git clone --quiet --single-branch --branch "$branch" "$clone_url" "$scratch/repo"
++else
++    git clone --quiet --no-checkout "$clone_url" "$scratch/repo"
++    git -C "$scratch/repo" checkout --orphan "$branch"
++fi
++
++# A fresh orphan branch has an empty index, so git rm has nothing to do then.
++if [ -n "$(git -C "$scratch/repo" ls-files)" ]; then
++    git -C "$scratch/repo" rm -rq -- .
++fi
++
++cp -r "$source_dir/." "$scratch/repo/"
++
++git -C "$scratch/repo" config user.name 'Docs Auto-Builder'
++git -C "$scratch/repo" config user.email 'pitasc@ipa.fraunhofer.de'
++git -C "$scratch/repo" add -A
++
++if git -C "$scratch/repo" diff --cached --quiet; then
++    echo "> The built site matches the current content of '$repo:$branch'; nothing is pushed."
++    exit 0
++fi
++
++git -C "$scratch/repo" commit --quiet \
++    -m "Update ROS 2 documentation from ${GITHUB_SHA:-local}"
++
++git -C "$scratch/repo" push --quiet origin "HEAD:$branch"
++
++echo "> Pushed the built site to '$repo:$branch'"
+diff --git a/.forgejo/workflows/docs.yml b/.forgejo/workflows/docs.yml
+index 014be19..37d12af 100644
+--- a/.forgejo/workflows/docs.yml
++++ b/.forgejo/workflows/docs.yml
+@@ -151,3 +151,13 @@ jobs:
+                   ;;
+           esac
+           bash .forgejo/scripts/publish_pages.sh "$DOCS_TMP/html" "$target"
++      # The same restriction applies to the public GitHub repository: only the
++      # two trusted refs push there, and only when GITHUB_DOCS_TOKEN is set.
++      # Without it the script prints a warning and leaves the run green.
++      - name: Push documentation to GitHub
++        if: ${{ github.repository == 'danb/pitasc_ros2' && github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/docs/ros2-jazzy') }}
++        env:
++          GITHUB_DOCS_TOKEN: ${{ secrets.GITHUB_DOCS_TOKEN }}
++          GITHUB_DOCS_REPO: ${{ vars.GITHUB_DOCS_REPO }}
++          GITHUB_DOCS_BRANCH: ${{ vars.GITHUB_DOCS_BRANCH }}
++        run: bash .forgejo/scripts/publish_github.sh "$DOCS_TMP/html"
+diff --git a/documentation/_templates/versions.html b/documentation/_templates/versions.html
+new file mode 100644
+index 0000000..084a201
+--- /dev/null
++++ b/documentation/_templates/versions.html
+@@ -0,0 +1,14 @@
++<div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
++  <span class="rst-current-version" data-toggle="rst-current-version">
++    <span class="fa fa-book"> Version:</span>
++    ROS 2
++    <span class="fa fa-caret-down"></span>
++  </span>
++  <div class="rst-other-versions">
++    <dl>
++      <dt>ROS Versions</dt>
++      <dd><a href="/ros1/">ROS 1</a></dd>
++      <dd><a href="/ros2/">ROS 2</a></dd>
++    </dl>
++  </div>
++</div>
+diff --git a/documentation/conf.py b/documentation/conf.py
+index 63dd312..1b5fa11 100644
+--- a/documentation/conf.py
++++ b/documentation/conf.py
+@@ -34,6 +34,7 @@ myst_heading_anchors = 3
+ 
+ html_title = f"{project} ({release})"
+ html_theme = "sphinx_rtd_theme"
++templates_path = ["_templates"]
+ html_theme_options = {
+     "navigation_depth": 3,
+ }
+diff --git a/documentation/index.md b/documentation/index.md
+index fc2f0a5..ac55835 100644
+--- a/documentation/index.md
++++ b/documentation/index.md
+@@ -13,7 +13,7 @@ port of pitasc, which targets ROS 2 Jazzy on Ubuntu 24.04.
+ ```{note}
+ This site documents the **ROS 2 Jazzy** edition only. The ROS 1 (Noetic)
+ edition of pitasc keeps its own documentation; see
+-[the live ROS 1 site](http://172.21.12.116:38420/pitasc/docs/feat-forgejo-ci-openhands/)
++<a href="/ros1/">the live ROS 1 site</a>
+ for the Catkin-based setup and the ROS 1-specific instructions, which are not
+ part of this edition.
+ ```

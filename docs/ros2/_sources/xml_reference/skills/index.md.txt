@@ -1,0 +1,72 @@
+# Skills
+
+A skill is the unit an application is built from: a movement, a force
+controller, a container that sequences other skills, and so on. Skills are
+created with `<clone prototype="skill_...">` and configured through their
+members.
+
+The definitions are the model files of the `pitasc_library` package. Its
+[`models/skills.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/skills.xml)
+is the maintained catalogue: it includes every skill model of the
+[`skills/`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/skills)
+directory, grouped by kind (basic skills, movement, force control, guarding,
+trajectories, containers, ...).
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+```
+
+## Reading a skill definition
+
+Every skill model has the same shape. Take `skill_lin` as an example:
+
+```xml
+<type id="skill_lin" prototype="skill_cartesian_tracking">
+    <meta>
+        <member id="description">Aligns the tool frame with a target frame</member>
+        <member id="visibility">basic</member>
+    </meta>
+
+    <data>
+        <type id="positioning_accuracy" prototype="float_csv">
+            <meta>
+                <member id="description">Positioning accuracy for x y z a b c in m resp. rad</member>
+                <member id="visibility">basic</member>
+            </meta>
+            <data>0.001, 0.001, 0.001, 0.005, 0.005, 0.005</data>
+        </type>
+        ...
+    </data>
+</type>
+```
+
+- `id` is the name you use in `<clone prototype="...">`.
+- `prototype` is the skill it is derived from. A model inherits the parameters of
+  its prototype, so the frame parameters `tool_frame` and `target_frame` that
+  `skill_lin` uses come from the skill models it is derived from, not from the
+  fragment above.
+- `description` and `visibility` describe the entry itself.
+- The entries of `<data>` are its parameters. `visibility` decides whether a
+  parameter is `required`, of `basic` interest, `expert` level or `hidden`; a
+  parameter with a `default` does not have to be set by the application.
+
+The parameters of a skill are set in the application file:
+
+```xml
+<clone prototype="skill_lin">
+    <member id="tool_frame">tool</member>
+    <member id="target_frame">target1</member>
+</clone>
+```
+
+{doc}`../../user_guide/how-to/beginner/How_to_add_a_skill_to_an_application`
+describes how to add a skill to an application, and
+{doc}`../../user_guide/how-to/beginner/How_to_set_the_value_of_a_parameter` how to
+set its parameters.
+
+## Adding a skill
+
+New skills are model files plus, for a new behaviour, a C++ implementation. See
+{doc}`../../user_guide/how-to/advanced/How_to_create_a_custom_skill` and
+{doc}`../../user_guide/how-to/advanced/How_to_add_a_parameter_to_a_skill_monitor_etc`.

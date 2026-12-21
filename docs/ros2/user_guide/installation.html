@@ -1,0 +1,317 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; pitasc on ROS 2 Jazzy (6f3e53b)</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=876c4ba4"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Getting started" href="getting_started.html" />
+    <link rel="prev" title="pitasc on ROS 2 Jazzy" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            pitasc on ROS 2 Jazzy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#get-the-source">Get the source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-from-source">Build from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#use-a-prebuilt-binary-package">Use a prebuilt binary package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-a-local-binary-package">Build a local binary package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-without-ros-offline-reinforcement-learning">Run without ROS (offline / reinforcement learning)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#runtime-container-image-manual">Runtime container image (manual)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#not-part-of-the-ros-2-port">Not part of the ROS 2 port</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fundamentals/index.html">Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/index.html">How-To</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../xml_reference/index.html">XML reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_reference/python/index.html">Python API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">pitasc on ROS 2 Jazzy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/user_guide/installation.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>This page installs the ROS 2 edition of pitasc on <strong>Ubuntu 24.04</strong> with <strong>ROS 2
+Jazzy</strong> and takes you to a built workspace. The following pages show how to run
+the examples: <a class="reference internal" href="getting_started.html"><span class="doc">Getting started</span></a>.</p>
+<p>The repository is not a colcon workspace by itself: its packages are spread over
+several top-level directories, and the helper scripts link them into a separate
+workspace. All builds go through those helpers, so the only commands you need
+are the ones below.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Ubuntu 24.04 (Noble).</p></li>
+<li><p>ROS 2 Jazzy, installed from the official Debian packages:
+<a class="reference external" href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html">https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html</a>.
+Installing <code class="docutils literal notranslate"><span class="pre">ros-jazzy-desktop</span></code> is enough; the build helper installs the
+remaining ROS packages it needs.</p></li>
+<li><p>Bash, <code class="docutils literal notranslate"><span class="pre">git</span></code> and working <code class="docutils literal notranslate"><span class="pre">apt</span></code> access (the helper runs <code class="docutils literal notranslate"><span class="pre">apt-get</span></code>).</p></li>
+<li><p>About 2 GB of free disk space for the workspace and the build.</p></li>
+</ul>
+<p>The build helper installs the C++ and Python dependencies of the project, so
+there is no separate list of packages to install by hand.</p>
+</section>
+<section id="get-the-source">
+<h2>Get the source<a class="headerlink" href="#get-the-source" title="Link to this heading"></a></h2>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>develop<span class="w"> </span>--recurse-submodules<span class="w"> </span>ssh://git@172.21.12.116:2222/danb/pitasc_ros2.git
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>pitasc_ros2
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--recurse-submodules</span></code> initializes <code class="docutils literal notranslate"><span class="pre">cppitasc/dependencies/yasmine</span></code>, the skill
+framework that <code class="docutils literal notranslate"><span class="pre">cppitasc</span></code> builds with <code class="docutils literal notranslate"><span class="pre">add_subdirectory</span></code>. Without it the C++
+build fails.</p>
+</section>
+<section id="build-from-source">
+<h2>Build from source<a class="headerlink" href="#build-from-source" title="Link to this heading"></a></h2>
+<p>The build helper lays out a colcon workspace, provides the <code class="docutils literal notranslate"><span class="pre">OsqpEigen</span></code> checkout
+and builds every package. <strong>It deletes and recreates the workspace directory on
+every run</strong>, so point <code class="docutils literal notranslate"><span class="pre">WORKSPACE</span></code> at a dedicated build directory and never at a
+directory that holds anything you want to keep.</p>
+<p>Install the build dependencies once. The helper calls <code class="docutils literal notranslate"><span class="pre">apt-get</span></code>, so it runs with
+root privileges:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>env<span class="w"> </span><span class="nv">ROS_DISTRO</span><span class="o">=</span>jazzy<span class="w"> </span>bash<span class="w"> </span>utils/build_binaries/init_ros2.sh
+</pre></div>
+</div>
+<p>Then build. This command is also what the CI build job runs:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">WORKSPACE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-ws"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">OSQP_EIGEN_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-osqp-eigen"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">PUBLICBUILD</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">ROSLESS</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bash<span class="w"> </span>utils/ci/build_ros2.sh
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">WORKSPACE</span></code> is recreated from scratch; it ends up holding the colcon
+workspace with the built packages under <code class="docutils literal notranslate"><span class="pre">install/</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OSQP_EIGEN_DIR</span></code> is the <code class="docutils literal notranslate"><span class="pre">osqp-eigen</span></code> checkout. The helper clones the
+<code class="docutils literal notranslate"><span class="pre">package_xml/osqp_vendor</span></code> branch into it when the directory is empty or
+missing, and refuses to reuse a directory that does not contain a
+<code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>. Leave it empty for a first build; if you already have a
+checkout, it must be the <code class="docutils literal notranslate"><span class="pre">package_xml/osqp_vendor</span></code> branch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PUBLICBUILD=0</span></code> matches the internal CI configuration. It does <strong>not</strong> mean
+the result is a public distribution and it does <strong>not</strong> grant any licence:
+pitasc is proprietary software. <code class="docutils literal notranslate"><span class="pre">PUBLICBUILD=1</span></code> enables the project’s licence
+check instead.</p></li>
+</ul>
+<p>The first build takes several minutes because it compiles <code class="docutils literal notranslate"><span class="pre">cppitasc</span></code>, the
+pybind11 bindings, <code class="docutils literal notranslate"><span class="pre">yasmine</span></code> and <code class="docutils literal notranslate"><span class="pre">OsqpEigen</span></code>.</p>
+<p>Source the workspace in every terminal that runs pitasc, after sourcing ROS 2:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-ws/install/setup.bash"</span>
+</pre></div>
+</div>
+<p>Check that the packages resolve:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>pitasc_common
+</pre></div>
+</div>
+<p>The executables of <code class="docutils literal notranslate"><span class="pre">cppitasc</span></code> are installed into the package’s <code class="docutils literal notranslate"><span class="pre">lib/cppitasc</span></code>
+directory, which is why they are started with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">cppitasc</span> <span class="pre">&lt;executable&gt;</span></code>
+rather than called directly.</p>
+</section>
+<section id="use-a-prebuilt-binary-package">
+<h2>Use a prebuilt binary package<a class="headerlink" href="#use-a-prebuilt-binary-package" title="Link to this heading"></a></h2>
+<p>CI builds a relocatable <code class="docutils literal notranslate"><span class="pre">pitasc_ros2-jazzy_*.tar.xz</span></code> archive on every successful
+push to <code class="docutils literal notranslate"><span class="pre">develop</span></code> and attaches it to the run as the artifact
+<strong><code class="docutils literal notranslate"><span class="pre">pitasc_ros2-binary</span></code></strong>:</p>
+<ol class="arabic simple">
+<li><p>Open <a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/actions">http://172.21.12.116:3000/danb/pitasc_ros2/actions</a>.</p></li>
+<li><p>Select a successful run of the <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch. The archive comes from the
+<code class="docutils literal notranslate"><span class="pre">Binary</span> <span class="pre">package</span></code> job of that run.</p></li>
+<li><p>Download the <code class="docutils literal notranslate"><span class="pre">pitasc_ros2-binary</span></code> artifact from the run page.</p></li>
+</ol>
+<p>The same job also publishes the archive to the package registry when the
+repository configures an access token with the <code class="docutils literal notranslate"><span class="pre">write:package</span></code> scope (secret
+<code class="docutils literal notranslate"><span class="pre">FJ_TOKEN</span></code>). In that case the file is listed under <strong>Packages</strong> of the
+repository, at version <code class="docutils literal notranslate"><span class="pre">rolling</span></code> for ordinary runs, at the <code class="docutils literal notranslate"><span class="pre">package.xml</span></code>
+version for a release commit, and at <code class="docutils literal notranslate"><span class="pre">manual</span></code> for a manually started run:</p>
+<p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/packages">http://172.21.12.116:3000/danb/pitasc_ros2/packages</a></p>
+<p>Without such a token the upload step prints a warning and the run stays green,
+so the artifact remains the always-available route.</p>
+<p>To install it, use a fresh extraction directory on Ubuntu 24.04 with the same
+architecture as the archive:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mkdir<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-binary"</span>
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-binary"</span>
+<span class="gp">$ </span>tar<span class="w"> </span>xJf<span class="w"> </span>/path/to/pitasc_ros2-jazzy_*.tar.xz
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>pitasc_ros2/newest/setup.bash
+<span class="gp">$ </span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>pitasc_common
+</pre></div>
+</div>
+<p>The archive carries the colcon install space of the packages plus a relocatable
+<code class="docutils literal notranslate"><span class="pre">setup.bash</span></code>, so the extracted directory can live anywhere and can be moved
+afterwards. The last command must print a path inside the extraction directory;
+that is the post-install check.</p>
+<p>The binary archive ships the pitasc packages only. The rest of the runtime
+dependencies (the ROS 2 packages, Eigen, orocos-kdl and the system libraries) are
+not part of it. The conservative way to get a matching set is the same helper the
+source build uses, run from a checkout of the same commit:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>env<span class="w"> </span><span class="nv">ROS_DISTRO</span><span class="o">=</span>jazzy<span class="w"> </span>bash<span class="w"> </span>utils/build_binaries/init_ros2.sh
+</pre></div>
+</div>
+<p>That helper installs the build and runtime dependencies the project is tested
+with. It is the verified route; a smaller runtime-only package list is not
+documented here because it is not tested against a released archive.</p>
+</section>
+<section id="build-a-local-binary-package">
+<h2>Build a local binary package<a class="headerlink" href="#build-a-local-binary-package" title="Link to this heading"></a></h2>
+<p>To produce the same archive yourself:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">WORKSPACE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-package-ws"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">OSQP_EIGEN_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-osqp-eigen"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">PUBLICBUILD</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bash<span class="w"> </span>utils/build_binaries/build_package_ros2.sh
+</pre></div>
+</div>
+<p>The archive is written to the current directory (override with
+<code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR=...</span></code>). Like the build helper, this command <strong>deletes and recreates</strong>
+<code class="docutils literal notranslate"><span class="pre">WORKSPACE</span></code>, so use a dedicated directory. The workspace holds
+<code class="docutils literal notranslate"><span class="pre">pitasc_ros2/newest/setup.bash</span></code> and a <code class="docutils literal notranslate"><span class="pre">select_version.sh</span></code> that switches between
+versions extracted into the same directory.</p>
+</section>
+<section id="run-without-ros-offline-reinforcement-learning">
+<span id="offline"></span><h2>Run without ROS (offline / reinforcement learning)<a class="headerlink" href="#run-without-ros-offline-reinforcement-learning" title="Link to this heading"></a></h2>
+<p>The offline mode uses no ROS graph at all: no nodes, no topics, no simulator. It
+is still built with the Jazzy toolchain and the same helper, in its own
+workspace:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nv">WORKSPACE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-rosless-ws"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">OSQP_EIGEN_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-jazzy-osqp-eigen"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">PUBLICBUILD</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">ROSLESS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bash<span class="w"> </span>utils/ci/build_ros2.sh
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ROSLESS=1</span></code> builds only the packages that work without a ROS runtime, and the
+helper verifies that the ROS-only executables are absent from the result.</p>
+<p>Source the underlay and the offline workspace in a fresh shell:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>/opt/ros/jazzy/setup.bash
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/pitasc-rosless-ws/install/setup.bash"</span>
+<span class="gp">$ </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from pitasc import check_rl_setup as check; check.run_checks(check.setup_checks())'</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">check_rl_setup</span></code> is a module, not a command-line tool, which is why it is called
+through <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-c</span></code>. It imports the bundled example, runs a few control cycles
+and ends with <code class="docutils literal notranslate"><span class="pre">All</span> <span class="pre">checks</span> <span class="pre">finished</span> <span class="pre">successfully</span></code>. The Python reference page
+<a class="reference internal" href="../api_reference/python/index.html"><span class="doc">Python API reference</span></a> describes the Python entry points this
+exercise uses.</p>
+</section>
+<section id="runtime-container-image-manual">
+<h2>Runtime container image (manual)<a class="headerlink" href="#runtime-container-image-manual" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">utils/docker_images/Dockerfile.binary</span></code> builds a <code class="docutils literal notranslate"><span class="pre">ros:jazzy-ros-base</span></code> image that
+contains an unpacked binary archive under <code class="docutils literal notranslate"><span class="pre">/opt/pitasc</span></code> and an entrypoint that
+sources ROS 2 and the pitasc setup script. The CI of this repository does not
+build or publish that image; build it manually from an archive if you need one.</p>
+</section>
+<section id="not-part-of-the-ros-2-port">
+<h2>Not part of the ROS 2 port<a class="headerlink" href="#not-part-of-the-ros-2-port" title="Link to this heading"></a></h2>
+<p>Several ROS 1 tools of the repository are not ported and are excluded from the
+Jazzy build: <code class="docutils literal notranslate"><span class="pre">utils/frame_monitor</span></code>, <code class="docutils literal notranslate"><span class="pre">utils/rqt_component_installer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">utils/interactive_transform_publisher</span></code>, <code class="docutils literal notranslate"><span class="pre">utils/pitasc_install_utils</span></code>,
+<code class="docutils literal notranslate"><span class="pre">utils/profile_plotter</span></code>, <code class="docutils literal notranslate"><span class="pre">interfaces/pitasc_doc</span></code> and <code class="docutils literal notranslate"><span class="pre">interfaces/pitasc_http</span></code>.
+Their usage is documented in the ROS 1 edition only. The build helper marks them
+with <code class="docutils literal notranslate"><span class="pre">COLCON_IGNORE</span></code> so colcon skips them.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="pitasc on ROS 2 Jazzy" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="getting_started.html" class="btn btn-neutral float-right" title="Getting started" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Version:</span>
+    ROS 2
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>ROS Versions</dt>
+      <dd><a href="/ros1/">ROS 1</a></dd>
+      <dd><a href="/ros2/">ROS 2</a></dd>
+    </dl>
+  </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

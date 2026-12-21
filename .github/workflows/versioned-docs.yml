@@ -1,0 +1,182 @@
+# Assemble the versioned pitasc documentation site (ros1/ + ros2/ + root
+# redirect) and commit it to a branch. Tested on test/versioned-docs first;
+# later target the main build branch.
+
+name: Versioned documentation
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Branch that receives the assembled site
+        required: true
+        default: test/versioned-docs
+      ros1_ref:
+        description: Ref containing built ROS 1 docs (docs/ or HTML at root)
+        required: true
+        default: docs/realworld_tutorials
+      ros2_ref:
+        description: Ref containing built ROS 2 HTML at root (docs/ accepted). Leave empty to build from Forgejo.
+        required: false
+        default: docs-source/ros2
+      default_version:
+        description: Version served at the site root
+        type: choice
+        options:
+          - ros2
+          - ros1
+        default: ros2
+
+permissions:
+  contents: write
+
+concurrency:
+  group: versioned-docs-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  assemble:
+    name: Assemble and commit versioned site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_branch }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare input paths
+        run: |
+          set -euo pipefail
+          TMP="${RUNNER_TEMP:-/tmp}/versioned-docs-inputs"
+          rm -rf "$TMP"
+          mkdir -p "$TMP/ros1" "$TMP/ros2"
+          echo "DOCS_TMP=$TMP" >> "$GITHUB_ENV"
+
+      - name: Fetch ROS 1 docs
+        env:
+          ROS1_REF: ${{ inputs.ros1_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin "$ROS1_REF"
+          git archive FETCH_HEAD | tar -x -C "$DOCS_TMP/ros1"
+          if [ -f "$DOCS_TMP/ros1/docs/index.html" ]; then
+            echo "ROS1_HTML=$DOCS_TMP/ros1/docs" >> "$GITHUB_ENV"
+          elif [ -f "$DOCS_TMP/ros1/index.html" ]; then
+            echo "ROS1_HTML=$DOCS_TMP/ros1" >> "$GITHUB_ENV"
+          else
+            echo "::error::No index.html found in ref '$ROS1_REF' under docs/ or root"
+            exit 1
+          fi
+
+      - name: Fetch ROS 2 docs from ref
+        if: ${{ inputs.ros2_ref != '' }}
+        env:
+          ROS2_REF: ${{ inputs.ros2_ref }}
+        run: |
+          set -euo pipefail
+          if git fetch --depth=1 origin "$ROS2_REF"; then
+            git archive FETCH_HEAD | tar -x -C "$DOCS_TMP/ros2"
+            if [ -f "$DOCS_TMP/ros2/docs/ros2/index.html" ]; then
+              echo "ROS2_HTML=$DOCS_TMP/ros2/docs/ros2" >> "$GITHUB_ENV"
+            elif [ -f "$DOCS_TMP/ros2/docs/index.html" ]; then
+              echo "ROS2_HTML=$DOCS_TMP/ros2/docs" >> "$GITHUB_ENV"
+            elif [ -f "$DOCS_TMP/ros2/index.html" ]; then
+              echo "ROS2_HTML=$DOCS_TMP/ros2" >> "$GITHUB_ENV"
+            else
+              echo "::error::No index.html found in ref '$ROS2_REF' under docs/ros2/, docs/ or root"
+              exit 1
+            fi
+          elif [ -f "$PWD/docs/ros2/index.html" ]; then
+            echo "::warning::Ref '$ROS2_REF' not found; reusing the existing docs/ros2 of ${{ inputs.target_branch }}"
+            cp -a "$PWD/docs/ros2" "$DOCS_TMP/ros2-existing"
+            echo "ROS2_HTML=$DOCS_TMP/ros2-existing" >> "$GITHUB_ENV"
+          else
+            echo "::error::Ref '$ROS2_REF' not found and target branch has no docs/ros2 to reuse"
+            exit 1
+          fi
+
+      - name: Build ROS 2 docs from Forgejo
+        if: ${{ inputs.ros2_ref == '' }}
+        env:
+          FORGEJO_URL: ${{ vars.FORGEJO_URL }}
+          FORGEJO_TOKEN: ${{ secrets.FORGEJO_TOKEN }}
+          FORGEJO_ROS2_REPO: ${{ vars.FORGEJO_ROS2_REPO }}
+          FORGEJO_ROS2_REF: ${{ vars.FORGEJO_ROS2_REF }}
+        run: |
+          set -euo pipefail
+          : "${FORGEJO_URL:?Set repository variable FORGEJO_URL (e.g. https://forgejo.example.org)}"
+          : "${FORGEJO_TOKEN:?Set secret FORGEJO_TOKEN}"
+          repo="${FORGEJO_ROS2_REPO:-danb/pitasc_ros2}"
+          ref="${FORGEJO_ROS2_REF:-docs/ros2-jazzy}"
+          base="${FORGEJO_URL%/}"
+          case "$base" in
+            http://*|https://*) ;;
+            *) base="https://$base" ;;
+          esac
+          host="${base#*://}"
+          git clone --quiet --depth 1 --branch "$ref" \
+            "https://oauth2:${FORGEJO_TOKEN}@${host}/${repo}.git" \
+            "$DOCS_TMP/ros2-src"
+          python3 -m pip install --quiet --disable-pip-version-check \
+            -r "$DOCS_TMP/ros2-src/documentation/requirements.txt"
+          PITASC_DOCS_REVISION="${GITHUB_SHA::7}" \
+            python3 -m sphinx -W -n -b html \
+              -d "$DOCS_TMP/ros2-doctrees" \
+              "$DOCS_TMP/ros2-src/documentation" \
+              "$DOCS_TMP/ros2"
+          echo "ROS2_HTML=$DOCS_TMP/ros2" >> "$GITHUB_ENV"
+
+      - name: Assemble versioned site
+        env:
+          DEFAULT_VERSION: ${{ inputs.default_version }}
+        run: |
+          set -euo pipefail
+          python3 scripts/assemble_docs.py \
+            --ros1-html "$ROS1_HTML" \
+            --ros2-html "$ROS2_HTML" \
+            --out docs \
+            --default-version "$DEFAULT_VERSION"
+
+      - name: Verify assembled site
+        env:
+          DEFAULT_VERSION: ${{ inputs.default_version }}
+        run: |
+          set -euo pipefail
+          test -f docs/index.html
+          grep -q "url=./${DEFAULT_VERSION}/" docs/index.html
+          grep -q 'ROS 1 Documentation' docs/ros1/index.html
+          grep -q 'href="/ros2/"' docs/ros1/index.html
+          grep -q 'rst-versions' docs/ros1/index.html
+          grep -q 'rst-versions' docs/ros2/index.html
+          grep -q 'href="/ros1/"' docs/ros2/index.html
+          if grep -q 'ROS 1 Documentation' docs/ros2/index.html; then
+            echo "::error::ROS 1 banner leaked into ROS 2 docs"
+            exit 1
+          fi
+          test -d docs/ros1/_static
+          test -d docs/ros2/_static
+
+      - name: Commit and push assembled site
+        env:
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "Docs Auto-Builder"
+          git config user.email "pitasc@ipa.fraunhofer.de"
+          git add -A docs .nojekyll
+          if git diff --cached --quiet; then
+            echo "No changes in assembled docs -> skip pushing"
+            exit 0
+          fi
+          git commit -m "Update versioned documentation site"
+          git push origin "HEAD:refs/heads/${TARGET_BRANCH}"
