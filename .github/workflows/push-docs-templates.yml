@@ -57,7 +57,7 @@ jobs:
           host="${base#*://}"
           user="${FORGEJO_USER:-danb}"
 
-          ros1_repo="${FORGEJO_ROS1_REPO:-pitasc/pitasc}"
+          ros1_repo="${FORGEJO_ROS1_REPO:-danb/pitasc}"
           ros1_ref="${FORGEJO_ROS1_REF:-feat/real_world_tutorial}"
           ros2_repo="${FORGEJO_ROS2_REPO:-danb/pitasc_ros2}"
           ros2_ref="${FORGEJO_ROS2_REF:-docs/ros2-jazzy}"

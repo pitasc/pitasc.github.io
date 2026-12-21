@@ -14,7 +14,7 @@ on:
       ros1_ref:
         description: Ref containing built ROS 1 docs (docs/ or HTML at root)
         required: true
-        default: docs/realworld_tutorials
+        default: docs-source/ros1
       ros2_ref:
         description: Ref containing built ROS 2 HTML at root (docs/ accepted). Leave empty to build from Forgejo.
         required: false
@@ -67,7 +67,15 @@ jobs:
           ROS1_REF: ${{ inputs.ros1_ref }}
         run: |
           set -euo pipefail
-          git fetch --depth=1 origin "$ROS1_REF"
+          if ! git fetch --depth=1 origin "$ROS1_REF"; then
+            if [ "$ROS1_REF" = "docs-source/ros1" ]; then
+              echo "::warning::Ref '$ROS1_REF' not found; falling back to docs/realworld_tutorials"
+              git fetch --depth=1 origin docs/realworld_tutorials
+            else
+              echo "::error::Ref '$ROS1_REF' not found"
+              exit 1
+            fi
+          fi
           git archive FETCH_HEAD | tar -x -C "$DOCS_TMP/ros1"
           if [ -f "$DOCS_TMP/ros1/docs/index.html" ]; then
             echo "ROS1_HTML=$DOCS_TMP/ros1/docs" >> "$GITHUB_ENV"

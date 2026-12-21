@@ -1,6 +1,6 @@
 diff --git a/.forgejo/scripts/publish_github.sh b/.forgejo/scripts/publish_github.sh
 new file mode 100755
-index 0000000..c32b666
+index 00000000..c32b6662
 --- /dev/null
 +++ b/.forgejo/scripts/publish_github.sh
 @@ -0,0 +1,85 @@
@@ -90,25 +90,61 @@ index 0000000..c32b666
 +
 +echo "> Pushed the built site to '$repo:$branch'"
 diff --git a/.forgejo/workflows/docs.yml b/.forgejo/workflows/docs.yml
-index 014be19..37d12af 100644
+index 014be19d..91aa2cc4 100644
 --- a/.forgejo/workflows/docs.yml
 +++ b/.forgejo/workflows/docs.yml
-@@ -151,3 +151,13 @@ jobs:
+@@ -10,8 +10,9 @@
+ #
+ # The HTML is always uploaded as the `pitasc-ros2-docs` artifact, for pull
+ # requests too. Publishing to the self-hosted Pages service is a separate, final
+-# step: it only runs for pushes to trusted branches of the upstream repository
+-# and only when PAGES_URL and PAGES_UPLOAD_TOKEN are configured.
++# step: it runs for pushes to trusted branches of the upstream repository or
++# for manual workflow runs, and only when PAGES_URL and PAGES_UPLOAD_TOKEN are
++# configured.
+ #
+ # The ROS 1 documentation is a different site (see interfaces/pitasc_doc) and is
+ # not built here.
+@@ -26,6 +27,7 @@ on:
+   pull_request:
+     branches:
+       - develop
++  workflow_dispatch:
+ 
+ # A new push to the same branch makes the previous run obsolete.
+ concurrency:
+@@ -130,10 +132,11 @@ jobs:
+           retention-days: 7
+           if-no-files-found: error
+       # Publishing is restricted to the two refs that belong to this repository:
+-      # `develop` serves the stable site, `docs/ros2-jazzy` the preview. Any
+-      # other ref, including pull requests, exits without uploading.
++      # `develop` serves the stable site, `docs/ros2-jazzy` the preview. Manual
++      # runs may publish the selected branch; any other ref, including pull
++      # requests, exits without uploading.
+       - name: Publish documentation
+-        if: ${{ github.repository == 'danb/pitasc_ros2' && github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/docs/ros2-jazzy') }}
++        if: ${{ github.repository == 'danb/pitasc_ros2' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/docs/ros2-jazzy'))) }}
+         env:
+           PAGES_URL: ${{ vars.PAGES_URL }}
+           PAGES_UPLOAD_TOKEN: ${{ secrets.PAGES_UPLOAD_TOKEN }}
+@@ -151,3 +154,14 @@ jobs:
                    ;;
            esac
            bash .forgejo/scripts/publish_pages.sh "$DOCS_TMP/html" "$target"
-+      # The same restriction applies to the public GitHub repository: only the
-+      # two trusted refs push there, and only when GITHUB_DOCS_TOKEN is set.
-+      # Without it the script prints a warning and leaves the run green.
++      # The same restriction applies to the public GitHub repository: manual
++      # runs and the two trusted refs push there, and only when
++      # GITHUB_DOCS_TOKEN is set. Without it the script prints a warning and
++      # leaves the run green.
 +      - name: Push documentation to GitHub
-+        if: ${{ github.repository == 'danb/pitasc_ros2' && github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/docs/ros2-jazzy') }}
++        if: ${{ github.repository == 'danb/pitasc_ros2' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/docs/ros2-jazzy'))) }}
 +        env:
 +          GITHUB_DOCS_TOKEN: ${{ secrets.GITHUB_DOCS_TOKEN }}
 +          GITHUB_DOCS_REPO: ${{ vars.GITHUB_DOCS_REPO }}
 +          GITHUB_DOCS_BRANCH: ${{ vars.GITHUB_DOCS_BRANCH }}
 +        run: bash .forgejo/scripts/publish_github.sh "$DOCS_TMP/html"
 diff --git a/README.md b/README.md
-index 4cc4a87..3e15a44 100644
+index 4cc4a875..3e15a44c 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,93 +1,29 @@
@@ -225,7 +261,7 @@ index 4cc4a87..3e15a44 100644
 +Pitasc is proprietary software and requires a license.
 diff --git a/documentation/_templates/versions.html b/documentation/_templates/versions.html
 new file mode 100644
-index 0000000..084a201
+index 00000000..084a2012
 --- /dev/null
 +++ b/documentation/_templates/versions.html
 @@ -0,0 +1,14 @@
@@ -244,7 +280,7 @@ index 0000000..084a201
 +  </div>
 +</div>
 diff --git a/documentation/api_reference/python/index.md b/documentation/api_reference/python/index.md
-index e7780f4..bb336bb 100644
+index e7780f44..bb336bbd 100644
 --- a/documentation/api_reference/python/index.md
 +++ b/documentation/api_reference/python/index.md
 @@ -15,10 +15,10 @@ skills, monitors, scripts and the project structure.
@@ -295,7 +331,7 @@ index e7780f4..bb336bb 100644
  That module exercises exactly the entry points listed above: `SimpleInterface`
  for the model, `Executor` and `RuntimeAccess` for the runtime, and
 diff --git a/documentation/conf.py b/documentation/conf.py
-index 63dd312..1b5fa11 100644
+index 63dd3123..1b5fa116 100644
 --- a/documentation/conf.py
 +++ b/documentation/conf.py
 @@ -34,6 +34,7 @@ myst_heading_anchors = 3
@@ -307,7 +343,7 @@ index 63dd312..1b5fa11 100644
      "navigation_depth": 3,
  }
 diff --git a/documentation/index.md b/documentation/index.md
-index fc2f0a5..3907965 100644
+index fc2f0a56..3907965f 100644
 --- a/documentation/index.md
 +++ b/documentation/index.md
 @@ -13,7 +13,7 @@ port of pitasc, which targets ROS 2 Jazzy on Ubuntu 24.04.
@@ -433,7 +469,7 @@ index fc2f0a5..3907965 100644
 -build instead of being hidden. The virtual environment and the doctree cache are
 -build artifacts and are never published.
 diff --git a/documentation/user_guide/getting_started.md b/documentation/user_guide/getting_started.md
-index b8196d5..72b6548 100644
+index b8196d52..72b6548a 100644
 --- a/documentation/user_guide/getting_started.md
 +++ b/documentation/user_guide/getting_started.md
 @@ -5,17 +5,14 @@ loads such a file from a package and immediately executes one application of it.
@@ -458,7 +494,7 @@ index b8196d5..72b6548 100644
  local machine. This keeps the example isolated from other ROS 2 systems in the
  same network, which is what you want for a first test:
 diff --git a/documentation/user_guide/how-to/advanced/How_to_create_a_custom_monitor.md b/documentation/user_guide/how-to/advanced/How_to_create_a_custom_monitor.md
-index 7e01ee9..7f15757 100644
+index 7e01ee98..7f157572 100644
 --- a/documentation/user_guide/how-to/advanced/How_to_create_a_custom_monitor.md
 +++ b/documentation/user_guide/how-to/advanced/How_to_create_a_custom_monitor.md
 @@ -238,7 +238,7 @@ RUNTIME_COMPONENT(MonitorName)
@@ -493,7 +529,7 @@ index 7e01ee9..7f15757 100644
  ## Use the monitor
  
 diff --git a/documentation/user_guide/how-to/advanced/How_to_create_a_custom_script.md b/documentation/user_guide/how-to/advanced/How_to_create_a_custom_script.md
-index 46cba3d..66de058 100644
+index 46cba3d9..66de058a 100644
 --- a/documentation/user_guide/how-to/advanced/How_to_create_a_custom_script.md
 +++ b/documentation/user_guide/how-to/advanced/How_to_create_a_custom_script.md
 @@ -238,7 +238,7 @@ RUNTIME_COMPONENT(ScriptName)
@@ -528,7 +564,7 @@ index 46cba3d..66de058 100644
  ## Use the script
  
 diff --git a/documentation/user_guide/how-to/beginner/How_to_start_an_application.md b/documentation/user_guide/how-to/beginner/How_to_start_an_application.md
-index cb0bb3e..bad7676 100644
+index cb0bb3e1..bad76769 100644
 --- a/documentation/user_guide/how-to/beginner/How_to_start_an_application.md
 +++ b/documentation/user_guide/how-to/beginner/How_to_start_an_application.md
 @@ -14,7 +14,7 @@ all of them:
@@ -550,7 +586,7 @@ index cb0bb3e..bad7676 100644
  ROS 1 service calls does not apply here.
  
 diff --git a/documentation/user_guide/installation.md b/documentation/user_guide/installation.md
-index 99485fb..3e8cfa8 100644
+index 99485fb1..3e8cfa81 100644
 --- a/documentation/user_guide/installation.md
 +++ b/documentation/user_guide/installation.md
 @@ -1,205 +1,84 @@
@@ -841,7 +877,7 @@ index 99485fb..3e8cfa8 100644
 +2. Delete `~/pitasc_ros2/` to remove all installed versions, then open a new
 +   terminal. This does not remove ROS 2.
 diff --git a/documentation/xml_reference/examples/index.md b/documentation/xml_reference/examples/index.md
-index 88e896e..1510465 100644
+index 88e896e7..15104659 100644
 --- a/documentation/xml_reference/examples/index.md
 +++ b/documentation/xml_reference/examples/index.md
 @@ -46,11 +46,11 @@ refers to:
@@ -862,7 +898,7 @@ index 88e896e..1510465 100644
  The complete set is the `examples/` directory of `pitasc_common`; see
  {doc}`../../user_guide/getting_started` for how to run an example and
 diff --git a/documentation/xml_reference/index.md b/documentation/xml_reference/index.md
-index 0abb140..0e0f413 100644
+index 0abb140c..0e0f4134 100644
 --- a/documentation/xml_reference/index.md
 +++ b/documentation/xml_reference/index.md
 @@ -29,9 +29,9 @@ three `models/*.xml` files of that package are the entry points; they include th
@@ -879,7 +915,7 @@ index 0abb140..0e0f413 100644
  These files are maintained in the repository, so they are always current for the
  branch you are reading. Every model carries its own `<meta>` block with a
 diff --git a/documentation/xml_reference/monitors/index.md b/documentation/xml_reference/monitors/index.md
-index ec1578d..c44b206 100644
+index ec1578d2..c44b206f 100644
 --- a/documentation/xml_reference/monitors/index.md
 +++ b/documentation/xml_reference/monitors/index.md
 @@ -9,9 +9,9 @@ by their `categories` metadata. They are read directly from the repository, whic
@@ -895,7 +931,7 @@ index ec1578d..c44b206 100644
  40 models are currently defined.
  
 diff --git a/documentation/xml_reference/scripts/index.md b/documentation/xml_reference/scripts/index.md
-index e022896..6054716 100644
+index e0228963..60547166 100644
 --- a/documentation/xml_reference/scripts/index.md
 +++ b/documentation/xml_reference/scripts/index.md
 @@ -9,9 +9,9 @@ by their `categories` metadata. They are read directly from the repository, whic
@@ -911,7 +947,7 @@ index e022896..6054716 100644
  26 models are currently defined.
  
 diff --git a/documentation/xml_reference/skills/index.md b/documentation/xml_reference/skills/index.md
-index d91b446..20d9708 100644
+index d91b4464..20d97084 100644
 --- a/documentation/xml_reference/skills/index.md
 +++ b/documentation/xml_reference/skills/index.md
 @@ -6,9 +6,9 @@ created with `<clone prototype="skill_...">` and configured through their
@@ -927,7 +963,7 @@ index d91b446..20d9708 100644
  trajectories, containers, ...).
  
 diff --git a/install.md b/install.md
-index e3f408b..f6f5099 100644
+index e3f408bd..f6f50995 100644
 --- a/install.md
 +++ b/install.md
 @@ -1,37 +1,23 @@
@@ -986,7 +1022,7 @@ index e3f408b..f6f5099 100644
 +also explains how to check your installation, activate pitasc automatically,
 +and uninstall it.
 diff --git a/utils/frame_monitor/README.txt b/utils/frame_monitor/README.txt
-index 3c05f98..563df2b 100644
+index 3c05f982..563df2b8 100644
 --- a/utils/frame_monitor/README.txt
 +++ b/utils/frame_monitor/README.txt
 @@ -4,8 +4,7 @@ This package is a ROS 1 node. It is not ported to the ROS 2 Jazzy edition and is
@@ -1000,7 +1036,7 @@ index 3c05f98..563df2b 100644
  ---
  
 diff --git a/utils/rqt_component_installer/README.md b/utils/rqt_component_installer/README.md
-index 3ea867b..851264e 100644
+index 3ea867bc..851264e1 100644
 --- a/utils/rqt_component_installer/README.md
 +++ b/utils/rqt_component_installer/README.md
 @@ -4,8 +4,7 @@
