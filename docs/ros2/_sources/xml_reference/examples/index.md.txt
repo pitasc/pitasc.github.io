@@ -46,11 +46,11 @@ refers to:
 
 | Example | Content |
 | --- | --- |
-| [`examples/beginner/forces.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/beginner/forces.xml) | The force-controlled sequence of the getting started guide: guarded approach, push, push-and-settle, guarded slide, and the figures shown there. |
-| [`examples/beginner/multiple_apps.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/beginner/multiple_apps.xml) | A project with two applications, which is why `file_reader` needs the application name for it. |
-| [`examples/scripts/io.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/scripts/io.xml) | Scripts that call ROS services from inside a skill. |
-| [`examples/scripts/logging.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/scripts/logging.xml) | The logging scripts and skills, including the `{rospkg ...}` file name substitution. |
-| [`examples/monitors/io.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/examples/monitors/io.xml) | Monitors that react to ROS topics and services. |
+| `examples/beginner/forces.xml` | The force-controlled sequence of the getting started guide: guarded approach, push, push-and-settle, guarded slide, and the figures shown there. |
+| `examples/beginner/multiple_apps.xml` | A project with two applications, which is why `file_reader` needs the application name for it. |
+| `examples/scripts/io.xml` | Scripts that call ROS services from inside a skill. |
+| `examples/scripts/logging.xml` | The logging scripts and skills, including the `{rospkg ...}` file name substitution. |
+| `examples/monitors/io.xml` | Monitors that react to ROS topics and services. |
 
 The complete set is the `examples/` directory of `pitasc_common`; see
 {doc}`../../user_guide/getting_started` for how to run an example and

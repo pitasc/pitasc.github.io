@@ -15,10 +15,10 @@ skills, monitors, scripts and the project structure.
 
 | Module | Source | Purpose |
 | --- | --- | --- |
-| `pitasc.model.Model` | [`pitasc/src/pitasc/model.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/model.py) | Loads, creates and modifies models, and imports existing XML files. |
-| `pitasc.model_interface.SimpleInterface` | [`pitasc/src/pitasc/model_interface.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/model_interface.py) | Convenience access to a model: attribute-style navigation of the parameters. |
-| `pitasc.model_element.PitascModelElement` | [`pitasc/src/pitasc/model_element.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/model_element.py) | Base class of the model elements; convenience tools on top of the parameter model. |
-| `pitasc.parameter_model.ParameterModel` | [`pitasc/src/pitasc/parameter_model.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/parameter_model.py) | The parameter tree itself: creating and modifying elements. |
+| `pitasc.model.Model` | `pitasc/src/pitasc/model.py` | Loads, creates and modifies models, and imports existing XML files. |
+| `pitasc.model_interface.SimpleInterface` | `pitasc/src/pitasc/model_interface.py` | Convenience access to a model: attribute-style navigation of the parameters. |
+| `pitasc.model_element.PitascModelElement` | `pitasc/src/pitasc/model_element.py` | Base class of the model elements; convenience tools on top of the parameter model. |
+| `pitasc.parameter_model.ParameterModel` | `pitasc/src/pitasc/parameter_model.py` | The parameter tree itself: creating and modifying elements. |
 
 `Model` is the general interface, `SimpleInterface` the shorthand for reading and
 writing parameter values. `ParameterModel` is the layer both build on.
@@ -52,8 +52,8 @@ simulator or a ROS graph.
 
 | Module | Source | Purpose |
 | --- | --- | --- |
-| `cppitasc.runtime` | [`cppitasc/src/python/runtime.cpp`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/python/runtime.cpp) | The executor: starting applications, stepping the control loop, reading commands, querying the outcome. |
-| `cppitasc.logging` | [`cppitasc/src/python/logging.cpp`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/python/logging.cpp) | The log level and the logging sinks of the runtime. |
+| `cppitasc.runtime` | `cppitasc/src/python/runtime.cpp` | The executor: starting applications, stepping the control loop, reading commands, querying the outcome. |
+| `cppitasc.logging` | `cppitasc/src/python/logging.cpp` | The log level and the logging sinks of the runtime. |
 
 The runtime classes are compiled bindings, so they only exist in a built
 workspace.
@@ -64,7 +64,7 @@ Executing an application from Python is not a one-liner: the executor has to be
 configured, the interpreter has to stay alive until the outcome has been read,
 and the runtime objects have to be released in the right order. This is the path
 that `test_python_executor_runs_example` in
-[`pitasc_common/test/ros2/test_executor_ros2.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/test/ros2/test_executor_ros2.py)
+`pitasc_common/test/ros2/test_executor_ros2.py`
 takes, and that test is the working reference:
 
 ```python

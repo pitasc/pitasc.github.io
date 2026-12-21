@@ -309,7 +309,7 @@ file:</p>
 <p><code class="docutils literal notranslate"><span class="pre">DurationMonitor</span></code> from <code class="docutils literal notranslate"><span class="pre">cppitasc</span></code>, which is the implementation behind
 <code class="docutils literal notranslate"><span class="pre">monitor_duration</span></code>. It has no header file: the declaration and the definition
 are both in the <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> file. The source is at
-<a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/monitors/monitor_duration.cpp"><code class="docutils literal notranslate"><span class="pre">cppitasc/src/monitors/monitor_duration.cpp</span></code></a>.</p>
+<code class="docutils literal notranslate"><span class="pre">cppitasc/src/monitors/monitor_duration.cpp</span></code>.</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;chrono&gt;</span>
 
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;boost/algorithm/string/predicate.hpp&gt;</span>
@@ -364,7 +364,7 @@ are both in the <code class="docutils literal notranslate"><span class="pre">.cp
 <p>The monitoring library has to be a shared library in the install space of the
 workspace, because pitasc loads it at run time by name. The installed ament
 example in this repository is
-<a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_ros/CMakeLists.txt"><code class="docutils literal notranslate"><span class="pre">pitasc_ros/CMakeLists.txt</span></code></a>:
+<code class="docutils literal notranslate"><span class="pre">pitasc_ros/CMakeLists.txt</span></code>:
 it declares <code class="docutils literal notranslate"><span class="pre">add_library(pitasc_ros_scripts</span> <span class="pre">SHARED</span> <span class="pre">...)</span></code>, links the <code class="docutils literal notranslate"><span class="pre">cppitasc</span></code>
 targets and installs the result with <code class="docutils literal notranslate"><span class="pre">LIBRARY</span> <span class="pre">DESTINATION</span> <span class="pre">lib</span></code>. Its
 <code class="docutils literal notranslate"><span class="pre">LINK_FLAGS</span></code> keep the factory symbols (<code class="docutils literal notranslate"><span class="pre">-Wl,--export-dynamic</span> <span class="pre">-Wl,-u,create...</span></code>)

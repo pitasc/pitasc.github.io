@@ -238,7 +238,7 @@ RUNTIME_COMPONENT(ScriptName)
 `ScriptTempFrame` from `cppitasc`, the implementation behind
 `script_temp_frame`. It has no header file: the declaration and the definition
 are both in the `.cpp` file. The source is at
-[`cppitasc/src/scripts/scripts_geometry.cpp`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/scripts/scripts_geometry.cpp).
+`cppitasc/src/scripts/scripts_geometry.cpp`.
 
 ```cpp
 #include <kdl/frames.hpp>
@@ -313,7 +313,7 @@ The script library has to be a shared library in the install space of the
 workspace, because pitasc loads it at run time by name. There are two tested
 examples in this repository:
 
-- [`pitasc_ros/CMakeLists.txt`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_ros/CMakeLists.txt)
+- `pitasc_ros/CMakeLists.txt`
   builds `libpitasc_ros_scripts.so` from
   `src/scripts/scripts_measurements.cpp` (the script behind
   `script_measurement_publisher`), links the `cppitasc::cppitasc_*` targets and

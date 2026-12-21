@@ -118,7 +118,7 @@ is interrupted, the same request returns with `outcome='exception'`.
 
 A worked request with parameters, including the nested path syntax, is the test
 `test_run_service_parameters` in
-[`pitasc_common/test/ros2/test_executor_ros2.py`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/test/ros2/test_executor_ros2.py).
+`pitasc_common/test/ros2/test_executor_ros2.py`.
 That test is the reference for the parameter format; the positional YAML of the
 ROS 1 service calls does not apply here.
 

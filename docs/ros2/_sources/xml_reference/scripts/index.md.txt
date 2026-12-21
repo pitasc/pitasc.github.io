@@ -9,9 +9,9 @@ by their `categories` metadata. They are read directly from the repository, whic
 is why this page does not repeat every parameter: open the model file for the
 full `<data>` section of an entry.
 
-- [`pitasc_library/models/scripts.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/scripts.xml): the include file
+- `pitasc_library/models/scripts.xml`: the include file
   that pulls in all script models.
-- [`pitasc_library/scripts/`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/scripts): the model files themselves.
+- `pitasc_library/scripts/`: the model files themselves.
 
 26 models are currently defined.
 

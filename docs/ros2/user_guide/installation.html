@@ -114,7 +114,7 @@ there is no separate list of packages to install by hand.</p>
 </section>
 <section id="get-the-source">
 <h2>Get the source<a class="headerlink" href="#get-the-source" title="Link to this heading"></a></h2>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>develop<span class="w"> </span>--recurse-submodules<span class="w"> </span>ssh://git@172.21.12.116:2222/danb/pitasc_ros2.git
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>develop<span class="w"> </span>--recurse-submodules<span class="w"> </span>&lt;repository-url&gt;
 <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>pitasc_ros2
 </pre></div>
 </div>
@@ -174,7 +174,7 @@ rather than called directly.</p>
 push to <code class="docutils literal notranslate"><span class="pre">develop</span></code> and attaches it to the run as the artifact
 <strong><code class="docutils literal notranslate"><span class="pre">pitasc_ros2-binary</span></code></strong>:</p>
 <ol class="arabic simple">
-<li><p>Open <a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/actions">http://172.21.12.116:3000/danb/pitasc_ros2/actions</a>.</p></li>
+<li><p>Open the <strong>Actions</strong> page of the repository.</p></li>
 <li><p>Select a successful run of the <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch. The archive comes from the
 <code class="docutils literal notranslate"><span class="pre">Binary</span> <span class="pre">package</span></code> job of that run.</p></li>
 <li><p>Download the <code class="docutils literal notranslate"><span class="pre">pitasc_ros2-binary</span></code> artifact from the run page.</p></li>
@@ -183,8 +183,8 @@ push to <code class="docutils literal notranslate"><span class="pre">develop</sp
 repository configures an access token with the <code class="docutils literal notranslate"><span class="pre">write:package</span></code> scope (secret
 <code class="docutils literal notranslate"><span class="pre">FJ_TOKEN</span></code>). In that case the file is listed under <strong>Packages</strong> of the
 repository, at version <code class="docutils literal notranslate"><span class="pre">rolling</span></code> for ordinary runs, at the <code class="docutils literal notranslate"><span class="pre">package.xml</span></code>
-version for a release commit, and at <code class="docutils literal notranslate"><span class="pre">manual</span></code> for a manually started run:</p>
-<p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/packages">http://172.21.12.116:3000/danb/pitasc_ros2/packages</a></p>
+version for a release commit, and at <code class="docutils literal notranslate"><span class="pre">manual</span></code> for a manually started run.
+Open the <strong>Packages</strong> page of the repository to download it.</p>
 <p>Without such a token the upload step prints a warning and the run stays green,
 so the artifact remains the always-available route.</p>
 <p>To install it, use a fresh extraction directory on Ubuntu 24.04 with the same

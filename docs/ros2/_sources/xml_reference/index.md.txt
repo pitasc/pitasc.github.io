@@ -29,9 +29,9 @@ three `models/*.xml` files of that package are the entry points; they include th
 individual model files of the `skills/`, `monitors/`, `scripts/` and `ros/`
 directories:
 
-- [`pitasc_library/models/skills.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/skills.xml)
-- [`pitasc_library/models/monitors.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/monitors.xml)
-- [`pitasc_library/models/scripts.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/scripts.xml)
+- `pitasc_library/models/skills.xml`
+- `pitasc_library/models/monitors.xml`
+- `pitasc_library/models/scripts.xml`
 
 These files are maintained in the repository, so they are always current for the
 branch you are reading. Every model carries its own `<meta>` block with a

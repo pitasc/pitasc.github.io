@@ -111,19 +111,19 @@ skills, monitors, scripts and the project structure.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pitasc.model.Model</span></code></p></td>
-<td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/model.py"><code class="docutils literal notranslate"><span class="pre">pitasc/src/pitasc/model.py</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pitasc/src/pitasc/model.py</span></code></p></td>
 <td><p>Loads, creates and modifies models, and imports existing XML files.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pitasc.model_interface.SimpleInterface</span></code></p></td>
-<td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/model_interface.py"><code class="docutils literal notranslate"><span class="pre">pitasc/src/pitasc/model_interface.py</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pitasc/src/pitasc/model_interface.py</span></code></p></td>
 <td><p>Convenience access to a model: attribute-style navigation of the parameters.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pitasc.model_element.PitascModelElement</span></code></p></td>
-<td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/model_element.py"><code class="docutils literal notranslate"><span class="pre">pitasc/src/pitasc/model_element.py</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pitasc/src/pitasc/model_element.py</span></code></p></td>
 <td><p>Base class of the model elements; convenience tools on top of the parameter model.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pitasc.parameter_model.ParameterModel</span></code></p></td>
-<td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc/src/pitasc/parameter_model.py"><code class="docutils literal notranslate"><span class="pre">pitasc/src/pitasc/parameter_model.py</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pitasc/src/pitasc/parameter_model.py</span></code></p></td>
 <td><p>The parameter tree itself: creating and modifying elements.</p></td>
 </tr>
 </tbody>
@@ -164,11 +164,11 @@ simulator or a ROS graph.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cppitasc.runtime</span></code></p></td>
-<td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/python/runtime.cpp"><code class="docutils literal notranslate"><span class="pre">cppitasc/src/python/runtime.cpp</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cppitasc/src/python/runtime.cpp</span></code></p></td>
 <td><p>The executor: starting applications, stepping the control loop, reading commands, querying the outcome.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cppitasc.logging</span></code></p></td>
-<td><p><a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/python/logging.cpp"><code class="docutils literal notranslate"><span class="pre">cppitasc/src/python/logging.cpp</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cppitasc/src/python/logging.cpp</span></code></p></td>
 <td><p>The log level and the logging sinks of the runtime.</p></td>
 </tr>
 </tbody>
@@ -181,7 +181,7 @@ workspace.</p>
 configured, the interpreter has to stay alive until the outcome has been read,
 and the runtime objects have to be released in the right order. This is the path
 that <code class="docutils literal notranslate"><span class="pre">test_python_executor_runs_example</span></code> in
-<a class="reference external" href="http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_common/test/ros2/test_executor_ros2.py"><code class="docutils literal notranslate"><span class="pre">pitasc_common/test/ros2/test_executor_ros2.py</span></code></a>
+<code class="docutils literal notranslate"><span class="pre">pitasc_common/test/ros2/test_executor_ros2.py</span></code>
 takes, and that test is the working reference:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cppitasc.runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">Executor</span><span class="p">,</span> <span class="n">roscpp_init</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pitasc.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>

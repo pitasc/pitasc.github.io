@@ -238,7 +238,7 @@ RUNTIME_COMPONENT(MonitorName)
 `DurationMonitor` from `cppitasc`, which is the implementation behind
 `monitor_duration`. It has no header file: the declaration and the definition
 are both in the `.cpp` file. The source is at
-[`cppitasc/src/monitors/monitor_duration.cpp`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/cppitasc/src/monitors/monitor_duration.cpp).
+`cppitasc/src/monitors/monitor_duration.cpp`.
 
 ```cpp
 #include <chrono>
@@ -293,7 +293,7 @@ RUNTIME_COMPONENT(DurationMonitor)
 The monitoring library has to be a shared library in the install space of the
 workspace, because pitasc loads it at run time by name. The installed ament
 example in this repository is
-[`pitasc_ros/CMakeLists.txt`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_ros/CMakeLists.txt):
+`pitasc_ros/CMakeLists.txt`:
 it declares `add_library(pitasc_ros_scripts SHARED ...)`, links the `cppitasc`
 targets and installs the result with `LIBRARY DESTINATION lib`. Its
 `LINK_FLAGS` keep the factory symbols (`-Wl,--export-dynamic -Wl,-u,create...`)

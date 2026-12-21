@@ -25,7 +25,7 @@ there is no separate list of packages to install by hand.
 ## Get the source
 
 ```console
-$ git clone --branch develop --recurse-submodules ssh://git@172.21.12.116:2222/danb/pitasc_ros2.git
+$ git clone --branch develop --recurse-submodules <repository-url>
 $ cd pitasc_ros2
 ```
 
@@ -94,7 +94,7 @@ CI builds a relocatable `pitasc_ros2-jazzy_*.tar.xz` archive on every successful
 push to `develop` and attaches it to the run as the artifact
 **`pitasc_ros2-binary`**:
 
-1. Open <http://172.21.12.116:3000/danb/pitasc_ros2/actions>.
+1. Open the **Actions** page of the repository.
 2. Select a successful run of the `develop` branch. The archive comes from the
    `Binary package` job of that run.
 3. Download the `pitasc_ros2-binary` artifact from the run page.
@@ -103,9 +103,8 @@ The same job also publishes the archive to the package registry when the
 repository configures an access token with the `write:package` scope (secret
 `FJ_TOKEN`). In that case the file is listed under **Packages** of the
 repository, at version `rolling` for ordinary runs, at the `package.xml`
-version for a release commit, and at `manual` for a manually started run:
-
-<http://172.21.12.116:3000/danb/pitasc_ros2/packages>
+version for a release commit, and at `manual` for a manually started run.
+Open the **Packages** page of the repository to download it.
 
 Without such a token the upload step prints a warning and the run stays green,
 so the artifact remains the always-available route.

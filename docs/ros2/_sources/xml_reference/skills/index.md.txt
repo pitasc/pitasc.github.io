@@ -6,9 +6,9 @@ created with `<clone prototype="skill_...">` and configured through their
 members.
 
 The definitions are the model files of the `pitasc_library` package. Its
-[`models/skills.xml`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/models/skills.xml)
+`models/skills.xml`
 is the maintained catalogue: it includes every skill model of the
-[`skills/`](http://172.21.12.116:3000/danb/pitasc_ros2/src/branch/develop/pitasc_library/skills)
+`skills/`
 directory, grouped by kind (basic skills, movement, force control, guarding,
 trajectories, containers, ...).
 

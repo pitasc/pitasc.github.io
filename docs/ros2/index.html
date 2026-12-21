@@ -93,7 +93,7 @@ port of pitasc, which targets ROS 2 Jazzy on Ubuntu 24.04.</p>
 <p class="admonition-title">Note</p>
 <p>This site documents the <strong>ROS 2 Jazzy</strong> edition only. The ROS 1 (Noetic)
 edition of pitasc keeps its own documentation; see
-<a href="/ros1/">the live ROS 1 site</a>
+<a href="/ros1/">pitasc.github.io/ros1/</a>
 for the Catkin-based setup and the ROS 1-specific instructions, which are not
 part of this edition.</p>
 </div>
@@ -228,7 +228,7 @@ cannot. <code class="docutils literal notranslate"><span class="pre">.forgejo/do
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PAGES_URL</span></code></p></td>
-<td><p>Base URL of the Pages service, <code class="docutils literal notranslate"><span class="pre">http://172.21.12.116:38420</span></code>. Without it the publish step skips and only the artifact is kept.</p></td>
+<td><p>Base URL of the Pages service. Without it the publish step skips and only the artifact is kept.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CI_JAZZY_IMAGE</span></code></p></td>
 <td><p>Optional. Forces a specific image reference, e.g. a digest-pinned tag.</p></td>
@@ -246,10 +246,9 @@ The jobs do not send credentials of their own.</p>
 <section id="published-builds">
 <h2>Published builds<a class="headerlink" href="#published-builds" title="Link to this heading"></a></h2>
 <p>Continuous integration publishes this documentation with the self-hosted Pages
-service. Open <a class="reference external" href="http://172.21.12.116:38420/">http://172.21.12.116:38420/</a>, select the project <code class="docutils literal notranslate"><span class="pre">pitasc_ros2</span></code>
-and then the branch <code class="docutils literal notranslate"><span class="pre">develop</span></code> (stable, after the change is merged) or
-<code class="docutils literal notranslate"><span class="pre">docs/ros2-jazzy</span></code> (preview). A published page states the short commit SHA it was
-built from in its title.</p>
+service configured by <code class="docutils literal notranslate"><span class="pre">PAGES_URL</span></code>; the assembled public site is served from
+<a class="reference external" href="https://pitasc.github.io/ros2/">https://pitasc.github.io/ros2/</a>. A published page states the short commit SHA
+it was built from in its title.</p>
 <p>The same service hosts the test reports:</p>
 <table class="docutils align-default">
 <thead>
