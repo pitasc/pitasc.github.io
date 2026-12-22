@@ -12,8 +12,8 @@ your computer meets the system requirements.
 
 ## Using the installer
 
-1. Download `pitasc_ros2-jazzy_<VERSION>_<DATE>_<ARCH>.tar.xz` from the
-   repository's **Packages** page or request it from the
+1. Download `pitasc_ros2-jazzy_<VERSION>_<DATE>_<ARCH>.tar.xz` from
+   [For Public](https://dlzaeo.s.gy/W03Egg) or request it from the
    [pitasc team](mailto:pitasc@ipa.fraunhofer.de). For an x86-64 computer,
    choose the archive ending in `_amd64.tar.xz`.
 

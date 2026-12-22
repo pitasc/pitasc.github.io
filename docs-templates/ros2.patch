@@ -586,7 +586,7 @@ index cb0bb3e1..bad76769 100644
  ROS 1 service calls does not apply here.
  
 diff --git a/documentation/user_guide/installation.md b/documentation/user_guide/installation.md
-index 99485fb1..3e8cfa81 100644
+index 99485fb1..2d744b76 100644
 --- a/documentation/user_guide/installation.md
 +++ b/documentation/user_guide/installation.md
 @@ -1,205 +1,84 @@
@@ -806,8 +806,8 @@ index 99485fb1..3e8cfa81 100644
 +
 +## Using the installer
 +
-+1. Download `pitasc_ros2-jazzy_<VERSION>_<DATE>_<ARCH>.tar.xz` from the
-+   repository's **Packages** page or request it from the
++1. Download `pitasc_ros2-jazzy_<VERSION>_<DATE>_<ARCH>.tar.xz` from
++   [For Public](https://dlzaeo.s.gy/W03Egg) or request it from the
 +   [pitasc team](mailto:pitasc@ipa.fraunhofer.de). For an x86-64 computer,
 +   choose the archive ending in `_amd64.tar.xz`.
 +
